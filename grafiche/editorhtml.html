@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Generatore Supermedia Sondaggi Partiti - Bruno Rachiele</title>
+  <title>Generatore Supermedia Settimanale (Da Archivio CSV) - Bruno Rachiele</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -22,16 +22,14 @@
           <i class="fa-solid fa-square-poll-vertical text-xl"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-tight">Generatore Supermedia Partiti (Mobile-First)</h1>
-          <p class="text-xs text-slate-400">Feed automatico Blogger &bull; Zero Schema duplicato &bull; brunorachiele.it</p>
+          <h1 class="font-bold text-lg leading-tight">Generatore Supermedia (Automatico da Archivio CSV)</h1>
+          <p class="text-xs text-slate-400">Calcolo trend automatico &bull; Feed Blogger &bull; Zero Schema.org</p>
         </div>
       </div>
-      <div class="flex bg-slate-900 p-1 rounded-lg text-sm">
-        <button id="tab-btn-editor" onclick="switchTab('editor')" class="px-4 py-1.5 rounded-md font-medium text-white bg-blue-600 shadow">
-          <i class="fa-solid fa-pen-to-square mr-1.5"></i> Editor Dati
-        </button>
-        <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-4 py-1.5 rounded-md font-medium text-slate-400 hover:text-white">
-          <i class="fa-solid fa-code mr-1.5"></i> Anteprima &amp; HTML Blogger
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="week-select" onchange="loadSelectedWeek()" class="bg-slate-950 text-white border border-slate-600 rounded-lg px-3 py-2 text-xs font-bold"></select>
+        <button onclick="reloadAllData()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-lg text-xs font-bold" title="Ricarica CSV e Feed">
+          <i class="fa-solid fa-rotate"></i> Aggiorna
         </button>
       </div>
     </div>
@@ -39,109 +37,41 @@
 
   <main class="max-w-7xl mx-auto px-4 mt-6">
 
-    <!-- PANNELLO EDITOR -->
-    <div id="view-editor" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- COLONNA SINISTRA -->
-      <div class="lg:col-span-5 space-y-6">
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
-          <h2 class="text-base font-bold text-blue-400 mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-file-csv"></i> 1. Incolla Dati da Sheets
-          </h2>
-          <textarea id="pasteInput" rows="7" class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-slate-200 focus:outline-none mb-3">SUPERMEDIA 07/11/2026
-FRATELLI D'ITALIA	../img/fdi.png	Centrodestra	28	28	29,00	28,33	28,65	-0,32
-PARTITO DEMOCRATICO	../img/pd.png	Centrosinistra	20	20,1	20,60	20,23	20,30	-0,07
-MOVIMENTO 5 STELLE	../img/m5s.png	Centrosinistra	13	12,9	12,60	12,83	11,90	0,93
-FORZA ITALIA	../img/fi.png	Centrodestra	7,5	6,8	7,20	7,17	7,45	-0,28
-FUTURO NAZIONALE	../img/fn.png	Destra Indipendente	6,5	7	5,8	6,43	6,20	0,23
-ALLEANZA VERDI-SINISTRA	../img/avs.png	Centrosinistra	6,5	5,7	6,2	6,13	6,40	-0,27
-LEGA	../img/lega.png	Centrodestra	5	5,6	5,50	5,37	5,90	-0,53
-AZIONE	../img/azione.png	Terzo Polo	3	3,1	3,10	3,07	3,10	-0,03
-ITALIA VIVA	../img/iv.png	Terzo Polo	2,5	2,5	2,20	2,40	2,35	0,05
-.+EUROPA	../img/europa.png	Centrosinistra	1,5	1,1	1,31	1,30	1,50	-0,20
-NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
-          <button onclick="importFromSpreadsheet()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">
-            <i class="fa-solid fa-arrows-rotate"></i> Importa &amp; Ordina Partiti
-          </button>
-        </div>
-
-        <!-- SELETTORE AUTOMATICO DAL FEED DEL BLOG -->
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg space-y-3">
-          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-            <h2 class="text-base font-bold text-blue-400">
-              <i class="fa-solid fa-rss mr-1"></i> 2. Tre Articoli Consigliati (Dal Feed)
-            </h2>
-            <button onclick="loadBlogFeed()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded">
-              <i class="fa-solid fa-rotate"></i> Aggiorna Feed
-            </button>
-          </div>
-          <p id="feed-status" class="text-[11px] text-emerald-400 font-medium">Caricamento articoli da brunorachiele.it...</p>
-
-          <div class="space-y-2 pt-1">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 1</label>
-              <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
-              <input type="text" id="link1-title" oninput="updateAll()" value="Sondaggi politici a lungo termine: trend e proiezioni" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-              <input type="text" id="link1-url" oninput="updateAll()" value="https://www.brunorachiele.it/" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 2</label>
-              <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
-              <input type="text" id="link2-title" oninput="updateAll()" value="Flussi elettorali e travasi di voto tra partiti" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-              <input type="text" id="link2-url" oninput="updateAll()" value="https://www.brunorachiele.it/" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 3</label>
-              <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
-              <input type="text" id="link3-title" oninput="updateAll()" value="Supermedia gradimento dei leader politici" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-              <input type="text" id="link3-url" oninput="updateAll()" value="https://www.brunorachiele.it/p/leader.html" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg space-y-3">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">3. Data &amp; Titolo SEO Blogger</h2>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Data Sondaggio (Estesa)</label>
-            <input type="text" id="input-date" value="07 Novembre 2026" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Data Numerica Titolo (GG/MM/AAAA)</label>
-            <input type="text" id="input-date-short" value="07/11/2026" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
-          </div>
-        </div>
+    <!-- BARRA STATO -->
+    <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 mb-6 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-4 text-xs">
+        <span id="csv-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Connessione all'archivio CSV...</span>
+        <span id="feed-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Caricamento feed blog...</span>
       </div>
-
-      <!-- COLONNA DESTRA -->
-      <div class="lg:col-span-7 bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
-        <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
-          <h2 class="text-base font-bold text-blue-400">Partiti Inseriti</h2>
-          <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="parties-count">0 partiti</span>
-        </div>
-        <div id="parties-editor-list" class="space-y-2 max-h-[680px] overflow-y-auto pr-2"></div>
+      <div class="flex bg-slate-900 p-1 rounded-lg text-xs">
+        <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-3 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow">
+          <i class="fa-solid fa-eye mr-1"></i> Anteprima &amp; Codice HTML
+        </button>
+        <button id="tab-btn-editor" onclick="switchTab('editor')" class="px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white">
+          <i class="fa-solid fa-sliders mr-1"></i> Personalizza Link &amp; Dati
+        </button>
       </div>
-
     </div>
 
-    <!-- PANNELLO ANTEPRIMA & CODICE -->
-    <div id="view-preview" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- VISTA PRINCIPALE: ANTEPRIMA + CODICE + TITOLO -->
+    <div id="view-preview" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
+      <!-- ANTEPRIMA REALE -->
       <div class="lg:col-span-7 space-y-4">
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
-          <h2 class="font-bold text-white text-sm">Anteprima Post Blogger (Mobile &amp; Desktop)</h2>
-          <span class="text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full font-bold">Zero Schema.org</span>
+        <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-700 flex justify-between items-center">
+          <h2 class="font-bold text-white text-sm">Anteprima Post Blogger (Mobile-First)</h2>
+          <span class="text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold">Pronto per la pubblicazione</span>
         </div>
-
         <div id="captureArea" class="bg-white text-slate-800 p-5 rounded-xl shadow-2xl max-w-[800px] mx-auto"></div>
       </div>
 
+      <!-- COLONNA DESTRA: TITOLO, LINK CONSIGLIATI RAPIDI E HTML -->
       <div class="lg:col-span-5 space-y-4">
+        
         <!-- BOX TITOLO SEO -->
         <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-blue-400 text-xs uppercase">Titolo SEO Pronto per Blogger</h2>
+            <h2 class="font-bold text-blue-400 text-xs uppercase">1. Titolo SEO Pronto per Blogger</h2>
             <button onclick="copyTitle()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
               <i class="fa-solid fa-copy"></i> Copia Titolo
             </button>
@@ -149,70 +79,89 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
           <input type="text" id="output-title" readonly class="w-full bg-slate-950 text-white font-semibold text-xs p-2.5 rounded-lg border border-slate-700 focus:outline-none">
         </div>
 
-        <!-- BOX CODICE HTML -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
-          <h2 class="font-bold text-white text-sm">Codice HTML Finale Blogger</h2>
-          <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-            <i class="fa-solid fa-copy"></i> Copia Codice HTML
-          </button>
+        <!-- SELEZIONE RAPIDA 3 ARTICOLI DAL FEED -->
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2.5">
+          <h2 class="font-bold text-blue-400 text-xs uppercase">2. Articoli Consigliati (Dal Feed del Blog)</h2>
+          <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
+          <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
+          <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
         </div>
 
-        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
-          <textarea id="output-code" readonly rows="26" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+        <!-- BOX CODICE HTML -->
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-emerald-400 text-xs uppercase">3. Codice HTML Finale (Vista HTML Blogger)</h2>
+            <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-copy"></i> Copia Codice HTML
+            </button>
+          </div>
+          <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+            <textarea id="output-code" readonly rows="20" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VISTA SECONDARIA: MODIFICA MANUALE EVENTUALE -->
+    <div id="view-editor" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
+        <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">Testi Link Consigliati &amp; Date</h2>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Data Estesa</label>
+          <input type="text" id="input-date" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Data Titolo (GG/MM/AAAA)</label>
+          <input type="text" id="input-date-short" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+        </div>
+        <hr class="border-slate-700">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Link 1 (Titolo / URL)</label>
+          <input type="text" id="link1-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link1-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Link 2 (Titolo / URL)</label>
+          <input type="text" id="link2-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link2-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Link 3 (Titolo / URL)</label>
+          <input type="text" id="link3-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link3-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
         </div>
       </div>
 
+      <div class="lg:col-span-7 bg-slate-800 p-5 rounded-xl border border-slate-700">
+        <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
+          <h2 class="text-base font-bold text-blue-400">Valori Caricati dal CSV</h2>
+          <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="parties-count">0 partiti</span>
+        </div>
+        <div id="parties-editor-list" class="space-y-2 max-h-[600px] overflow-y-auto pr-2"></div>
+      </div>
     </div>
 
   </main>
 
   <script>
+    const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
     const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
 
-    const COLOR_MAP = {
-      "FRATELLI D'ITALIA": "#0b3c5d",
-      "PARTITO DEMOCRATICO": "#dc2626",
-      "MOVIMENTO 5 STELLE": "#d97706",
-      "FORZA ITALIA": "#0284c7",
-      "LEGA": "#15803d",
-      "ALLEANZA VERDI-SINISTRA": "#059669",
-      "FUTURO NAZIONALE": "#1e293b",
-      "AZIONE": "#6d28d9",
-      "ITALIA VIVA": "#db2777",
-      "+EUROPA": "#ea580c",
-      "NOI MODERATI": "#2563eb",
-      "SUD CHIAMA NORD": "#0284c7"
-    };
-
-    const DEFAULT_LOGOS = {
-      "FRATELLI D'ITALIA": "fdi.png",
-      "PARTITO DEMOCRATICO": "pd.png",
-      "MOVIMENTO 5 STELLE": "m5s.png",
-      "FORZA ITALIA": "fi.png",
-      "LEGA": "lega.png",
-      "ALLEANZA VERDI-SINISTRA": "avs.png",
-      "FUTURO NAZIONALE": "fn.png",
-      "AZIONE": "azione.png",
-      "ITALIA VIVA": "iv.png",
-      "+EUROPA": "europa.png",
-      "NOI MODERATI": "nm.png",
-      "SUD CHIAMA NORD": "scn.png"
-    };
-
-    const SHORT_NAMES = {
-      "FRATELLI D'ITALIA": "FdI",
-      "PARTITO DEMOCRATICO": "PD",
-      "MOVIMENTO 5 STELLE": "M5S",
-      "FORZA ITALIA": "FI",
-      "LEGA": "Lega",
-      "ALLEANZA VERDI-SINISTRA": "AVS",
-      "FUTURO NAZIONALE": "FN",
-      "AZIONE": "Azione",
-      "ITALIA VIVA": "IV",
-      "+EUROPA": "+Eu",
-      "NOI MODERATI": "NM",
-      "SUD CHIAMA NORD": "SCN"
-    };
+    const PARTIES_CONFIG = [
+      { csvKey: "Fratelli d'Italia", display: "FRATELLI D'ITALIA", short: "FdI", coalizione: "Centrodestra", color: "#0b3c5d", logo: "fdi.png" },
+      { csvKey: "Partito Democratico", display: "PARTITO DEMOCRATICO", short: "PD", coalizione: "Centrosinistra", color: "#dc2626", logo: "pd.png" },
+      { csvKey: "Movimento 5 Stelle", display: "MOVIMENTO 5 STELLE", short: "M5S", coalizione: "Centrosinistra", color: "#d97706", logo: "m5s.png" },
+      { csvKey: "Forza Italia", display: "FORZA ITALIA", short: "FI", coalizione: "Centrodestra", color: "#0284c7", logo: "fi.png" },
+      { csvKey: "Lega", display: "LEGA", short: "Lega", coalizione: "Centrodestra", color: "#15803d", logo: "lega.png" },
+      { csvKey: "Alleanza Verdi-Sinistra", display: "ALLEANZA VERDI-SINISTRA", short: "AVS", coalizione: "Centrosinistra", color: "#059669", logo: "avs.png" },
+      { csvKey: "Futuro Nazionale", display: "FUTURO NAZIONALE", short: "FN", coalizione: "Destra Indipendente", color: "#1e293b", logo: "fn.png" },
+      { csvKey: "Azione", display: "AZIONE", short: "Azione", coalizione: "Terzo Polo", color: "#6d28d9", logo: "azione.png" },
+      { csvKey: "Italia Viva", display: "ITALIA VIVA", short: "IV", coalizione: "Terzo Polo", color: "#db2777", logo: "iv.png" },
+      { csvKey: "+Europa", display: "+EUROPA", short: "+Eu", coalizione: "Centrosinistra", color: "#ea580c", logo: "europa.png" },
+      { csvKey: "Noi Moderati", display: "NOI MODERATI", short: "NM", coalizione: "Centrodestra", color: "#2563eb", logo: "nm.png" },
+      { csvKey: "Sud Chiama Nord", display: "SUD CHIAMA NORD", short: "SCN", coalizione: "Centrodestra", color: "#0284c7", logo: "scn.png" }
+    ];
 
     const MESI_MAP = {
       "01": "Gennaio", "02": "Febbraio", "03": "Marzo", "04": "Aprile",
@@ -220,41 +169,120 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       "09": "Settembre", "10": "Ottobre", "11": "Novembre", "12": "Dicembre"
     };
 
+    let csvRows = [];
     let blogFeedPosts = [];
+    let partiesData = [];
 
-    let partiesData = [
-      { nome: "FRATELLI D'ITALIA", img: LOGO_BASE + "fdi.png", coalizione: "Centrodestra", val: "28.33", trend: -0.32 },
-      { nome: "PARTITO DEMOCRATICO", img: LOGO_BASE + "pd.png", coalizione: "Centrosinistra", val: "20.23", trend: -0.07 },
-      { nome: "MOVIMENTO 5 STELLE", img: LOGO_BASE + "m5s.png", coalizione: "Centrosinistra", val: "12.83", trend: 0.93 },
-      { nome: "FORZA ITALIA", img: LOGO_BASE + "fi.png", coalizione: "Centrodestra", val: "7.17", trend: -0.28 },
-      { nome: "FUTURO NAZIONALE", img: LOGO_BASE + "fn.png", coalizione: "Destra Indipendente", val: "6.43", trend: 0.23 },
-      { nome: "ALLEANZA VERDI-SINISTRA", img: LOGO_BASE + "avs.png", coalizione: "Centrosinistra", val: "6.13", trend: -0.27 },
-      { nome: "LEGA", img: LOGO_BASE + "lega.png", coalizione: "Centrodestra", val: "5.37", trend: -0.53 },
-      { nome: "AZIONE", img: LOGO_BASE + "azione.png", coalizione: "Terzo Polo", val: "3.07", trend: -0.03 },
-      { nome: "ITALIA VIVA", img: LOGO_BASE + "iv.png", coalizione: "Terzo Polo", val: "2.40", trend: 0.05 },
-      { nome: "+EUROPA", img: LOGO_BASE + "europa.png", coalizione: "Centrosinistra", val: "1.30", trend: -0.20 },
-      { nome: "NOI MODERATI", img: LOGO_BASE + "nm.png", coalizione: "Centrodestra", val: "1.17", trend: 0.17 }
-    ];
+    function switchTab(tab) {
+      const btnEditor = document.getElementById('tab-btn-editor');
+      const btnPreview = document.getElementById('tab-btn-preview');
+      const viewEditor = document.getElementById('view-editor');
+      const viewPreview = document.getElementById('view-preview');
 
-    // Normalizza il percorso immagine verso https://grafici.brunorachiele.it/img/
-    function resolveLogoUrl(rawImg, partyName) {
-      const upper = partyName.toUpperCase();
-      if (rawImg && rawImg.startsWith("http")) return rawImg;
-      if (rawImg && rawImg.includes("/")) {
-        const fileName = rawImg.split("/").pop();
-        if (upper === "FUTURO NAZIONALE" && fileName === "iv.png") {
-          return LOGO_BASE + "fn.png";
-        }
-        return LOGO_BASE + fileName;
+      if (tab === 'editor') {
+        btnEditor.className = "px-3 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
+        btnPreview.className = "px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
+        viewEditor.classList.remove('hidden');
+        viewPreview.classList.add('hidden');
+      } else {
+        btnPreview.className = "px-3 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
+        btnEditor.className = "px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
+        viewPreview.classList.remove('hidden');
+        viewEditor.classList.add('hidden');
+        updateAll();
       }
-      return LOGO_BASE + (DEFAULT_LOGOS[upper] || "fdi.png");
     }
 
-    // Caricamento automatico degli articoli recenti dal Feed JSONP di Blogger
+    // Caricamento automatico dal CSV storico
+    async function loadCsvArchive() {
+      const statusEl = document.getElementById("csv-status");
+      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura CSV in corso...`;
+      statusEl.className = "text-amber-400 font-semibold";
+
+      try {
+        const res = await fetch(CSV_URL + "?t=" + Date.now());
+        const text = await res.text();
+        const lines = text.trim().split(/\r?\n/);
+        const headers = lines[0].split(",").map(h => h.trim());
+
+        csvRows = lines.slice(1).map(l => {
+          const cols = l.split(",");
+          const obj = {};
+          headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+          return obj;
+        }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+          .sort((a, b) => a.data.localeCompare(b.data));
+
+        const select = document.getElementById("week-select");
+        select.innerHTML = "";
+        csvRows.slice(-20).reverse().forEach((r, revIdx) => {
+          const realIndex = csvRows.length - 1 - revIdx;
+          const opt = document.createElement("option");
+          opt.value = realIndex;
+          opt.textContent = `Supermedia del ${r.data_it}` + (revIdx === 0 ? " (Ultima caricata)" : "");
+          select.appendChild(opt);
+        });
+
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> CSV sincronizzato (${csvRows.length} settimane)`;
+        statusEl.className = "text-emerald-400 font-semibold";
+
+        loadSelectedWeek();
+      } catch (e) {
+        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Errore caricamento CSV`;
+        statusEl.className = "text-red-400 font-semibold";
+      }
+    }
+
+    // Estrae i dati della settimana selezionata e calcola il trend rispetto alla settimana precedente
+    function loadSelectedWeek() {
+      const idx = parseInt(document.getElementById("week-select").value, 10);
+      if (isNaN(idx) || !csvRows[idx]) return;
+
+      const curr = csvRows[idx];
+      const prev = idx > 0 ? csvRows[idx - 1] : null;
+
+      // Formattazione data estesa (es. 05 Dicembre 2026)
+      const [dd, mm, yyyy] = curr.data_it.split("/");
+      const nomeMese = MESI_MAP[mm] || "";
+      document.getElementById("input-date").value = `${dd} ${nomeMese} ${yyyy}`;
+      document.getElementById("input-date-short").value = curr.data_it;
+
+      partiesData = [];
+      PARTIES_CONFIG.forEach(cfg => {
+        const rawVal = curr[cfg.csvKey];
+        if (!rawVal || rawVal === "") return;
+        const valNum = parseFloat(rawVal.replace(",", "."));
+        if (isNaN(valNum)) return;
+
+        let trendNum = 0;
+        if (prev && prev[cfg.csvKey] && prev[cfg.csvKey] !== "") {
+          const prevNum = parseFloat(prev[cfg.csvKey].replace(",", "."));
+          if (!isNaN(prevNum)) {
+            trendNum = +(valNum - prevNum).toFixed(2);
+          }
+        }
+
+        partiesData.push({
+          nome: cfg.display,
+          short: cfg.short,
+          img: LOGO_BASE + cfg.logo,
+          coalizione: cfg.coalizione,
+          color: cfg.color,
+          val: valNum.toFixed(2),
+          trend: trendNum
+        });
+      });
+
+      partiesData.sort((a, b) => parseFloat(b.val) - parseFloat(a.val));
+      renderPartiesEditor();
+      updateAll();
+    }
+
+    // Feed JSONP automatico da brunorachiele.it
     function loadBlogFeed() {
       const statusEl = document.getElementById("feed-status");
-      statusEl.innerText = "Sincronizzazione feed da brunorachiele.it...";
-      statusEl.className = "text-[11px] text-amber-400 font-medium";
+      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura feed blog...`;
+      statusEl.className = "text-amber-400 font-semibold";
 
       const oldScript = document.getElementById("blogger-feed-script");
       if (oldScript) oldScript.remove();
@@ -262,10 +290,6 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       const script = document.createElement("script");
       script.id = "blogger-feed-script";
       script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
-      script.onerror = function() {
-        statusEl.innerText = "Feed non raggiungibile offline (puoi comunque scrivere i link manualmente).";
-        statusEl.className = "text-[11px] text-red-400 font-medium";
-      };
       document.body.appendChild(script);
     }
 
@@ -281,17 +305,12 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
         return { title, url, pubDate };
       }).filter(p => p.url);
 
-      if (!blogFeedPosts.length) {
-        statusEl.innerText = "Nessun articolo trovato nel feed.";
-        return;
-      }
-
-      statusEl.innerText = `Connesso! Caricati ${blogFeedPosts.length} articoli recenti dal blog.`;
-      statusEl.className = "text-[11px] text-emerald-400 font-medium";
+      statusEl.innerHTML = `<i class="fa-solid fa-rss mr-1"></i> Feed blog pronto (${blogFeedPosts.length} post)`;
+      statusEl.className = "text-emerald-400 font-semibold";
 
       [1, 2, 3].forEach((slot, idx) => {
         const sel = document.getElementById(`feed-select-${slot}`);
-        sel.innerHTML = `<option value="">-- Scegli dal feed del blog (${blogFeedPosts.length} post) --</option>`;
+        sel.innerHTML = `<option value="">-- Articolo ${slot} dal feed --</option>`;
         blogFeedPosts.forEach((post, pIdx) => {
           const opt = document.createElement("option");
           opt.value = pIdx;
@@ -299,7 +318,6 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
           sel.appendChild(opt);
         });
 
-        // Pre-seleziona automaticamente gli ultimi 3 articoli (escludendo eventuali doppioni)
         if (blogFeedPosts[idx]) {
           sel.value = idx;
           document.getElementById(`link${slot}-title`).value = blogFeedPosts[idx].title;
@@ -319,34 +337,6 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       updateAll();
     }
 
-    function sortParties() {
-      partiesData.sort((a, b) => {
-        let valA = parseFloat(String(a.val).replace(',', '.')) || 0;
-        let valB = parseFloat(String(b.val).replace(',', '.')) || 0;
-        return valB - valA;
-      });
-    }
-
-    function switchTab(tab) {
-      const btnEditor = document.getElementById('tab-btn-editor');
-      const btnPreview = document.getElementById('tab-btn-preview');
-      const viewEditor = document.getElementById('view-editor');
-      const viewPreview = document.getElementById('view-preview');
-
-      if (tab === 'editor') {
-        btnEditor.className = "px-4 py-1.5 rounded-md font-medium text-white bg-blue-600 shadow";
-        btnPreview.className = "px-4 py-1.5 rounded-md font-medium text-slate-400 hover:text-white";
-        viewEditor.classList.remove('hidden');
-        viewPreview.classList.add('hidden');
-      } else {
-        btnPreview.className = "px-4 py-1.5 rounded-md font-medium text-white bg-blue-600 shadow";
-        btnEditor.className = "px-4 py-1.5 rounded-md font-medium text-slate-400 hover:text-white";
-        viewPreview.classList.remove('hidden');
-        viewEditor.classList.add('hidden');
-        updateAll();
-      }
-    }
-
     function renderPartiesEditor() {
       const list = document.getElementById('parties-editor-list');
       document.getElementById('parties-count').innerText = `${partiesData.length} partiti`;
@@ -355,81 +345,30 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       partiesData.forEach((item, index) => {
         list.innerHTML += `
           <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-700 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-            <div class="sm:col-span-4 flex items-center gap-2">
-              <img src="${item.img}" class="w-6 h-6 rounded-full bg-white object-contain p-0.5 flex-shrink-0" onerror="this.style.display='none'">
+            <div class="sm:col-span-5 flex items-center gap-2">
+              <img src="${item.img}" class="w-6 h-6 rounded-full bg-white object-contain p-0.5 flex-shrink-0">
               <input type="text" value="${item.nome}" oninput="partiesData[${index}].nome=this.value; updateAll();" class="w-full bg-slate-800 text-white text-xs px-2 py-1 rounded border border-slate-600 font-bold">
             </div>
             <div class="sm:col-span-3">
               <input type="text" value="${item.coalizione}" oninput="partiesData[${index}].coalizione=this.value; updateAll();" class="w-full bg-slate-800 text-slate-300 text-xs px-2 py-1 rounded border border-slate-600">
             </div>
             <div class="sm:col-span-2">
-              <input type="text" value="${item.val}" oninput="partiesData[${index}].val=this.value; sortParties(); updateAll();" class="w-full bg-slate-800 text-blue-400 font-bold text-xs px-2 py-1 rounded border border-slate-600 text-center">
+              <input type="text" value="${item.val}" oninput="partiesData[${index}].val=this.value; updateAll();" class="w-full bg-slate-800 text-blue-400 font-bold text-xs px-2 py-1 rounded border border-slate-600 text-center">
             </div>
             <div class="sm:col-span-2">
               <input type="number" step="0.01" value="${item.trend}" oninput="partiesData[${index}].trend=parseFloat(this.value)||0; updateAll();" class="w-full bg-slate-800 text-emerald-400 font-bold text-xs px-2 py-1 rounded border border-slate-600 text-center">
-            </div>
-            <div class="sm:col-span-1 flex justify-end">
-              <button onclick="partiesData.splice(${index},1); renderPartiesEditor(); updateAll();" class="text-red-400 text-xs hover:text-red-300" title="Elimina"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `;
       });
     }
 
-    function importFromSpreadsheet() {
-      const rawText = document.getElementById('pasteInput').value.trim();
-      if (!rawText) return;
-
-      const dateMatch = rawText.match(/(\d{2})[\/\-](\d{2})[\/\-](\d{4})/);
-      if (dateMatch) {
-        const dd = dateMatch[1];
-        const mm = dateMatch[2];
-        const yyyy = dateMatch[3];
-        const nomeMese = MESI_MAP[mm] || "Novembre";
-
-        document.getElementById('input-date').value = `${dd} ${nomeMese} ${yyyy}`;
-        document.getElementById('input-date-short').value = `${dd}/${mm}/${yyyy}`;
-      }
-
-      const lines = rawText.split('\n');
-      let newParties = [];
-
-      lines.forEach(line => {
-        const cols = line.split('\t').map(c => c.trim()).filter(c => c !== "");
-        if (cols.length >= 3) {
-          let rawName = cols[0].replace(/^\./, '').toUpperCase();
-          if (rawName.includes("PARTITI") || rawName.includes("STIMA") || rawName.includes("SUPERMEDIA")) return;
-
-          let rawImg = resolveLogoUrl(cols[1], rawName);
-          let rawCoalizione = cols[2] || "Indipendente";
-          let rawVal = cols[cols.length - 3] ? cols[cols.length - 3].replace(',', '.') : (cols[3] ? cols[3].replace(',', '.') : "0.0");
-          let rawTrend = cols[cols.length - 1] ? parseFloat(cols[cols.length - 1].replace(',', '.')) : 0;
-
-          newParties.push({
-            nome: rawName,
-            img: rawImg,
-            coalizione: rawCoalizione,
-            val: rawVal,
-            trend: isNaN(rawTrend) ? 0 : rawTrend
-          });
-        }
-      });
-
-      if (newParties.length > 0) {
-        partiesData = newParties;
-        sortParties();
-        renderPartiesEditor();
-        updateAll();
-      }
-    }
-
     function updateAll() {
-      sortParties();
+      if (!partiesData.length) return;
 
-      const dateVal = document.getElementById('input-date').value || "07 Novembre 2026";
-      const dateShort = document.getElementById('input-date-short').value || "07/11/2026";
+      const dateVal = document.getElementById('input-date').value || "05 Dicembre 2026";
+      const dateShort = document.getElementById('input-date-short').value || "05/12/2026";
 
-      // Calcolo somme per coalizione (extra SEO & chiarezza immediata)
       let sumCdx = 0, sumCsx = 0, sumTerzo = 0;
       partiesData.forEach(p => {
         const v = parseFloat(String(p.val).replace(',', '.')) || 0;
@@ -439,7 +378,6 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
         else if (c.includes("terzo") || c.includes("centro")) sumTerzo += v;
       });
 
-      // Costruzione Card Partiti con stili inline 100% compatibili con Blogger Mobile (?m=1)
       let cardsHtmlForExport = '';
       partiesData.forEach(p => {
         let trendVal = parseFloat(p.trend) || 0;
@@ -457,12 +395,10 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
 
         let pctVal = parseFloat(String(p.val).replace(',', '.')) || 0;
         let pctFormatted = pctVal.toFixed(2).replace('.', ',');
-        let brandColor = COLOR_MAP[p.nome.toUpperCase()] || "#0b3d91";
-        let logoUrl = resolveLogoUrl(p.img, p.nome);
 
         cardsHtmlForExport += `
-    <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${brandColor}; border-radius:12px; padding:13px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
-      <img src="${logoUrl}" alt="${p.nome}" width="48" height="48" style="width:48px; height:48px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
+    <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${p.color}; border-radius:12px; padding:13px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+      <img src="${p.img}" alt="${p.nome}" width="48" height="48" style="width:48px; height:48px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
       <div style="flex:1; min-width:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <div style="font-size:14px; font-weight:800; color:#0f172a; text-transform:uppercase; line-height:1.2; word-wrap:break-word;">${p.nome}</div>
@@ -470,26 +406,21 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
           <span style="font-size:11px; color:#64748b; font-weight:600;">${p.coalizione}</span>
-          <span style="font-size:22px; font-weight:900; color:${brandColor}; line-height:1;">${pctFormatted}%</span>
+          <span style="font-size:22px; font-weight:900; color:${p.color}; line-height:1;">${pctFormatted}%</span>
         </div>
         <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; margin-top:6px; overflow:hidden;">
-          <div style="width:${Math.min(pctVal * 2.6, 100)}%; height:100%; background:${brandColor}; border-radius:999px;"></div>
+          <div style="width:${Math.min(pctVal * 2.6, 100)}%; height:100%; background:${p.color}; border-radius:999px;"></div>
         </div>
       </div>
     </div>`;
       });
 
-      // Sintesi SEO automatica
-      let top1 = partiesData[0] || { nome: "Fratelli d'Italia", val: "28.33" };
-      let top2 = partiesData[1] || { nome: "Partito Democratico", val: "20.23" };
-      let top3 = partiesData[2] || { nome: "Movimento 5 Stelle", val: "12.83" };
-
+      const top1 = partiesData[0];
+      const top2 = partiesData[1];
+      const top3 = partiesData[2];
       const fmtPct = v => (parseFloat(String(v).replace(',', '.')) || 0).toFixed(2).replace('.', ',') + '%';
-      const s1 = SHORT_NAMES[top1.nome.toUpperCase()] || top1.nome;
-      const s2 = SHORT_NAMES[top2.nome.toUpperCase()] || top2.nome;
 
-      // Titolo SEO automatico
-      const seoTitle = `Supermedia sondaggi politici oggi (${dateShort}): ${s1} al ${fmtPct(top1.val)}, ${s2} al ${fmtPct(top2.val)}, tutti i dati - Bruno Rachiele`;
+      const seoTitle = `Supermedia sondaggi politici oggi (${dateShort}): ${top1.short} al ${fmtPct(top1.val)}, ${top2.short} al ${fmtPct(top2.val)}, tutti i dati - Bruno Rachiele`;
       document.getElementById('output-title').value = seoTitle;
 
       const summaryHtml = `
@@ -498,7 +429,6 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
         In base alla Supermedia elaborata da <strong>brunorachiele.it</strong>, <strong>${top1.nome}</strong> si conferma prima forza politica con il <strong>${fmtPct(top1.val)}</strong> delle intenzioni di voto. Al secondo posto si colloca il <strong>${top2.nome}</strong> attestato al <strong>${fmtPct(top2.val)}</strong>, seguito dal <strong>${top3.nome}</strong> al <strong>${fmtPct(top3.val)}</strong>. A livello di aree politiche, il <strong>Centrodestra</strong> raccoglie complessivamente il <strong>${sumCdx.toFixed(2).replace('.', ',')}%</strong> mentre il <strong>Centrosinistra</strong> si attesta al <strong>${sumCsx.toFixed(2).replace('.', ',')}%</strong>.
       </p>`;
 
-      // 3 Articoli consigliati dal feed (senza target="_blank" per migliorare la navigazione interna)
       const links = [
         { t: document.getElementById('link1-title').value, u: document.getElementById('link1-url').value },
         { t: document.getElementById('link2-title').value, u: document.getElementById('link2-url').value },
@@ -534,7 +464,7 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       Supermedia Settimanale &bull; Aggiornamento del ${dateVal}
     </div>
     <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
-      Di seguito la Supermedia dei sondaggi politici italiani aggiornata al <strong>${dateVal}</strong>, con le intenzioni di voto partito per partito, le variazioni settimanali e i saldi delle coalizioni.
+      Di seguito la Supermedia dei sondaggi politici italiani aggiornata al <strong>${dateVal}</strong>, con le intenzioni di voto partito per partito, le variazioni rispetto alla settimana precedente e i saldi delle coalizioni.
     </p>
   </div>
 
@@ -603,9 +533,12 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       alert("Codice HTML copiato negli appunti!");
     }
 
-    renderPartiesEditor();
-    updateAll();
-    loadBlogFeed();
+    function reloadAllData() {
+      loadCsvArchive();
+      loadBlogFeed();
+    }
+
+    reloadAllData();
   </script>
 </body>
 </html>
