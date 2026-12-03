@@ -3,277 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osservatorio Lungo Termine & Proiezioni | brunorachiele.it</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Generatore Osservatorio Lungo Termine | brunorachiele.it</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f8fa;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #e2e8f0;
-      --accent: #2563eb;
-      --up: #16a34a;
-      --down: #dc2626;
+      --primary: #0f4c81;
+      --up: #15803d;
+      --down: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       padding: 20px;
     }
     .container { max-width: 1120px; margin: 0 auto; }
-    header {
+
+    /* Barra Strumento Redazionale */
+    .editor-bar {
       background: #0f172a;
       color: #fff;
-      padding: 24px 28px;
-      border-radius: 16px;
+      border-radius: 14px;
+      padding: 20px 24px;
       margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
     }
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-    header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
-    .meta-box {
-      background: rgba(255,255,255,0.08);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      text-align: right;
-    }
-    .meta-box strong { display: block; color: #38bdf8; font-size: 15px; }
-
-    .controls {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-    .party-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+    .editor-bar h1 { font-size: 20px; font-weight: 800; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
       transition: all 0.15s;
     }
-    .pill.active {
-      background: #0f172a;
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-secondary { background: #1e293b; color: #fff; border: 1px solid #334155; }
+    .btn-secondary:hover { background: #334155; }
+    select.date-picker {
+      background: #1e293b;
       color: #fff;
-      border-color: #0f172a;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-
-    .horizon-select {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      border: 1px solid #475569;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--muted);
-    }
-    select {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      color: var(--text);
-      background: #fff;
     }
 
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .stat-card {
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
-    }
-    .stat-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .stat-value { font-size: 26px; font-weight: 800; margin: 4px 0; }
-    .stat-sub { font-size: 12px; color: var(--muted); }
-    .up { color: var(--up); font-weight: 700; }
-    .down { color: var(--down); font-weight: 700; }
-
-    .chart-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
       padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
     }
-    .chart-header h2 { font-size: 17px; font-weight: 800; }
-    .chart-legend-note { font-size: 12px; color: var(--muted); }
-    .canvas-wrap { position: relative; height: 370px; width: 100%; }
-
-    .table-box {
-      background: var(--card);
+    textarea#html-output {
+      width: 100%;
+      height: 180px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow-x: auto;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 13px 16px; text-align: right; border-bottom: 1px solid var(--border); }
-    th:first-child, td:first-child { text-align: left; font-weight: 700; }
-    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: var(--muted); }
-    tr:last-child td { border-bottom: none; }
-    .range-badge {
-      background: #eff6ff;
-      color: #1d4ed8;
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 20px;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
 <div class="container">
-  <header>
+
+  <div class="editor-bar">
     <div>
-      <span class="badge">brunorachiele.it &bull; Analisi Strutturale</span>
-      <h1>Osservatorio Sondaggi a Lungo Termine</h1>
-      <p>Tendenze a 3, 6 e 12 mesi e proiezioni statistiche basate sull'archivio storico dal 2020</p>
+      <h1>Fabbrica Post Settimanali &bull; brunorachiele.it</h1>
+      <p>Genera HTML statico congelato alla settimana selezionata, ottimizzato per Google Search e Blogger.</p>
     </div>
-    <div class="meta-box">
-      <span>Dato consolidato al</span>
-      <strong id="latest-date">Caricamento...</strong>
-      <span id="total-obs" style="font-size:11px; color:#cbd5e1;"></span>
-    </div>
-  </header>
-
-  <div class="controls">
-    <div class="party-pills" id="party-pills"></div>
-    <div class="horizon-select">
-      <label for="horizon">Orizzonte proiezione:</label>
-      <select id="horizon">
-        <option value="12">3 Mesi (+12 sett.)</option>
-        <option value="24" selected>6 Mesi (+24 sett.)</option>
-        <option value="52">12 Mesi (+52 sett.)</option>
-      </select>
+    <div class="btn-group">
+      <select id="week-select" class="date-picker" title="Scegli data consolidata"></select>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post Blogger</button>
     </div>
   </div>
 
-  <div class="grid-cards" id="kpi-cards"></div>
-
-  <div class="chart-box">
-    <div class="chart-header">
-      <h2 id="chart-title">Traiettoria storica e cono di proiezione</h2>
-      <span class="chart-legend-note">Linea continua: storico 12 mesi &bull; Linea tratteggiata: proiezione &bull; Area ombreggiata: intervallo di confidenza</span>
-    </div>
-    <div class="canvas-wrap">
-      <canvas id="projectionChart"></canvas>
-    </div>
+  <div class="panel">
+    <div class="panel-title">1. Codice HTML Statico Pronto per Blogger (Vista HTML)</div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" nel nuovo articolo su Blogger.</div>
   </div>
 
-  <div class="table-box">
-    <table>
-      <thead>
-        <tr>
-          <th>Partito</th>
-          <th>Ultimo Dato</th>
-          <th>Var. 3 Mesi</th>
-          <th>Var. 6 Mesi</th>
-          <th>Var. 1 Anno</th>
-          <th>Proiezione (<span id="th-horizon">6 Mesi</span>)</th>
-          <th>Forchetta Stimata</th>
-        </tr>
-      </thead>
-      <tbody id="summary-table"></tbody>
-    </table>
+  <div class="panel">
+    <div class="panel-title">2. Anteprima esatta di come apparirà nell'articolo</div>
+    <div id="post-preview"></div>
   </div>
 
-  <footer>
-    Elaborazione <strong>brunorachiele.it</strong> su dati Supermedia settimanale. Le proiezioni rappresentano una tendenza statistica basata sulla regressione degli ultimi 6 mesi e sulla volatilità storica, non una previsione elettorale certa.
-  </footer>
 </div>
 
 <script>
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 
 const PARTIES = [
-  { key: "Fratelli d'Italia", short: "FdI", color: "#0284c7" },
-  { key: "Partito Democratico", short: "PD", color: "#dc2626" },
-  { key: "Movimento 5 Stelle", short: "M5S", color: "#eab308" },
-  { key: "Forza Italia", short: "FI", color: "#2563eb" },
-  { key: "Lega", short: "Lega", color: "#16a34a" },
-  { key: "Alleanza Verdi e Sinistra", short: "AVS", color: "#15803d" },
-  { key: "Azione", short: "Azione", color: "#4f46e5" },
-  { key: "Italia Viva", short: "IV", color: "#db2777" }
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", area: "Centrodestra" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626", area: "Centrosinistra" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", area: "Opposizione" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb", area: "Centrodestra" },
+  { key: "Lega", short: "Lega", color: "#15803d", area: "Centrodestra" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", area: "Centrosinistra" },
+  { key: "Azione", short: "Azione", color: "#4f46e5", area: "Centro" },
+  { key: "Italia Viva", short: "IV", color: "#db2777", area: "Centro" },
+  { key: "+Europa", short: "+Eu", color: "#d97706", area: "Centro" },
+  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", area: "Centrodestra" },
+  { key: "Futuro Nazionale", short: "FN", color: "#1e293b", area: "Destra" }
 ];
 
 let allRows = [];
-let selectedParty = PARTIES[0].key;
-let chartInstance = null;
 
-function fmtNum(v, sign = false) {
-  if (v === null || isNaN(v)) return "—";
+function fmt(v, sign = false) {
+  if (v === null || isNaN(v)) return "n.d.";
   const s = v.toFixed(2).replace(".", ",") + "%";
   if (!sign) return s;
   return (v > 0 ? "+" : "") + s;
 }
 
-function diffClass(v) {
-  if (v === null || isNaN(v)) return "";
-  return v > 0 ? "up" : (v < 0 ? "down" : "");
+function fmtDiffBadge(v) {
+  if (v === null || isNaN(v)) return `<span style="color:#64748b;">n.d.</span>`;
+  const color = v > 0 ? "#15803d" : (v < 0 ? "#b91c1c" : "#475569");
+  const bg = v > 0 ? "#dcfce7" : (v < 0 ? "#fee2e2" : "#f1f5f9");
+  const arrow = v > 0 ? "▲ " : (v < 0 ? "▼ " : "• ");
+  return `<span style="display:inline-block; background:${bg}; color:${color}; font-weight:700; padding:2px 7px; border-radius:6px; font-size:12px;">${arrow}${fmt(v, true)}</span>`;
 }
 
-// Trova la rilevazione più vicina a N giorni prima
-function getPastValue(rows, partyKey, daysAgo) {
-  const latestDate = new Date(rows[rows.length - 1].data);
+function getPastValue(rowsSlice, partyKey, daysAgo) {
+  const latestDate = new Date(rowsSlice[rowsSlice.length - 1].data);
   const targetTime = latestDate.getTime() - daysAgo * 86400000;
   let closest = null;
   let minDiff = Infinity;
-  for (const r of rows) {
+  for (const r of rowsSlice) {
     const val = parseFloat(r[partyKey]);
     if (isNaN(val)) continue;
     const d = Math.abs(new Date(r.data).getTime() - targetTime);
@@ -282,235 +184,240 @@ function getPastValue(rows, partyKey, daysAgo) {
       closest = val;
     }
   }
-  return minDiff <= 35 * 86400000 ? closest : null;
+  return minDiff <= 38 * 86400000 ? closest : null;
 }
 
-// Regressione lineare ponderata sugli ultimi 26 punti + volatilità storica
-function computeProjection(rows, partyKey, weeksAhead) {
-  const valid = rows
+function computeStats(rowsSlice, partyKey) {
+  const valid = rowsSlice
     .map(r => ({ date: r.data, dateIt: r.data_it, val: parseFloat(r[partyKey]) }))
     .filter(d => !isNaN(d.val));
 
-  const recent = valid.slice(-26); // ultimi ~6 mesi
+  if (!valid.length) return null;
+
+  const lastVal = valid[valid.length - 1].val;
+  const v3m = getPastValue(rowsSlice, partyKey, 90);
+  const v6m = getPastValue(rowsSlice, partyKey, 180);
+  const v1y = getPastValue(rowsSlice, partyKey, 365);
+
+  // Regressione lineare ponderata sugli ultimi 26 punti (~6 mesi)
+  const recent = valid.slice(-26);
   const n = recent.length;
   let sumW = 0, sumWX = 0, sumWY = 0, sumWXX = 0, sumWXY = 0;
-
   recent.forEach((pt, i) => {
-    const w = 1 + (i / n); // peso maggiore alle settimane più recenti
+    const w = 1 + (i / n);
     sumW += w;
     sumWX += w * i;
     sumWY += w * pt.val;
     sumWXX += w * i * i;
     sumWXY += w * i * pt.val;
   });
-
-  const denom = (sumW * sumWXX - sumWX * sumWX);
+  const denom = sumW * sumWXX - sumWX * sumWX;
   const rawSlope = denom !== 0 ? (sumW * sumWXY - sumWX * sumWY) / denom : 0;
-  // Smorzamento della pendenza per evitare derive irrealistiche nel lungo periodo
   const slope = rawSlope * 0.65;
-  const lastVal = valid[valid.length - 1].val;
 
-  // Volatilità settimanale storica (deviazione standard delle differenze)
+  // Volatilità storica
   const diffs = [];
-  for (let i = 1; i < valid.length; i++) {
-    diffs.push(valid[i].val - valid[i - 1].val);
-  }
+  for (let i = 1; i < valid.length; i++) diffs.push(valid[i].val - valid[i - 1].val);
   const meanDiff = diffs.reduce((a, b) => a + b, 0) / (diffs.length || 1);
   const stdDev = Math.sqrt(diffs.reduce((a, b) => a + Math.pow(b - meanDiff, 2), 0) / (diffs.length || 1)) || 0.35;
 
-  const futurePoints = [];
-  const lastDate = new Date(valid[valid.length - 1].date);
+  // Proiezioni a 3 mesi (12 sett.) e 6 mesi (24 sett.)
+  const proj3m = Math.max(0.1, lastVal + slope * 12);
+  const margin3m = stdDev * Math.sqrt(12) * 1.15;
 
-  for (let step = 1; step <= weeksAhead; step++) {
-    const d = new Date(lastDate.getTime() + step * 7 * 86400000);
-    const label = d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" });
-    const proj = Math.max(0.1, lastVal + slope * step);
-    const margin = stdDev * Math.sqrt(step) * 1.15;
-    futurePoints.push({
-      label,
-      mid: +proj.toFixed(2),
-      upper: +(proj + margin).toFixed(2),
-      lower: +Math.max(0, proj - margin).toFixed(2)
-    });
-  }
+  const proj6m = Math.max(0.1, lastVal + slope * 24);
+  const margin6m = stdDev * Math.sqrt(24) * 1.15;
 
-  return { valid, futurePoints, lastVal };
+  return {
+    lastVal,
+    d3: v3m !== null ? lastVal - v3m : null,
+    d6: v6m !== null ? lastVal - v6m : null,
+    d12: v1y !== null ? lastVal - v1y : null,
+    proj3m,
+    low3m: Math.max(0, proj3m - margin3m),
+    high3m: proj3m + margin3m,
+    proj6m,
+    low6m: Math.max(0, proj6m - margin6m),
+    high6m: proj6m + margin6m,
+    history: valid.slice(-26) // ultimi 6 mesi per sparkline SVG statica
+  };
 }
 
-function renderAll() {
-  const weeksAhead = parseInt(document.getElementById("horizon").value, 10);
-  const horizonLabel = weeksAhead === 12 ? "3 Mesi" : (weeksAhead === 24 ? "6 Mesi" : "12 Mesi");
-  document.getElementById("th-horizon").textContent = horizonLabel;
+// Disegna una sparkline SVG statica (100% indicizzabile e congelata nel tempo)
+function buildSparklineSVG(points, color) {
+  if (!points || points.length < 2) return "";
+  const w = 130, h = 34, pad = 4;
+  const vals = points.map(p => p.val);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const range = (max - min) || 0.5;
 
-  const partyObj = PARTIES.find(p => p.key === selectedParty) || PARTIES[0];
-  const { valid, futurePoints, lastVal } = computeProjection(allRows, selectedParty, weeksAhead);
-
-  const v3m = getPastValue(allRows, selectedParty, 90);
-  const v6m = getPastValue(allRows, selectedParty, 180);
-  const v1y = getPastValue(allRows, selectedParty, 365);
-  const endProj = futurePoints[futurePoints.length - 1];
-
-  // Aggiorna KPI Cards del partito selezionato
-  const d3 = v3m !== null ? lastVal - v3m : null;
-  const d6 = v6m !== null ? lastVal - v6m : null;
-  const d1 = v1y !== null ? lastVal - v1y : null;
-
-  document.getElementById("kpi-cards").innerHTML = `
-    <div class="stat-card">
-      <div class="stat-label">${partyObj.short} &bull; Dato Consolidato</div>
-      <div class="stat-value" style="color:${partyObj.color}">${fmtNum(lastVal)}</div>
-      <div class="stat-sub">Ultima rilevazione utile</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Trend 6 Mesi</div>
-      <div class="stat-value ${diffClass(d6)}">${fmtNum(d6, true)}</div>
-      <div class="stat-sub">6 mesi fa: ${fmtNum(v6m)}</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Trend 12 Mesi</div>
-      <div class="stat-value ${diffClass(d1)}">${fmtNum(d1, true)}</div>
-      <div class="stat-sub">1 anno fa: ${fmtNum(v1y)}</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Proiezione a ${horizonLabel}</div>
-      <div class="stat-value">${fmtNum(endProj.mid)}</div>
-      <div class="stat-sub">Forchetta: <strong>${fmtNum(endProj.lower)} – ${fmtNum(endProj.upper)}</strong></div>
-    </div>
-  `;
-
-  // Aggiorna Grafico (ultimi 52 punti storici + proiezione)
-  const histSlice = valid.slice(-52);
-  const labels = [
-    ...histSlice.map(d => d.dateIt.slice(0, 5) + "/" + d.dateIt.slice(8, 10)),
-    ...futurePoints.map(f => f.label)
-  ];
-
-  const histData = [
-    ...histSlice.map(d => d.val),
-    ...Array(futurePoints.length).fill(null)
-  ];
-
-  const projData = [
-    ...Array(histSlice.length - 1).fill(null),
-    histSlice[histSlice.length - 1].val,
-    ...futurePoints.map(f => f.mid)
-  ];
-
-  const upperData = [
-    ...Array(histSlice.length - 1).fill(null),
-    histSlice[histSlice.length - 1].val,
-    ...futurePoints.map(f => f.upper)
-  ];
-
-  const lowerData = [
-    ...Array(histSlice.length - 1).fill(null),
-    histSlice[histSlice.length - 1].val,
-    ...futurePoints.map(f => f.lower)
-  ];
-
-  document.getElementById("chart-title").textContent = `${partyObj.key}: andamento storico e proiezione a ${horizonLabel.toLowerCase()}`;
-
-  if (chartInstance) chartInstance.destroy();
-  const ctx = document.getElementById("projectionChart").getContext("2d");
-  chartInstance = new Chart(ctx, {
-    type: "line",
-    data: {
-      labels,
-      datasets: [
-        {
-          label: "Storico Supermedia",
-          data: histData,
-          borderColor: partyObj.color,
-          backgroundColor: partyObj.color,
-          borderWidth: 3,
-          pointRadius: 2,
-          tension: 0.25
-        },
-        {
-          label: "Tendenza Proiettata",
-          data: projData,
-          borderColor: partyObj.color,
-          borderDash: [6, 6],
-          borderWidth: 2.5,
-          pointRadius: 0,
-          tension: 0.25
-        },
-        {
-          label: "Limite Superiore",
-          data: upperData,
-          borderColor: "transparent",
-          backgroundColor: partyObj.color + "22",
-          pointRadius: 0,
-          fill: "+1",
-          tension: 0.25
-        },
-        {
-          label: "Limite Inferiore",
-          data: lowerData,
-          borderColor: "transparent",
-          backgroundColor: "transparent",
-          pointRadius: 0,
-          fill: false,
-          tension: 0.25
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: "index", intersect: false },
-      plugins: {
-        legend: {
-          labels: {
-            filter: item => item.text !== "Limite Superiore" && item.text !== "Limite Inferiore"
-          }
-        },
-        tooltip: {
-          callbacks: {
-            label: ctx => {
-              if (ctx.parsed.y === null) return null;
-              return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2).replace(".", ",")}%`;
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          ticks: { callback: v => v + "%" },
-          grid: { color: "#f1f5f9" }
-        },
-        x: {
-          grid: { display: false },
-          ticks: { maxTicksLimit: 12 }
-        }
-      }
-    }
+  const coords = points.map((p, i) => {
+    const x = pad + (i / (points.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((p.val - min) / range) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
 
-  // Popola Tabella Comparativa di tutti i partiti
-  const tbody = document.getElementById("summary-table");
-  tbody.innerHTML = PARTIES.map(p => {
-    const res = computeProjection(allRows, p.key, weeksAhead);
-    const p3 = getPastValue(allRows, p.key, 90);
-    const p6 = getPastValue(allRows, p.key, 180);
-    const p12 = getPastValue(allRows, p.key, 365);
-    const df3 = p3 !== null ? res.lastVal - p3 : null;
-    const df6 = p6 !== null ? res.lastVal - p6 : null;
-    const df12 = p12 !== null ? res.lastVal - p12 : null;
-    const endP = res.futurePoints[res.futurePoints.length - 1];
+  const lastCoord = coords[coords.length - 1].split(",");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafico tendenza 6 mesi" style="display:block;">
+    <polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}" />
+    <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="3" fill="${color}" />
+  </svg>`;
+}
+
+function generateStaticHTML(endIndex) {
+  const rowsSlice = allRows.slice(0, endIndex + 1);
+  const latest = rowsSlice[rowsSlice.length - 1];
+  const dateIt = latest.data_it;
+  const dateIso = latest.data;
+
+  const activeParties = PARTIES
+    .map(p => ({ ...p, stats: computeStats(rowsSlice, p.key) }))
+    .filter(p => p.stats !== null)
+    .sort((a, b) => b.stats.lastVal - a.stats.lastVal);
+
+  const partyCardsHTML = activeParties.map(p => {
+    const s = p.stats;
+    const barWidth = Math.min(100, Math.round((s.lastVal / 35) * 100));
+    const sparkSVG = buildSparklineSVG(s.history, p.color);
 
     return `
-      <tr>
-        <td><span class="dot" style="background:${p.color}; margin-right:8px;"></span>${p.key}</td>
-        <td><strong>${fmtNum(res.lastVal)}</strong></td>
-        <td class="${diffClass(df3)}">${fmtNum(df3, true)}</td>
-        <td class="${diffClass(df6)}">${fmtNum(df6, true)}</td>
-        <td class="${diffClass(df12)}">${fmtNum(df12, true)}</td>
-        <td><strong>${fmtNum(endP.mid)}</strong></td>
-        <td><span class="range-badge">${fmtNum(endP.lower)} – ${fmtNum(endP.upper)}</span></td>
-      </tr>
-    `;
+  <article style="background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${p.color}; border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:0 2px 6px rgba(15,23,42,0.04);">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+      <div>
+        <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.5px;">${p.area}</span>
+        <h3 style="margin:2px 0 0 0; font-size:18px; font-weight:800; color:#0f172a;">${p.key} (${p.short})</h3>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        ${sparkSVG}
+        <div style="text-align:right;">
+          <div style="font-size:24px; font-weight:800; color:${p.color}; line-height:1.1;">${fmt(s.lastVal)}</div>
+          <div style="font-size:11px; color:#64748b;">Supermedia al ${dateIt}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; overflow:hidden; margin-bottom:12px;">
+      <div style="width:${barWidth}%; height:100%; background:${p.color}; border-radius:999px;"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; background:#f8fafc; padding:10px 12px; border-radius:8px; font-size:13px;">
+      <div>
+        <div style="color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">Var. 3 Mesi</div>
+        <div style="margin-top:3px;">${fmtDiffBadge(s.d3)}</div>
+      </div>
+      <div>
+        <div style="color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">Var. 6 Mesi</div>
+        <div style="margin-top:3px;">${fmtDiffBadge(s.d6)}</div>
+      </div>
+      <div>
+        <div style="color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">Var. 1 Anno</div>
+        <div style="margin-top:3px;">${fmtDiffBadge(s.d12)}</div>
+      </div>
+      <div>
+        <div style="color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">Proiezione 3 Mesi</div>
+        <div style="margin-top:3px; font-weight:800; color:#0f172a;">${fmt(s.proj3m)} <span style="font-weight:500; font-size:11px; color:#475569;">(${fmt(s.low3m)}–${fmt(s.high3m)})</span></div>
+      </div>
+      <div>
+        <div style="color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">Proiezione 6 Mesi</div>
+        <div style="margin-top:3px; font-weight:800; color:#0f172a;">${fmt(s.proj6m)} <span style="font-weight:500; font-size:11px; color:#475569;">(${fmt(s.low6m)}–${fmt(s.high6m)})</span></div>
+      </div>
+    </div>
+  </article>`;
+  }).join("\n");
+
+  const tableRowsHTML = activeParties.map(p => {
+    const s = p.stats;
+    return `
+      <tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:10px 8px; font-weight:700; color:#0f172a; text-align:left;">${p.key}</td>
+        <td style="padding:10px 8px; font-weight:800; color:${p.color}; text-align:right;">${fmt(s.lastVal)}</td>
+        <td style="padding:10px 8px; text-align:right;">${fmt(s.d3, true)}</td>
+        <td style="padding:10px 8px; text-align:right;">${fmt(s.d6, true)}</td>
+        <td style="padding:10px 8px; text-align:right;">${fmt(s.d12, true)}</td>
+        <td style="padding:10px 8px; font-weight:700; text-align:right;">${fmt(s.proj6m)}</td>
+      </tr>`;
   }).join("");
+
+  return `<!-- INIZIO BLOCCO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${dateIt}) -->
+<div style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#0f172a; line-height:1.6;">
+
+  <div style="background:#f6f8fa; border:1px solid #d0d7de; border-left:5px solid #0f4c81; border-radius:10px; padding:16px 18px; margin-bottom:20px;">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0f4c81; letter-spacing:0.5px;">Osservatorio Sondaggi a Lungo Termine &bull; Edizione del Venerdì</div>
+    <p style="margin:6px 0 0 0; font-size:15px; color:#1e293b;">
+      Analisi strutturale delle intenzioni di voto elaborata da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia fino al <strong>${dateIt}</strong> (${rowsSlice.length} rilevazioni storiche analizzate dal maggio 2020). Di seguito il dettaglio per singolo partito con le variazioni a 3, 6 e 12 mesi e le proiezioni statistiche tendenziali.
+    </p>
+  </div>
+
+  <!-- SPAZIO PER IL TUO COMMENTO EDITORIALE SETTIMANALE -->
+  <div style="margin-bottom:22px; font-size:16px; color:#1e293b;">
+    <p><em>[Inserisci qui la tua analisi politica settimanale sui principali movimenti di lungo periodo prima delle nuove rilevazioni del sabato...]</em></p>
+  </div>
+
+  <h2 style="font-size:20px; font-weight:800; color:#0f4c81; border-bottom:2px solid #e6f0fa; padding-bottom:6px; margin-bottom:16px;">
+    Schede Partito: Trend Storico e Proiezioni al ${dateIt}
+  </h2>
+
+  <!-- BOX SINGOLI PARTITI (HTML STATICO INDICIZZABILE DA GOOGLE) -->
+  ${partyCardsHTML}
+
+  <h2 style="font-size:19px; font-weight:800; color:#0f4c81; border-bottom:2px solid #e6f0fa; padding-bottom:6px; margin:26px 0 12px 0;">
+    Tabella Riassuntiva Variazioni di Lungo Periodo (${dateIt})
+  </h2>
+
+  <div style="overflow-x:auto; margin-bottom:24px; border:1px solid #e2e8f0; border-radius:10px;">
+    <table style="width:100%; border-collapse:collapse; font-size:13px; background:#ffffff;">
+      <thead>
+        <tr style="background:#f1f5f9; color:#334155; font-size:12px; text-transform:uppercase;">
+          <th style="padding:10px 8px; text-align:left;">Partito</th>
+          <th style="padding:10px 8px; text-align:right;">Dato ${dateIt}</th>
+          <th style="padding:10px 8px; text-align:right;">Var. 3 Mesi</th>
+          <th style="padding:10px 8px; text-align:right;">Var. 6 Mesi</th>
+          <th style="padding:10px 8px; text-align:right;">Var. 1 Anno</th>
+          <th style="padding:10px 8px; text-align:right;">Proiez. 6 Mesi</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${tableRowsHTML}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTA METODOLOGICA E TRASPARENZA (JTI / GOOGLE NEWS) -->
+  <section aria-label="Nota metodologica" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px 20px; margin-top:24px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di calcolo</h3>
+    <p style="margin:0 0 8px 0;">
+      <strong>1. Fonte dei dati e finestra temporale:</strong> L’elaborazione utilizza la serie storica della <em>Supermedia settimanale</em> archiviata da <strong>brunorachiele.it</strong> a partire dal 23 maggio 2020 (rilevazione consolidata al <strong>${dateIt}</strong>, pari a ${rowsSlice.length} osservazioni settimanali). La pubblicazione avviene il venerdì sulla base dei dati consolidati della settimana precedente, prima della diffusione delle nuove rilevazioni del sabato.
+    </p>
+    <p style="margin:0 0 8px 0;">
+      <strong>2. Calcolo delle variazioni (3, 6 e 12 mesi):</strong> Gli scostamenti di medio e lungo periodo confrontano l’ultima rilevazione consolidata con la Supermedia registrata rispettivamente 90, 180 e 365 giorni prima, così da isolare le tendenze strutturali dal rumore statistico settimanale.
+    </p>
+    <p style="margin:0 0 8px 0;">
+      <strong>3. Modello di proiezione e cono di incertezza:</strong> La proiezione a 3 e 6 mesi è ottenuta tramite una <em>regressione lineare ponderata</em> sugli ultimi 6 mesi (26 rilevazioni, con peso crescente sulle settimane più recenti) e coefficiente di smorzamento pari a 0,65 per evitare estrapolazioni lineari irrealistiche. La forchetta indicata tra parentesi rappresenta l’intervallo di confidenza stimato sulla <em>deviazione standard storica</em> settimanale di ciascun partito dal 2020 ad oggi.
+    </p>
+    <p style="margin:0; font-size:12px; color:#64748b;">
+      <strong>Avvertenza statistica:</strong> Le proiezioni costituiscono un esercizio di analisi tendenziale basato esclusivamente sull’andamento storico recente e sulla volatilità passata; non rappresentano previsioni elettorali né tengono conto di futuri eventi politici, candidature o variazioni della legge elettorale.
+    </p>
+  </section>
+
+</div>
+<!-- FINE BLOCCO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT -->`;
+}
+
+function updateOutput() {
+  const idx = parseInt(document.getElementById("week-select").value, 10);
+  const html = generateStaticHTML(idx);
+  document.getElementById("html-output").value = html;
+  document.getElementById("post-preview").innerHTML = html;
+}
+
+function copyPostHTML() {
+  const textarea = document.getElementById("html-output");
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 4000);
 }
 
 async function init() {
@@ -530,29 +437,20 @@ async function init() {
     const obj = {};
     headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
     return obj;
-  }).filter(r => r.data && r.data <= todayISO)
+  }).filter(r => r.data && r.data <= todayISO && r["Fratelli d'Italia"] !== "")
     .sort((a, b) => a.data.localeCompare(b.data));
 
-  const latest = allRows[allRows.length - 1];
-  document.getElementById("latest-date").textContent = latest.data_it;
-  document.getElementById("total-obs").textContent = `${allRows.length} rilevazioni dal 2020`;
-
-  const pillsWrap = document.getElementById("party-pills");
-  PARTIES.forEach(p => {
-    const btn = document.createElement("button");
-    btn.className = "pill" + (p.key === selectedParty ? " active" : "");
-    btn.innerHTML = `<span class="dot" style="background:${p.color}"></span>${p.short}`;
-    btn.onclick = () => {
-      selectedParty = p.key;
-      document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
-      btn.classList.add("active");
-      renderAll();
-    };
-    pillsWrap.appendChild(btn);
+  const select = document.getElementById("week-select");
+  allRows.slice(-15).reverse().forEach((r, revIdx) => {
+    const realIndex = allRows.length - 1 - revIdx;
+    const opt = document.createElement("option");
+    opt.value = realIndex;
+    opt.textContent = `Dati consolidati al ${r.data_it}` + (revIdx === 0 ? " (Ultima utile)" : "");
+    select.appendChild(opt);
   });
 
-  document.getElementById("horizon").onchange = renderAll;
-  renderAll();
+  select.onchange = updateOutput;
+  updateOutput();
 }
 
 init();
