@@ -140,7 +140,7 @@
   <div class="editor-bar">
     <div>
       <h1>Fabbrica Post del Giovedì &bull; Travasi di Voto</h1>
-      <p>Diagramma Sankey vettoriale + schede SEO indicizzabili pronte per Blogger.</p>
+      <p>Grafico vettoriale 100% responsive (zero scroll) + schede SEO indicizzabili per Blogger.</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="picker" title="Scegli rilevazione"></select>
@@ -174,7 +174,7 @@
 
   <div class="panel">
     <div class="panel-title">
-      <span>3. Anteprima Reale del Post del Giovedì (Sankey + Schede SEO)</span>
+      <span>3. Anteprima Reale del Post del Giovedì (Senza Scorrimento Orizzontale)</span>
     </div>
     <div class="preview-frame" id="flow-preview"></div>
   </div>
@@ -293,7 +293,7 @@ function computeFlows(currRow, prevRow) {
   return { losers, winners, flows };
 }
 
-// Diagramma Sankey Vettoriale migliorato: nastri fluidi e zero sovrapposizioni
+// Diagramma SVG fluido 100% senza scorrimento orizzontale su smartphone
 function buildFlowSVG(losers, winners, flows) {
   if (!losers.length || !winners.length) {
     return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px;">
@@ -301,99 +301,93 @@ function buildFlowSVG(losers, winners, flows) {
     </div>`;
   }
 
-  const rowH = 68;
+  // ViewBox compatto ottimizzato per adattarsi al 100% della larghezza mobile senza scroll
+  const svgW = 460;
+  const rowH = 66;
   const maxNodes = Math.max(losers.length, winners.length);
-  const svgH = Math.max(250, maxNodes * rowH + 44);
-  const svgW = 700;
-  const leftBoxW = 186;
-  const rightBoxW = 186;
-  const leftX = 12 + leftBoxW;
-  const rightX = svgW - 12 - rightBoxW;
+  const svgH = Math.max(230, maxNodes * rowH + 40);
+  const boxW = 122;
+  const leftX = 8 + boxW;
+  const rightX = svgW - 8 - boxW;
 
-  const leftStep = (svgH - 36) / losers.length;
-  const rightStep = (svgH - 36) / winners.length;
+  const leftStep = (svgH - 34) / losers.length;
+  const rightStep = (svgH - 34) / winners.length;
 
   const leftNodes = losers.map((l, i) => ({
-    ...l, x: leftX, y: 30 + leftStep * i + leftStep / 2
+    ...l, x: leftX, y: 28 + leftStep * i + leftStep / 2
   }));
 
   const rightNodes = winners.map((w, i) => ({
-    ...w, x: rightX, y: 30 + rightStep * i + rightStep / 2
+    ...w, x: rightX, y: 28 + rightStep * i + rightStep / 2
   }));
 
   const maxFlow = Math.max(...flows.map(f => f.value), 0.1);
-
-  // Ordiniamo i flussi dal più grande al più piccolo così i principali restano in primo piano
   const sortedForDraw = [...flows].sort((a, b) => a.value - b.value);
 
   const defsSVG = sortedForDraw.map((f, idx) => {
     const src = leftNodes[f.fromIdx];
     const dst = rightNodes[f.toIdx];
     return `
-      <linearGradient id="sankey-grad-${idx}" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="${src.color}" stop-opacity="0.32" />
-        <stop offset="50%" stop-color="${src.color}" stop-opacity="0.22" />
-        <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.42" />
+      <linearGradient id="sg-${idx}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${src.color}" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.48" />
       </linearGradient>`;
   }).join("");
 
   const pathsSVG = sortedForDraw.map((f, idx) => {
     const src = leftNodes[f.fromIdx];
     const dst = rightNodes[f.toIdx];
-    const strokeW = Math.max(4, Math.min(22, (f.value / maxFlow) * 20));
-    const cx1 = src.x + (dst.x - src.x) * 0.48;
-    const cx2 = src.x + (dst.x - src.x) * 0.52;
+    const strokeW = Math.max(4, Math.min(20, (f.value / maxFlow) * 18));
+    const cx1 = src.x + (dst.x - src.x) * 0.45;
+    const cx2 = src.x + (dst.x - src.x) * 0.55;
 
-    // Sfalsiamo la posizione del pill numerico (t = 0.38 o 0.62) per evitare collisioni al centro
-    const t = (idx % 2 === 0) ? 0.36 : 0.64;
+    const t = (idx % 2 === 0) ? 0.35 : 0.65;
     const invT = 1 - t;
-    const labelX = (invT * invT * invT * src.x) + (3 * invT * invT * t * cx1) + (3 * invT * t * t * cx2) + (t * t * t * (dst.x - 6));
+    const labelX = (invT * invT * invT * src.x) + (3 * invT * invT * t * cx1) + (3 * invT * t * t * cx2) + (t * t * t * (dst.x - 5));
     const labelY = (invT * invT * invT * src.y) + (3 * invT * invT * t * src.y) + (3 * invT * t * t * dst.y) + (t * t * t * dst.y);
 
     return `
-      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 7} ${dst.y}"
-            fill="none" stroke="url(#sankey-grad-${idx})" stroke-width="${strokeW}" stroke-linecap="butt" />
-      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 7} ${dst.y}"
-            fill="none" stroke="${dst.color}" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3,3" />
-      <polygon points="${dst.x},${dst.y} ${dst.x - 10},${dst.y - 6} ${dst.x - 10},${dst.y + 6}" fill="${dst.color}" />
-      ${f.value >= 0.05 ? `
-        <rect x="${labelX - 23}" y="${labelY - 9}" width="46" height="18" rx="9" fill="#ffffff" stroke="${dst.color}" stroke-opacity="0.45" stroke-width="1.2" />
-        <text x="${labelX}" y="${labelY + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
+      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 6} ${dst.y}"
+            fill="none" stroke="url(#sg-${idx})" stroke-width="${strokeW}" />
+      <polygon points="${dst.x},${dst.y} ${dst.x - 9},${dst.y - 5.5} ${dst.x - 9},${dst.y + 5.5}" fill="${dst.color}" />
+      ${f.value >= 0.04 ? `
+        <rect x="${labelX - 21}" y="${labelY - 8.5}" width="42" height="17" rx="8.5" fill="#ffffff" stroke="${dst.color}" stroke-opacity="0.5" stroke-width="1.2" />
+        <text x="${labelX}" y="${labelY + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
       ` : ""}
     `;
   }).join("");
 
   const leftSVG = leftNodes.map(n => `
-    <g transform="translate(12, ${n.y - 24})">
-      <rect x="0" y="0" width="${leftBoxW}" height="48" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
-      <rect x="0" y="0" width="5" height="48" rx="2" fill="${n.color}" />
+    <g transform="translate(8, ${n.y - 23})">
+      <rect x="0" y="0" width="${boxW}" height="46" rx="11" fill="#ffffff" stroke="#fecaca" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="46" rx="2" fill="${n.color}" />
       ${n.logo
-        ? `<image href="${LOGO_BASE}${n.logo}" x="12" y="8" width="32" height="32" />`
-        : `<circle cx="28" cy="24" r="15" fill="#e2e8f0" /><text x="28" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">?</text>`}
-      <text x="52" y="21" font-size="13" font-weight="800" fill="#0f172a">${n.short}</text>
-      <text x="52" y="37" font-size="11.5" font-weight="800" fill="#b91c1c">▼ -${fmt(n.amount)}</text>
+        ? `<image href="${LOGO_BASE}${n.logo}" x="9" y="8" width="30" height="30" />`
+        : `<circle cx="24" cy="23" r="14" fill="#e2e8f0" /><text x="24" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">?</text>`}
+      <text x="45" y="20" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="36" font-size="11" font-weight="800" fill="#b91c1c">▼ -${fmt(n.amount)}</text>
     </g>
   `).join("");
 
   const rightSVG = rightNodes.map(n => `
-    <g transform="translate(${rightX}, ${n.y - 24})">
-      <rect x="0" y="0" width="${rightBoxW}" height="48" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
-      <rect x="${rightBoxW - 5}" y="0" width="5" height="48" rx="2" fill="${n.color}" />
+    <g transform="translate(${rightX}, ${n.y - 23})">
+      <rect x="0" y="0" width="${boxW}" height="46" rx="11" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.4" />
+      <rect x="${boxW - 4}" y="0" width="4" height="46" rx="2" fill="${n.color}" />
       ${n.logo
-        ? `<image href="${LOGO_BASE}${n.logo}" x="12" y="8" width="32" height="32" />`
-        : `<circle cx="28" cy="24" r="15" fill="#e2e8f0" /><text x="28" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">+</text>`}
-      <text x="52" y="21" font-size="13" font-weight="800" fill="#0f172a">${n.short}</text>
-      <text x="52" y="37" font-size="11.5" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
+        ? `<image href="${LOGO_BASE}${n.logo}" x="9" y="8" width="30" height="30" />`
+        : `<circle cx="24" cy="23" r="14" fill="#e2e8f0" /><text x="24" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">+</text>`}
+      <text x="45" y="20" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="36" font-size="11" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
     </g>
   `).join("");
 
   return `
-  <div style="box-sizing:border-box; width:100%; overflow-x:auto; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #e2e8f0; border-radius:16px; padding:12px; box-shadow:0 4px 14px rgba(15,23,42,0.04);">
-    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:540px; height:auto; display:block;" role="img" aria-label="Diagramma dei flussi elettorali tra partiti">
+  <div style="box-sizing:border-box; width:100%; max-width:100%; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #e2e8f0; border-radius:16px; padding:8px; box-shadow:0 4px 14px rgba(15,23,42,0.04);">
+    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="width:100%; max-width:100%; height:auto; display:block;" role="img" aria-label="Diagramma dei flussi elettorali tra partiti">
       <defs>${defsSVG}</defs>
-      <text x="${12 + leftBoxW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c" letter-spacing="0.6">CHI CEDE CONSENSO</text>
-      <text x="${svgW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569" letter-spacing="0.6">DIRETTRICI DI FLUSSO</text>
-      <text x="${rightX + rightBoxW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d" letter-spacing="0.6">CHI GUADAGNA CONSENSO</text>
+      <text x="${8 + boxW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c" letter-spacing="0.4">CEDONO</text>
+      <text x="${svgW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.4">FLUSSI STIMATI</text>
+      <text x="${rightX + boxW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d" letter-spacing="0.4">ASSORBONO</text>
       ${pathsSVG}
       ${leftSVG}
       ${rightSVG}
@@ -401,14 +395,13 @@ function buildFlowSVG(losers, winners, flows) {
   </div>`;
 }
 
-// Schede HTML Semantiche Mobile-First per ciascun travaso (massima indicizzazione SEO su Google)
 function buildSEODirectiveCards(flows, prevDateIt, currDateIt) {
   const topFlows = [...flows].sort((a, b) => b.value - a.value).filter(f => f.value >= 0.04);
   if (!topFlows.length) return "";
 
   const maxVal = topFlows[0].value || 0.1;
 
-  return topFlows.map((f, idx) => {
+  return topFlows.map((f) => {
     const barPct = Math.min(100, Math.max(12, Math.round((f.value / maxVal) * 100)));
     const fromLogoHTML = f.from.logo
       ? `<img src="${LOGO_BASE}${f.from.logo}" alt="${f.from.key}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" />`
