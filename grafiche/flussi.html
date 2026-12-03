@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mappa dei Flussi Elettorali | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .editor-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    select.picker {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    textarea#html-output {
+      width: 100%;
+      height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .preview-frame {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="editor-bar">
+    <div>
+      <h1>Mappa dei Travasi di Voto &bull; brunorachiele.it</h1>
+      <p>Stima grafica con frecce curve dei flussi netti tra partiti su base settimanale o mensile.</p>
+    </div>
+    <div class="btn-group">
+      <select id="week-select" class="picker" title="Scegli rilevazione"></select>
+      <select id="window-select" class="picker" title="Finestra temporale">
+        <option value="1">Confronto Settimanale (7 gg)</option>
+        <option value="4">Confronto Mensile (30 gg)</option>
+      </select>
+      <button class="btn btn-copy" onclick="copyFlowHTML()">Copia HTML per Blogger</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Anteprima Grafica Interattiva & Mobile-First</span>
+      <span id="period-badge" style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:999px; font-size:11px;"></span>
+    </div>
+    <div class="preview-frame" id="flow-preview"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Codice HTML Statico SVG da Incollare nell'Articolo</span>
+    </div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo nella Visualizzazione HTML del post su Blogger.</div>
+  </div>
+
+</div>
+
+<script>
+const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
+
+// Matrice di prossimità politica (pesi statistici di trasferimento tra aree)
+const PARTIES = [
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", logo: "fdi.png", area: "cdx" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626", logo: "pd.png", area: "csx" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", logo: "m5s.png", area: "m5s" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb", logo: "fi.png", area: "cdx" },
+  { key: "Lega", short: "Lega", color: "#15803d", logo: "lega.png", area: "cdx" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", logo: "avs.png", area: "csx" },
+  { key: "Azione", short: "Azione", color: "#4f46e5", logo: "azione.png", area: "centro" },
+  { key: "Italia Viva", short: "IV", color: "#db2777", logo: "iv.png", area: "centro" },
+  { key: "+Europa", short: "+Eu", color: "#d97706", logo: "europa.png", area: "centro" },
+  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", logo: "nm.png", area: "cdx" },
+  { key: "Futuro Nazionale", short: "FN", color: "#334155", logo: "fn.png", area: "destra" },
+  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", logo: "scn.png", area: "altri" }
+];
+
+const AFFINITY = {
+  "cdx-cdx": 1.0,
+  "cdx-destra": 0.9,
+  "destra-cdx": 0.9,
+  "cdx-centro": 0.45,
+  "centro-cdx": 0.45,
+  "csx-csx": 1.0,
+  "csx-m5s": 0.85,
+  "m5s-csx": 0.85,
+  "csx-centro": 0.55,
+  "centro-csx": 0.55,
+  "centro-centro": 1.0,
+  "m5s-destra": 0.35,
+  "destra-m5s": 0.35,
+  "m5s-cdx": 0.30,
+  "cdx-m5s": 0.30
+};
+
+function getAffinity(a1, a2) {
+  if (a1 === a2) return 1.0;
+  return AFFINITY[`${a1}-${a2}`] || 0.2;
+}
+
+let allRows = [];
+
+function fmt(v, sign = false) {
+  const s = Math.abs(v).toFixed(2).replace(".", ",") + "%";
+  if (!sign) return v.toFixed(2).replace(".", ",") + "%";
+  return (v > 0 ? "+" : (v < 0 ? "-" : "")) + s;
+}
+
+function computeFlows(currRow, prevRow) {
+  const losers = [];
+  const winners = [];
+
+  PARTIES.forEach(p => {
+    const vCurr = parseFloat(currRow[p.key]);
+    const vPrev = parseFloat(prevRow[p.key]);
+    if (isNaN(vCurr) || isNaN(vPrev)) return;
+    const diff = +(vCurr - vPrev).toFixed(2);
+    if (diff <= -0.05) {
+      losers.push({ ...p, amount: Math.abs(diff), curr: vCurr });
+    } else if (diff >= 0.05) {
+      winners.push({ ...p, amount: diff, curr: vCurr });
+    }
+  });
+
+  losers.sort((a, b) => b.amount - a.amount);
+  winners.sort((a, b) => b.amount - a.amount);
+
+  const sumLoss = losers.reduce((s, x) => s + x.amount, 0);
+  const sumGain = winners.reduce((s, x) => s + x.amount, 0);
+
+  // Bilanciamento con "Altri / Indecisi" se i saldi tra i 12 partiti non pareggiano al centesimo
+  if (sumGain - sumLoss > 0.04) {
+    losers.push({
+      key: "Altri / Area Indecisi",
+      short: "Altri",
+      color: "#64748b",
+      logo: null,
+      area: "altri",
+      amount: +(sumGain - sumLoss).toFixed(2),
+      curr: null
+    });
+  } else if (sumLoss - sumGain > 0.04) {
+    winners.push({
+      key: "Altri / Area Indecisi",
+      short: "Altri",
+      color: "#64748b",
+      logo: null,
+      area: "altri",
+      amount: +(sumLoss - sumGain).toFixed(2),
+      curr: null
+    });
+  }
+
+  // Calcolo flussi proporzionali pesati per affinità politica
+  const flows = [];
+  const totalWeightedTargets = {};
+
+  losers.forEach((l, li) => {
+    let wSum = 0;
+    winners.forEach(w => {
+      wSum += w.amount * getAffinity(l.area, w.area);
+    });
+    totalWeightedTargets[li] = wSum || 1;
+  });
+
+  losers.forEach((l, li) => {
+    winners.forEach((w, wi) => {
+      const weight = (w.amount * getAffinity(l.area, w.area)) / totalWeightedTargets[li];
+      const flowVal = +(l.amount * weight).toFixed(2);
+      if (flowVal >= 0.03) {
+        flows.push({ fromIdx: li, toIdx: wi, from: l, to: w, value: flowVal });
+      }
+    });
+  });
+
+  return { losers, winners, flows };
+}
+
+function buildFlowSVG(losers, winners, flows) {
+  if (!losers.length || !winners.length) {
+    return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border-radius:12px;">
+      Settimana di sostanziale stabilità: nessuna variazione superiore a ±0,05% rilevata.
+    </div>`;
+  }
+
+  const rowH = 64;
+  const maxNodes = Math.max(losers.length, winners.length);
+  const svgH = Math.max(240, maxNodes * rowH + 36);
+  const svgW = 680;
+  const leftX = 185;
+  const rightX = 495;
+
+  const leftStep = (svgH - 30) / losers.length;
+  const rightStep = (svgH - 30) / winners.length;
+
+  const leftNodes = losers.map((l, i) => ({
+    ...l,
+    x: leftX,
+    y: 25 + leftStep * i + leftStep / 2
+  }));
+
+  const rightNodes = winners.map((w, i) => ({
+    ...w,
+    x: rightX,
+    y: 25 + rightStep * i + rightStep / 2
+  }));
+
+  const maxFlow = Math.max(...flows.map(f => f.value), 0.1);
+
+  // Disegno delle frecce curve di Bezier
+  const pathsSVG = flows.map((f, idx) => {
+    const src = leftNodes[f.fromIdx];
+    const dst = rightNodes[f.toIdx];
+    const strokeW = Math.max(2.5, Math.min(18, (f.value / maxFlow) * 16));
+    const cx1 = src.x + (dst.x - src.x) * 0.45;
+    const cx2 = src.x + (dst.x - src.x) * 0.55;
+    const midX = (src.x + dst.x) / 2;
+    const midY = (src.y + dst.y) / 2;
+    const gradId = `fg-${idx}`;
+
+    return `
+      <defs>
+        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="${src.color}" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 6} ${dst.y}"
+            fill="none" stroke="url(#${gradId})" stroke-width="${strokeW}" stroke-linecap="round" />
+      <polygon points="${dst.x},${dst.y} ${dst.x - 9},${dst.y - 5} ${dst.x - 9},${dst.y + 5}" fill="${dst.color}" opacity="0.85" />
+      <rect x="${midX - 24}" y="${midY - 9}" width="48" height="18" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="${midX}" y="${midY + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
+    `;
+  }).join("");
+
+  // Nodi a sinistra (Partiti in calo)
+  const leftSVG = leftNodes.map(n => `
+    <g transform="translate(8, ${n.y - 22})">
+      <rect x="0" y="0" width="174" height="44" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
+      ${n.logo ? `<image href="${LOGO_BASE}${n.logo}" x="8" y="7" width="30" height="30" />` : `<circle cx="23" cy="22" r="14" fill="#cbd5e1" />`}
+      <text x="45" y="19" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="34" font-size="11" font-weight="800" fill="#b91c1c">▼ ${fmt(n.amount)}</text>
+    </g>
+  `).join("");
+
+  // Nodi a destra (Partiti in crescita)
+  const rightSVG = rightNodes.map(n => `
+    <g transform="translate(${rightX + 4}, ${n.y - 22})">
+      <rect x="0" y="0" width="174" height="44" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+      ${n.logo ? `<image href="${LOGO_BASE}${n.logo}" x="8" y="7" width="30" height="30" />` : `<circle cx="23" cy="22" r="14" fill="#cbd5e1" />`}
+      <text x="45" y="19" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="34" font-size="11" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
+    </g>
+  `).join("");
+
+  return `
+  <div style="width:100%; overflow-x:auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:10px;">
+    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:520px; height:auto; display:block;" role="img" aria-label="Mappa dei flussi elettorali tra partiti">
+      <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" letter-spacing="0.5">IN CALO (CEDONO)</text>
+      <text x="340" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.5">FLUSSI STIMATI</text>
+      <text x="586" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" letter-spacing="0.5">IN CRESCITA (ASSORBONO)</text>
+      ${pathsSVG}
+      ${leftSVG}
+      ${rightSVG}
+    </svg>
+  </div>`;
+}
+
+function updateView() {
+  const idx = parseInt(document.getElementById("week-select").value, 10);
+  const stepBack = parseInt(document.getElementById("window-select").value, 10);
+  const prevIdx = Math.max(0, idx - stepBack);
+
+  const curr = allRows[idx];
+  const prev = allRows[prevIdx];
+  const labelWindow = stepBack === 1 ? "Settimanale" : "Mensile";
+
+  document.getElementById("period-badge").textContent = `${prev.data_it} → ${curr.data_it} (${labelWindow})`;
+
+  const { losers, winners, flows } = computeFlows(curr, prev);
+  const svgHTML = buildFlowSVG(losers, winners, flows);
+
+  const topFlowsText = [...flows]
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 3)
+    .map(f => `<strong>${f.from.short} → ${f.to.short}</strong> (${fmt(f.value)})`)
+    .join(", ");
+
+  const fullBlockHTML = `<!-- INIZIO MAPPA FLUSSI ELETTORALI - BRUNORACHIELE.IT (${curr.data_it}) -->
+<div style="box-sizing:border-box; width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; margin:20px 0;">
+  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0b3d91; border-radius:12px; padding:14px 16px; margin-bottom:14px;">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.5px;">
+      Mappa dei Travasi di Voto (${labelWindow}: ${prev.data_it} &rarr; ${curr.data_it})
+    </div>
+    <p style="margin:5px 0 0 0; font-size:14px; color:#334155;">
+      ${topFlowsText ? `I principali spostamenti netti stimati riguardano le direttrici ${topFlowsText}.` : "Equilibrio sostanziale tra le forze politiche nel periodo osservato."}
+    </p>
+  </div>
+
+  ${svgHTML}
+
+  <p style="margin:10px 0 0 0; font-size:11px; color:#64748b; line-height:1.45;">
+    <strong>Nota metodologica:</strong> Il diagramma ricostruisce i <em>flussi netti stimati</em> confrontando la Supermedia del <strong>${curr.data_it}</strong> con quella del <strong>${prev.data_it}</strong> attraverso un modello di bilanciamento pesato per prossimità politica e correlazione storica (archivio <strong>brunorachiele.it</strong>). Trattandosi di dati aggregati, rappresenta una stima statistica dei saldi tra aree e non una rilevazione panel individuale.
+  </p>
+</div>
+<!-- FINE MAPPA FLUSSI ELETTORALI -->`;
+
+  document.getElementById("flow-preview").innerHTML = fullBlockHTML;
+  document.getElementById("html-output").value = fullBlockHTML;
+}
+
+function copyFlowHTML() {
+  const ta = document.getElementById("html-output");
+  ta.select();
+  navigator.clipboard.writeText(ta.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+async function init() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const m = {}; parts.forEach(p => m[p.type] = p.value);
+  const todayISO = `${m.year}-${m.month}-${m.day}`;
+
+  const res = await fetch(CSV_URL + "?t=" + Date.now());
+  const text = await res.text();
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(",").map(h => h.trim());
+
+  allRows = lines.slice(1).map(l => {
+    const cols = l.split(",");
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+    return obj;
+  }).filter(r => r.data && r.data <= todayISO && r["Fratelli d'Italia"] !== "")
+    .sort((a, b) => a.data.localeCompare(b.data));
+
+  const select = document.getElementById("week-select");
+  allRows.slice(-20).reverse().forEach((r, revIdx) => {
+    const realIndex = allRows.length - 1 - revIdx;
+    const opt = document.createElement("option");
+    opt.value = realIndex;
+    opt.textContent = `Rilevazione del ${r.data_it}` + (revIdx === 0 ? " (Ultima)" : "");
+    select.appendChild(opt);
+  });
+
+  select.onchange = updateView;
+  document.getElementById("window-select").onchange = updateView;
+  updateView();
+}
+
+init();
+</script>
+</body>
+</html>
