@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osservatorio Lungo Termine & Proiezioni | brunorachiele.it</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --up: #16a34a;
+      --down: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+    header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
+    .meta-box {
+      background: rgba(255,255,255,0.08);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      text-align: right;
+    }
+    .meta-box strong { display: block; color: #38bdf8; font-size: 15px; }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .party-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .horizon-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-value { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .stat-sub { font-size: 12px; color: var(--muted); }
+    .up { color: var(--up); font-weight: 700; }
+    .down { color: var(--down); font-weight: 700; }
+
+    .chart-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chart-header h2 { font-size: 17px; font-weight: 800; }
+    .chart-legend-note { font-size: 12px; color: var(--muted); }
+    .canvas-wrap { position: relative; height: 370px; width: 100%; }
+
+    .table-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 13px 16px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; font-weight: 700; }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    .range-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">brunorachiele.it &bull; Analisi Strutturale</span>
+      <h1>Osservatorio Sondaggi a Lungo Termine</h1>
+      <p>Tendenze a 3, 6 e 12 mesi e proiezioni statistiche basate sull'archivio storico dal 2020</p>
+    </div>
+    <div class="meta-box">
+      <span>Dato consolidato al</span>
+      <strong id="latest-date">Caricamento...</strong>
+      <span id="total-obs" style="font-size:11px; color:#cbd5e1;"></span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="party-pills" id="party-pills"></div>
+    <div class="horizon-select">
+      <label for="horizon">Orizzonte proiezione:</label>
+      <select id="horizon">
+        <option value="12">3 Mesi (+12 sett.)</option>
+        <option value="24" selected>6 Mesi (+24 sett.)</option>
+        <option value="52">12 Mesi (+52 sett.)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-cards" id="kpi-cards"></div>
+
+  <div class="chart-box">
+    <div class="chart-header">
+      <h2 id="chart-title">Traiettoria storica e cono di proiezione</h2>
+      <span class="chart-legend-note">Linea continua: storico 12 mesi &bull; Linea tratteggiata: proiezione &bull; Area ombreggiata: intervallo di confidenza</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="projectionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Partito</th>
+          <th>Ultimo Dato</th>
+          <th>Var. 3 Mesi</th>
+          <th>Var. 6 Mesi</th>
+          <th>Var. 1 Anno</th>
+          <th>Proiezione (<span id="th-horizon">6 Mesi</span>)</th>
+          <th>Forchetta Stimata</th>
+        </tr>
+      </thead>
+      <tbody id="summary-table"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    Elaborazione <strong>brunorachiele.it</strong> su dati Supermedia settimanale. Le proiezioni rappresentano una tendenza statistica basata sulla regressione degli ultimi 6 mesi e sulla volatilità storica, non una previsione elettorale certa.
+  </footer>
+</div>
+
+<script>
+const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+
+const PARTIES = [
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0284c7" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#eab308" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb" },
+  { key: "Lega", short: "Lega", color: "#16a34a" },
+  { key: "Alleanza Verdi e Sinistra", short: "AVS", color: "#15803d" },
+  { key: "Azione", short: "Azione", color: "#4f46e5" },
+  { key: "Italia Viva", short: "IV", color: "#db2777" }
+];
+
+let allRows = [];
+let selectedParty = PARTIES[0].key;
+let chartInstance = null;
+
+function fmtNum(v, sign = false) {
+  if (v === null || isNaN(v)) return "—";
+  const s = v.toFixed(2).replace(".", ",") + "%";
+  if (!sign) return s;
+  return (v > 0 ? "+" : "") + s;
+}
+
+function diffClass(v) {
+  if (v === null || isNaN(v)) return "";
+  return v > 0 ? "up" : (v < 0 ? "down" : "");
+}
+
+// Trova la rilevazione più vicina a N giorni prima
+function getPastValue(rows, partyKey, daysAgo) {
+  const latestDate = new Date(rows[rows.length - 1].data);
+  const targetTime = latestDate.getTime() - daysAgo * 86400000;
+  let closest = null;
+  let minDiff = Infinity;
+  for (const r of rows) {
+    const val = parseFloat(r[partyKey]);
+    if (isNaN(val)) continue;
+    const d = Math.abs(new Date(r.data).getTime() - targetTime);
+    if (d < minDiff) {
+      minDiff = d;
+      closest = val;
+    }
+  }
+  return minDiff <= 35 * 86400000 ? closest : null;
+}
+
+// Regressione lineare ponderata sugli ultimi 26 punti + volatilità storica
+function computeProjection(rows, partyKey, weeksAhead) {
+  const valid = rows
+    .map(r => ({ date: r.data, dateIt: r.data_it, val: parseFloat(r[partyKey]) }))
+    .filter(d => !isNaN(d.val));
+
+  const recent = valid.slice(-26); // ultimi ~6 mesi
+  const n = recent.length;
+  let sumW = 0, sumWX = 0, sumWY = 0, sumWXX = 0, sumWXY = 0;
+
+  recent.forEach((pt, i) => {
+    const w = 1 + (i / n); // peso maggiore alle settimane più recenti
+    sumW += w;
+    sumWX += w * i;
+    sumWY += w * pt.val;
+    sumWXX += w * i * i;
+    sumWXY += w * i * pt.val;
+  });
+
+  const denom = (sumW * sumWXX - sumWX * sumWX);
+  const rawSlope = denom !== 0 ? (sumW * sumWXY - sumWX * sumWY) / denom : 0;
+  // Smorzamento della pendenza per evitare derive irrealistiche nel lungo periodo
+  const slope = rawSlope * 0.65;
+  const lastVal = valid[valid.length - 1].val;
+
+  // Volatilità settimanale storica (deviazione standard delle differenze)
+  const diffs = [];
+  for (let i = 1; i < valid.length; i++) {
+    diffs.push(valid[i].val - valid[i - 1].val);
+  }
+  const meanDiff = diffs.reduce((a, b) => a + b, 0) / (diffs.length || 1);
+  const stdDev = Math.sqrt(diffs.reduce((a, b) => a + Math.pow(b - meanDiff, 2), 0) / (diffs.length || 1)) || 0.35;
+
+  const futurePoints = [];
+  const lastDate = new Date(valid[valid.length - 1].date);
+
+  for (let step = 1; step <= weeksAhead; step++) {
+    const d = new Date(lastDate.getTime() + step * 7 * 86400000);
+    const label = d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" });
+    const proj = Math.max(0.1, lastVal + slope * step);
+    const margin = stdDev * Math.sqrt(step) * 1.15;
+    futurePoints.push({
+      label,
+      mid: +proj.toFixed(2),
+      upper: +(proj + margin).toFixed(2),
+      lower: +Math.max(0, proj - margin).toFixed(2)
+    });
+  }
+
+  return { valid, futurePoints, lastVal };
+}
+
+function renderAll() {
+  const weeksAhead = parseInt(document.getElementById("horizon").value, 10);
+  const horizonLabel = weeksAhead === 12 ? "3 Mesi" : (weeksAhead === 24 ? "6 Mesi" : "12 Mesi");
+  document.getElementById("th-horizon").textContent = horizonLabel;
+
+  const partyObj = PARTIES.find(p => p.key === selectedParty) || PARTIES[0];
+  const { valid, futurePoints, lastVal } = computeProjection(allRows, selectedParty, weeksAhead);
+
+  const v3m = getPastValue(allRows, selectedParty, 90);
+  const v6m = getPastValue(allRows, selectedParty, 180);
+  const v1y = getPastValue(allRows, selectedParty, 365);
+  const endProj = futurePoints[futurePoints.length - 1];
+
+  // Aggiorna KPI Cards del partito selezionato
+  const d3 = v3m !== null ? lastVal - v3m : null;
+  const d6 = v6m !== null ? lastVal - v6m : null;
+  const d1 = v1y !== null ? lastVal - v1y : null;
+
+  document.getElementById("kpi-cards").innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">${partyObj.short} &bull; Dato Consolidato</div>
+      <div class="stat-value" style="color:${partyObj.color}">${fmtNum(lastVal)}</div>
+      <div class="stat-sub">Ultima rilevazione utile</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Trend 6 Mesi</div>
+      <div class="stat-value ${diffClass(d6)}">${fmtNum(d6, true)}</div>
+      <div class="stat-sub">6 mesi fa: ${fmtNum(v6m)}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Trend 12 Mesi</div>
+      <div class="stat-value ${diffClass(d1)}">${fmtNum(d1, true)}</div>
+      <div class="stat-sub">1 anno fa: ${fmtNum(v1y)}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Proiezione a ${horizonLabel}</div>
+      <div class="stat-value">${fmtNum(endProj.mid)}</div>
+      <div class="stat-sub">Forchetta: <strong>${fmtNum(endProj.lower)} – ${fmtNum(endProj.upper)}</strong></div>
+    </div>
+  `;
+
+  // Aggiorna Grafico (ultimi 52 punti storici + proiezione)
+  const histSlice = valid.slice(-52);
+  const labels = [
+    ...histSlice.map(d => d.dateIt.slice(0, 5) + "/" + d.dateIt.slice(8, 10)),
+    ...futurePoints.map(f => f.label)
+  ];
+
+  const histData = [
+    ...histSlice.map(d => d.val),
+    ...Array(futurePoints.length).fill(null)
+  ];
+
+  const projData = [
+    ...Array(histSlice.length - 1).fill(null),
+    histSlice[histSlice.length - 1].val,
+    ...futurePoints.map(f => f.mid)
+  ];
+
+  const upperData = [
+    ...Array(histSlice.length - 1).fill(null),
+    histSlice[histSlice.length - 1].val,
+    ...futurePoints.map(f => f.upper)
+  ];
+
+  const lowerData = [
+    ...Array(histSlice.length - 1).fill(null),
+    histSlice[histSlice.length - 1].val,
+    ...futurePoints.map(f => f.lower)
+  ];
+
+  document.getElementById("chart-title").textContent = `${partyObj.key}: andamento storico e proiezione a ${horizonLabel.toLowerCase()}`;
+
+  if (chartInstance) chartInstance.destroy();
+  const ctx = document.getElementById("projectionChart").getContext("2d");
+  chartInstance = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Storico Supermedia",
+          data: histData,
+          borderColor: partyObj.color,
+          backgroundColor: partyObj.color,
+          borderWidth: 3,
+          pointRadius: 2,
+          tension: 0.25
+        },
+        {
+          label: "Tendenza Proiettata",
+          data: projData,
+          borderColor: partyObj.color,
+          borderDash: [6, 6],
+          borderWidth: 2.5,
+          pointRadius: 0,
+          tension: 0.25
+        },
+        {
+          label: "Limite Superiore",
+          data: upperData,
+          borderColor: "transparent",
+          backgroundColor: partyObj.color + "22",
+          pointRadius: 0,
+          fill: "+1",
+          tension: 0.25
+        },
+        {
+          label: "Limite Inferiore",
+          data: lowerData,
+          borderColor: "transparent",
+          backgroundColor: "transparent",
+          pointRadius: 0,
+          fill: false,
+          tension: 0.25
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          labels: {
+            filter: item => item.text !== "Limite Superiore" && item.text !== "Limite Inferiore"
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              if (ctx.parsed.y === null) return null;
+              return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2).replace(".", ",")}%`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => v + "%" },
+          grid: { color: "#f1f5f9" }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { maxTicksLimit: 12 }
+        }
+      }
+    }
+  });
+
+  // Popola Tabella Comparativa di tutti i partiti
+  const tbody = document.getElementById("summary-table");
+  tbody.innerHTML = PARTIES.map(p => {
+    const res = computeProjection(allRows, p.key, weeksAhead);
+    const p3 = getPastValue(allRows, p.key, 90);
+    const p6 = getPastValue(allRows, p.key, 180);
+    const p12 = getPastValue(allRows, p.key, 365);
+    const df3 = p3 !== null ? res.lastVal - p3 : null;
+    const df6 = p6 !== null ? res.lastVal - p6 : null;
+    const df12 = p12 !== null ? res.lastVal - p12 : null;
+    const endP = res.futurePoints[res.futurePoints.length - 1];
+
+    return `
+      <tr>
+        <td><span class="dot" style="background:${p.color}; margin-right:8px;"></span>${p.key}</td>
+        <td><strong>${fmtNum(res.lastVal)}</strong></td>
+        <td class="${diffClass(df3)}">${fmtNum(df3, true)}</td>
+        <td class="${diffClass(df6)}">${fmtNum(df6, true)}</td>
+        <td class="${diffClass(df12)}">${fmtNum(df12, true)}</td>
+        <td><strong>${fmtNum(endP.mid)}</strong></td>
+        <td><span class="range-badge">${fmtNum(endP.lower)} – ${fmtNum(endP.upper)}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function init() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const m = {}; parts.forEach(p => m[p.type] = p.value);
+  const todayISO = `${m.year}-${m.month}-${m.day}`;
+
+  const res = await fetch(CSV_URL + "?t=" + Date.now());
+  const text = await res.text();
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(",").map(h => h.trim());
+
+  allRows = lines.slice(1).map(l => {
+    const cols = l.split(",");
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+    return obj;
+  }).filter(r => r.data && r.data <= todayISO)
+    .sort((a, b) => a.data.localeCompare(b.data));
+
+  const latest = allRows[allRows.length - 1];
+  document.getElementById("latest-date").textContent = latest.data_it;
+  document.getElementById("total-obs").textContent = `${allRows.length} rilevazioni dal 2020`;
+
+  const pillsWrap = document.getElementById("party-pills");
+  PARTIES.forEach(p => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (p.key === selectedParty ? " active" : "");
+    btn.innerHTML = `<span class="dot" style="background:${p.color}"></span>${p.short}`;
+    btn.onclick = () => {
+      selectedParty = p.key;
+      document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderAll();
+    };
+    pillsWrap.appendChild(btn);
+  });
+
+  document.getElementById("horizon").onchange = renderAll;
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>
