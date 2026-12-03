@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Generatore Post del Lunedì • L'Agenda Parlamentare | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .editor-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
+    .btn-source { background: #334155; color: #fff; border: 1px solid #475569; }
+    .btn-source:hover { background: #475569; }
+    .btn-add { background: #0b3d91; color: #fff; }
+    .btn-add:hover { background: #1e3a8a; }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 960px) {
+      .grid-layout {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .bill-editor-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0b3d91;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .bill-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .bill-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    textarea#html-output {
+      height: 130px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="editor-bar">
+    <div>
+      <h1>Fabbrica Post del Lunedì &bull; L'Agenda Parlamentare</h1>
+      <p>Calendario settimanale di Camera e Senato, decreti-legge in scadenza e schede per i cittadini.</p>
+    </div>
+    <div class="btn-group">
+      <a href="https://www.camera.it/leg19/29" target="_blank" rel="noopener" class="btn btn-source">&#x1F3DB; Calendario Camera</a>
+      <a href="https://www.senato.it/3818" target="_blank" rel="noopener" class="btn btn-source">&#x1F3DB; Calendario Senato</a>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
+    </div>
+  </div>
+
+  <div class="grid-layout">
+
+    <!-- COLONNA SINISTRA: CONFIGURATORE RAPIDO -->
+    <div>
+
+      <!-- IMPORTATORE RAPIDO DA BOLLETTINO -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>&#x26A1; Importazione Rapida da Camera / Senato</span>
+        </div>
+        <p style="font-size:12px; color:#475569; margin-bottom:8px;">
+          Copia l'elenco dei lavori dal sito di Camera o Senato e incollalo qui: lo script crea subito le schede automatiche.
+        </p>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <select id="import-chamber" style="width:160px; font-weight:700;">
+            <option value="Camera">Camera (Montecitorio)</option>
+            <option value="Senato">Senato (Palazzo Madama)</option>
+          </select>
+          <button class="btn btn-add" style="flex:1; justify-content:center;" onclick="parseBulletinText()">Genera Schede dal Testo</button>
+        </div>
+        <textarea id="raw-bulletin" rows="4" placeholder="Esempio:&#10;DL 145/2026 - Disposizioni urgenti in materia di sicurezza e flussi migratori (scadenza 20 dicembre)&#10;DDL 1234 - Delega al Governo per la riforma fiscale e taglio IRPEF"></textarea>
+      </div>
+
+      <!-- DATA E INTRODUZIONE -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Impostazioni Edizione del Lunedì</span>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Data Lunedì di Pubblicazione (GG/MM/AAAA)</label>
+          <input type="text" id="monday-date-input" oninput="updateAll()" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Settimana Legislativa (es. 7 – 13 Dicembre 2026)</label>
+          <input type="text" id="week-range-input" oninput="updateAll()" />
+        </div>
+        <div>
+          <label class="field-label">Nota Introduttiva / Focus Politico della Settimana</label>
+          <textarea id="intro-input" rows="3" oninput="updateAll()"></textarea>
+        </div>
+      </div>
+
+      <!-- LISTA PROVVEDIMENTI -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Provvedimenti in Discussione</span>
+          <button class="btn btn-add" style="padding:6px 10px; font-size:11.5px;" onclick="addNewBill()">+ Aggiungi Provvedimento</button>
+        </div>
+        <div id="bills-editor-list"></div>
+      </div>
+
+      <!-- ARTICOLI CONSIGLIATI DAL FEED -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+          <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:10.5px;">Caricamento...</span>
+        </div>
+        <div style="display:grid; gap:8px;">
+          <select id="feed-select-1" onchange="updateAll()"></select>
+          <select id="feed-select-2" onchange="updateAll()"></select>
+          <select id="feed-select-3" onchange="updateAll()"></select>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLONNA DESTRA: TITOLO, CODICE E ANTEPRIMA -->
+    <div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Titolo SEO Pronto per Blogger</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="post-title-output" readonly style="flex:1; min-width:220px; font-weight:700;" />
+          <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+        </div>
+        <div id="title-toast" class="toast">Titolo copiato!</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>2. Codice HTML Statico Mobile-First (Vista HTML Blogger)</span>
+        </div>
+        <textarea id="html-output" readonly></textarea>
+        <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo nella Visualizzazione HTML di Blogger.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>3. Anteprima Reale del Post del Lunedì</span>
+        </div>
+        <div id="post-preview"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const COVER_IMG = "https://static.brunorachiele.it/agendaparlamentare.png";
+
+const STATUS_STYLES = {
+  "In Aula • Voto Finale": { bg: "#fee2e2", color: "#b91c1c", border: "#fca5a5" },
+  "Conversione Decreto-Legge": { bg: "#fef3c7", color: "#b45309", border: "#fcd34d" },
+  "In Aula • Esame Generale": { bg: "#dbeafe", color: "#1d4ed8", border: "#93c5fd" },
+  "Esame in Commissione": { bg: "#f1f5f9", color: "#334155", border: "#cbd5e1" },
+  "Question Time / Informativa": { bg: "#f3e8ff", color: "#6d28d9", border: "#d8b4fe" }
+};
+
+let bills = [
+  {
+    chamber: "Camera",
+    code: "DDL Bilancio",
+    status: "Esame in Commissione",
+    title: "Legge di Bilancio e manovra economica per il prossimo anno",
+    impact: "In Commissione Bilancio prosegue l'esame degli emendamenti su taglio del cuneo fiscale, detrazioni famiglie, pensioni e risorse per la sanità pubblica.",
+    deadline: "Approvazione entro fine dicembre"
+  },
+  {
+    chamber: "Senato",
+    code: "Conversione DL",
+    status: "In Aula • Voto Finale",
+    title: "Decreto-Legge su sicurezza urbana, giustizia e flussi migratori",
+    impact: "Voto definitivo a Palazzo Madama sul pacchetto sicurezza e sulle nuove procedure per i rimpatri e la tutela delle forze dell'ordine.",
+    deadline: "Scadenza costituzionale 60 giorni"
+  },
+  {
+    chamber: "Camera",
+    code: "DDL Riforme",
+    status: "In Aula • Esame Generale",
+    title: "Disposizioni in materia di semplificazione normativa e pubblica amministrazione",
+    impact: "Taglio ai tempi di risposta degli enti locali, digitalizzazione dei certificati anagrafici e snellimento delle autorizzazioni edilizie.",
+    deadline: "Calendario d'Aula settimanale"
+  }
+];
+
+let blogFeedPosts = [];
+
+function getTargetMonday() {
+  const now = new Date();
+  const day = now.getDay(); // 0=Dom, 1=Lun ... 6=Sab
+  const diffToMonday = day === 1 ? 0 : (day === 0 ? 1 : (8 - day));
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diffToMonday);
+
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate() + 6);
+
+  const fmtDate = (d) => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+  const mesi = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+
+  const rangeStr = mon.getMonth() === sun.getMonth()
+    ? `${mon.getDate()} – ${sun.getDate()} ${mesi[mon.getMonth()]} ${mon.getFullYear()}`
+    : `${mon.getDate()} ${mesi[mon.getMonth()]} – ${sun.getDate()} ${mesi[sun.getMonth()]} ${sun.getFullYear()}`;
+
+  return {
+    mondayIt: fmtDate(mon),
+    rangeStr
+  };
+}
+
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
+
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+
+  updateAll();
+};
+
+function parseBulletinText() {
+  const raw = document.getElementById("raw-bulletin").value.trim();
+  const defaultChamber = document.getElementById("import-chamber").value;
+  if (!raw) return;
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 8);
+  if (!lines.length) return;
+
+  const parsed = lines.map(line => {
+    const codeMatch = line.match(/\b(DL|DDL|AC|AS|D\.L\.|D\.D\.L\.)\s*n?\.?\s*\d+(?:\/\d+)?/i);
+    const code = codeMatch ? codeMatch[0].toUpperCase() : "Atto Parlamentare";
+    const isDL = /\b(DL|D\.L\.|DECRETO[- ]LEGGE)\b/i.test(line);
+    const cleanTitle = line.replace(codeMatch ? codeMatch[0] : "", "").replace(/^[\s\-–:]+/, "").trim();
+
+    return {
+      chamber: defaultChamber,
+      code,
+      status: isDL ? "Conversione Decreto-Legge" : "In Aula • Esame Generale",
+      title: cleanTitle || line,
+      impact: "Esame parlamentare previsto nel calendario dei lavori della settimana.",
+      deadline: isDL ? "Entro 60 gg dalla pubblicazione in G.U." : "Calendario settimanale"
+    };
+  });
+
+  bills = parsed;
+  renderBillsEditor();
+  updateAll();
+}
+
+function addNewBill() {
+  bills.push({
+    chamber: "Camera",
+    code: "DDL",
+    status: "In Aula • Esame Generale",
+    title: "Nuovo provvedimento in calendario",
+    impact: "Descrizione sintetica degli effetti principali per cittadini e imprese.",
+    deadline: "Questa settimana"
+  });
+  renderBillsEditor();
+  updateAll();
+}
+
+function removeBill(idx) {
+  if (bills.length <= 1) return;
+  bills.splice(idx, 1);
+  renderBillsEditor();
+  updateAll();
+}
+
+function renderBillsEditor() {
+  const container = document.getElementById("bills-editor-list");
+  container.innerHTML = "";
+
+  const statusOptions = Object.keys(STATUS_STYLES);
+
+  bills.forEach((b, idx) => {
+    const statusOptsHtml = statusOptions.map(st =>
+      `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`
+    ).join("");
+
+    container.innerHTML += `
+      <div class="bill-editor-card">
+        <div class="bill-editor-header">
+          <span style="font-size:11.5px; font-weight:900; color:#0b3d91;">PROVVEDIMENTO #${idx + 1}</span>
+          <button class="btn-del" onclick="removeBill(${idx})">Elimina</button>
+        </div>
+
+        <div class="bill-row-2">
+          <div>
+            <label class="field-label">Ramo Parlamento</label>
+            <select onchange="bills[${idx}].chamber=this.value; updateAll();">
+              <option value="Camera" ${b.chamber === "Camera" ? "selected" : ""}>Camera dei Deputati</option>
+              <option value="Senato" ${b.chamber === "Senato" ? "selected" : ""}>Senato della Repubblica</option>
+              <option value="Parlamento" ${b.chamber === "Parlamento" ? "selected" : ""}>Parlamento / Bicamerale</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Sigla Atto (es. DL 145/2026)</label>
+            <input type="text" value="${b.code}" oninput="bills[${idx}].code=this.value; updateAll();" />
+          </div>
+        </div>
+
+        <div class="bill-row-2">
+          <div>
+            <label class="field-label">Stato dell'Iter</label>
+            <select onchange="bills[${idx}].status=this.value; updateAll();">
+              ${statusOptsHtml}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Scadenza / Tempistica</label>
+            <input type="text" value="${b.deadline}" oninput="bills[${idx}].deadline=this.value; updateAll();" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <label class="field-label">Titolo del Provvedimento</label>
+          <input type="text" value="${b.title}" oninput="bills[${idx}].title=this.value; updateAll();" />
+        </div>
+
+        <div>
+          <label class="field-label">Cosa cambia in concreto (Spiegazione semplice)</label>
+          <textarea rows="2" oninput="bills[${idx}].impact=this.value; updateAll();">${b.impact}</textarea>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function updateAll() {
+  const mondayDate = document.getElementById("monday-date-input").value || "07/12/2026";
+  const weekRange = document.getElementById("week-range-input").value || "7 – 13 Dicembre 2026";
+  const introText = document.getElementById("intro-input").value || "";
+
+  const firstBill = bills[0];
+  const titleStr = firstBill
+    ? `Agenda Parlamentare (${mondayDate}): ${firstBill.title.slice(0, 58)}${firstBill.title.length > 58 ? "..." : ""}, le leggi e i decreti della settimana - Bruno Rachiele`
+    : `Agenda Parlamentare (${mondayDate}): le leggi e i decreti in discussione a Camera e Senato - Bruno Rachiele`;
+
+  document.getElementById("post-title-output").value = titleStr;
+
+  const cardsHTML = bills.map((b, idx) => {
+    const isCamera = b.chamber === "Camera";
+    const chamberBadgeBg = isCamera ? "#fef2f2" : "#eff6ff";
+    const chamberBadgeColor = isCamera ? "#b91c1c" : "#1d4ed8";
+    const chamberAccent = isCamera ? "#b91c1c" : "#1d4ed8";
+    const st = STATUS_STYLES[b.status] || STATUS_STYLES["In Aula • Esame Generale"];
+
+    return `
+    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${chamberAccent}; border-radius:14px; padding:16px 18px; margin-bottom:15px; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
+      
+      <!-- Riga Superiore: Ramo + Sigla + Stato -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <span style="display:inline-block; background:${chamberBadgeBg}; color:${chamberBadgeColor}; font-size:11px; font-weight:900; padding:3px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.3px;">
+            ${b.chamber}
+          </span>
+          <span style="display:inline-block; background:#0f172a; color:#ffffff; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">
+            ${b.code}
+          </span>
+        </div>
+        <span style="display:inline-block; background:${st.bg}; color:${st.color}; border:1px solid ${st.border}; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">
+          ${b.status}
+        </span>
+      </div>
+
+      <!-- Titolo Legge / Decreto -->
+      <h3 style="margin:0 0 8px 0; font-size:16.5px; font-weight:800; color:#0f172a; line-height:1.35;">
+        ${idx + 1}. ${b.title}
+      </h3>
+
+      <!-- Box Cosa Cambia in Concreto -->
+      <div style="background:#f8fafc; border:1px solid #f1f5f9; border-radius:10px; padding:10px 12px; font-size:13.5px; color:#334155; line-height:1.5; margin-bottom:8px;">
+        <strong style="color:#0f172a;">Cosa prevede:</strong> ${b.impact}
+      </div>
+
+      <!-- Tempistica -->
+      <div style="font-size:11.5px; font-weight:700; color:#64748b;">
+        &#x23F0; Tempistica / Iter: <span style="color:#0f172a;">${b.deadline}</span>
+      </div>
+
+    </article>`;
+  }).join("\n");
+
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  const relatedBlockHTML = selectedLinks.length ? `
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      Potrebbe interessarti anche:
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>` : "";
+
+  const fullBlockHTML = `<!-- INIZIO AGENDA PARLAMENTARE - BRUNORACHIELE.IT (${mondayDate}) -->
+<div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+
+  <!-- Immagine di Copertina Ufficiale -->
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 6px 18px rgba(15,23,42,0.08); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="L'Agenda Parlamentare: leggi e decreti della settimana (${mondayDate}) - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <!-- Box Introduttivo Editoriale -->
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
+      L'Agenda Parlamentare &bull; Settimana ${weekRange}
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
+      ${introText}
+    </p>
+  </div>
+
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
+    I Provvedimenti Chiave in Discussione Questa Settimana
+  </h2>
+
+  ${cardsHTML}
+
+  <!-- Nota Fonti Istituzionali -->
+  <section aria-label="Fonti istituzionali" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 6px 0; font-size:15px; font-weight:800; color:#0f172a;">Fonti istituzionali e monitoraggio iter</h3>
+    <p style="margin:0;">
+      Schede redatte da <strong>Bruno Rachiele</strong> su <a href="https://www.brunorachiele.it" style="color:#0b3d91; font-weight:700; text-decoration:underline;">brunorachiele.it</a> sulla base dei calendari ufficiali dei lavori d'Aula e delle Commissioni permanenti pubblicati dalla <a href="https://www.camera.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Camera dei Deputati</a> e dal <a href="https://www.senato.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Senato della Repubblica</a>.
+    </p>
+  </section>
+
+  ${relatedBlockHTML}
+
+</div>
+<!-- FINE AGENDA PARLAMENTARE - BRUNORACHIELE.IT -->`;
+
+  document.getElementById("html-output").value = fullBlockHTML;
+  document.getElementById("post-preview").innerHTML = fullBlockHTML;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function copyPostHTML() {
+  const ta = document.getElementById("html-output");
+  ta.select();
+  navigator.clipboard.writeText(ta.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function init() {
+  const target = getTargetMonday();
+  document.getElementById("monday-date-input").value = target.mondayIt;
+  document.getElementById("week-range-input").value = target.rangeStr;
+  document.getElementById("intro-input").value =
+    `Quali leggi, decreti-legge e riforme entrano nel vivo questa settimana a Montecitorio e Palazzo Madama? Ecco la guida sintetica di brunorachiele.it ai provvedimenti principali all'ordine del giorno di Camera e Senato.`;
+
+  renderBillsEditor();
+  updateAll();
+  loadBlogFeed();
+}
+
+init();
+</script>
+</body>
+</html>
