@@ -1,0 +1,14 @@
+{
+  "statoGenerale": "regolare",
+  "messaggioStato": "Programmazione settimanale regolare: tutte le rubriche e i sondaggi sono attivi.",
+  "avvisi": [
+    {
+      "id": 1,
+      "dal": "2026-12-24",
+      "al": "2027-01-06",
+      "tipo": "pausa_sondaggi",
+      "titolo": "Pausa Festività Natalizie (Sondaggi)",
+      "descrizione": "Durante le festività natalizie gli istituti demoscopici sospendono le rilevazioni. Proseguono regolarmente ogni mattina le Prime Pagine e la Rassegna Stampa."
+    }
+  ]
+}
