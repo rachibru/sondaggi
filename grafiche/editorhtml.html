@@ -3,146 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Generatore Supermedia Sondaggi Partiti - Bruno Rachiele</title>
-  <!-- Tailwind CSS per l'Editor -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     body { font-family: 'Inter', sans-serif; }
-
-    /* LAYOUT MOBILE-FIRST AD ALTO IMPATTO VISIVO */
-    .party-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 20px 0;
-    }
-    @media (min-width: 640px) {
-      .party-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .party-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-      position: relative;
-      overflow: hidden;
-      border-left: 6px solid #0056b3;
-    }
-
-    .party-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: #ffffff;
-      border: 2px solid #f1f5f9;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-      padding: 3px;
-      flex-shrink: 0;
-    }
-
-    .party-info { flex: 1; min-width: 0; }
-    
-    .party-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .party-name { font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase; line-height: 1.2; }
-    .party-coalition { font-size: 11px; color: #64748b; font-weight: 600; }
-
-    .party-metrics { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
-    .party-pct { font-size: 24px; font-weight: 900; color: #0f172a; }
-
-    /* BARRA DI PROGRESSO DINAMICA */
-    .progress-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: #f1f5f9;
-      border-radius: 3px;
-      margin-top: 6px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: 3px;
-    }
-
-    .trend-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .trend-up { background-color: #dcfce7; color: #15803d; }
-    .trend-down { background-color: #fee2e2; color: #b91c1c; }
-    .trend-eq { background-color: #f1f5f9; color: #475569; }
-
-    .seo-summary-box {
-      background: #f8fafc;
-      border-left: 4px solid #0056b3;
-      padding: 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 25px 0;
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.6;
-    }
-
-    .methodology-note-box {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin: 20px 0;
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.55;
-    }
-
-    .related-links-box {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 25px;
-    }
-    .related-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #0056b3;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .related-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      color: #1e293b;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 13.5px;
-    }
-    .related-item:last-child { border-bottom: none; }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen pb-12">
@@ -156,7 +23,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg leading-tight">Generatore Supermedia Partiti (Mobile-First)</h1>
-          <p class="text-xs text-slate-400">Card ad alto impatto per brunorachiele.it</p>
+          <p class="text-xs text-slate-400">Feed automatico Blogger &bull; Zero Schema duplicato &bull; brunorachiele.it</p>
         </div>
       </div>
       <div class="flex bg-slate-900 p-1 rounded-lg text-sm">
@@ -164,7 +31,7 @@
           <i class="fa-solid fa-pen-to-square mr-1.5"></i> Editor Dati
         </button>
         <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-4 py-1.5 rounded-md font-medium text-slate-400 hover:text-white">
-          <i class="fa-solid fa-code mr-1.5"></i> Anteprima & HTML Blogger
+          <i class="fa-solid fa-code mr-1.5"></i> Anteprima &amp; HTML Blogger
         </button>
       </div>
     </div>
@@ -186,7 +53,7 @@ FRATELLI D'ITALIA	../img/fdi.png	Centrodestra	28	28	29,00	28,33	28,65	-0,32
 PARTITO DEMOCRATICO	../img/pd.png	Centrosinistra	20	20,1	20,60	20,23	20,30	-0,07
 MOVIMENTO 5 STELLE	../img/m5s.png	Centrosinistra	13	12,9	12,60	12,83	11,90	0,93
 FORZA ITALIA	../img/fi.png	Centrodestra	7,5	6,8	7,20	7,17	7,45	-0,28
-FUTURO NAZIONALE	../img/iv.png	Destra Indipendente	6,5	7	5,8	6,43	6,20	0,23
+FUTURO NAZIONALE	../img/fn.png	Destra Indipendente	6,5	7	5,8	6,43	6,20	0,23
 ALLEANZA VERDI-SINISTRA	../img/avs.png	Centrosinistra	6,5	5,7	6,2	6,13	6,40	-0,27
 LEGA	../img/lega.png	Centrodestra	5	5,6	5,50	5,37	5,90	-0,53
 AZIONE	../img/azione.png	Terzo Polo	3	3,1	3,10	3,07	3,10	-0,03
@@ -194,38 +61,55 @@ ITALIA VIVA	../img/iv.png	Terzo Polo	2,5	2,5	2,20	2,40	2,35	0,05
 .+EUROPA	../img/europa.png	Centrosinistra	1,5	1,1	1,31	1,30	1,50	-0,20
 NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
           <button onclick="importFromSpreadsheet()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">
-            <i class="fa-solid fa-arrows-rotate"></i> Importa & Ordina Partiti
+            <i class="fa-solid fa-arrows-rotate"></i> Importa &amp; Ordina Partiti
           </button>
         </div>
 
+        <!-- SELETTORE AUTOMATICO DAL FEED DEL BLOG -->
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg space-y-3">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">2. Tre Articoli Consigliati</h2>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Link 1 (Auto-generato dalla data)</label>
-            <input type="text" id="link1-title" value="Sondaggio Politico 07 Novembre 2026 – Supermedia Bruno Rachiele" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-            <input type="text" id="link1-url" value="https://www.brunorachiele.it/2026/11/supermedia-sondaggi-politici-07-novembre-2026.html" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+            <h2 class="text-base font-bold text-blue-400">
+              <i class="fa-solid fa-rss mr-1"></i> 2. Tre Articoli Consigliati (Dal Feed)
+            </h2>
+            <button onclick="loadBlogFeed()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded">
+              <i class="fa-solid fa-rotate"></i> Aggiorna Feed
+            </button>
           </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Link 2</label>
-            <input type="text" id="link2-title" value="Scenari nuova legge elettorale Stabilicum" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-            <input type="text" id="link2-url" value="https://www.brunorachiele.it/p/scenari.html" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Link 3</label>
-            <input type="text" id="link3-title" value="Supermedia gradimento dei leader politici" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-            <input type="text" id="link3-url" value="https://www.brunorachiele.it/p/leader.html" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <p id="feed-status" class="text-[11px] text-emerald-400 font-medium">Caricamento articoli da brunorachiele.it...</p>
+
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 1</label>
+              <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
+              <input type="text" id="link1-title" oninput="updateAll()" value="Sondaggi politici a lungo termine: trend e proiezioni" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+              <input type="text" id="link1-url" oninput="updateAll()" value="https://www.brunorachiele.it/" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 2</label>
+              <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
+              <input type="text" id="link2-title" oninput="updateAll()" value="Flussi elettorali e travasi di voto tra partiti" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+              <input type="text" id="link2-url" oninput="updateAll()" value="https://www.brunorachiele.it/" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Articolo Consigliato 3</label>
+              <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-blue-300 mb-1"></select>
+              <input type="text" id="link3-title" oninput="updateAll()" value="Supermedia gradimento dei leader politici" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+              <input type="text" id="link3-url" oninput="updateAll()" value="https://www.brunorachiele.it/p/leader.html" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+            </div>
           </div>
         </div>
 
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg space-y-3">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">Metadati Articolo</h2>
+          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">3. Data &amp; Titolo SEO Blogger</h2>
           <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Data Sondaggio</label>
+            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Data Sondaggio (Estesa)</label>
             <input type="text" id="input-date" value="07 Novembre 2026" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">URL Post Articolo</label>
-            <input type="text" id="input-post-url" value="https://www.brunorachiele.it/2026/11/supermedia-sondaggi-politici-07-novembre-2026.html" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white">
+            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Data Numerica Titolo (GG/MM/AAAA)</label>
+            <input type="text" id="input-date-short" value="07/11/2026" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
           </div>
         </div>
       </div>
@@ -236,7 +120,7 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
           <h2 class="text-base font-bold text-blue-400">Partiti Inseriti</h2>
           <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="parties-count">0 partiti</span>
         </div>
-        <div id="parties-editor-list" class="space-y-2 max-h-[600px] overflow-y-auto pr-2"></div>
+        <div id="parties-editor-list" class="space-y-2 max-h-[680px] overflow-y-auto pr-2"></div>
       </div>
 
     </div>
@@ -246,51 +130,35 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
 
       <div class="lg:col-span-7 space-y-4">
         <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
-          <h2 class="font-bold text-white text-sm">Anteprima Post Blogger</h2>
-          <span class="text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full font-bold">1 Box/Riga su Mobile</span>
+          <h2 class="font-bold text-white text-sm">Anteprima Post Blogger (Mobile &amp; Desktop)</h2>
+          <span class="text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full font-bold">Zero Schema.org</span>
         </div>
 
-        <div id="captureArea" class="bg-white text-slate-800 p-6 rounded-xl shadow-2xl max-w-[800px] mx-auto">
-          
-          <div style="background-color: #f8f9fa; border-left: 5px solid #0056b3; padding: 15px 20px; margin-bottom: 20px; border-radius: 0 8px 8px 0;">
-            <p style="margin: 0 0 10px 0; font-size: 1.05rem;">
-              Di seguito la supermedia dei sondaggi politici italiani aggiornata al <strong id="pv-date">07 Novembre 2026</strong>, con le intenzioni di voto partito per partito ed i trend di variazione.
-            </p>
-            <div style="font-size: 0.9rem; color: #6c757d; font-weight: bold; text-transform: uppercase;">Supermedia a cura di Bruno Rachiele</div>
-          </div>
-
-          <!-- COPERTINA FISSA -->
-          <div style="margin-bottom: 20px;">
-            <img src="https://static.brunorachiele.it/supermedie_2027.png" alt="Supermedia Sondaggi Politici Bruno Rachiele" style="width: 100%; height: auto; border-radius: 8px; display: block;">
-          </div>
-
-          <!-- GRID BANNER PARTITI -->
-          <div id="pv-party-cards" class="party-grid"></div>
-
-          <!-- SINTESI TEXT SEO -->
-          <div id="pv-seo-summary" class="seo-summary-box"></div>
-
-          <!-- NOTA METODOLOGICA FONTI -->
-          <div id="pv-methodology-note" class="methodology-note-box">
-            <strong>Nota metodologica e fonti:</strong> I dati della presente Supermedia sono elaborati sulla base dei sondaggi politico-elettorali realizzati dai principali istituti demoscopici italiani e regolarmente depositati presso il portale ufficiale della Presidenza del Consiglio dei Ministri <a href="https://www.sondaggipoliticoelettorali.it/" target="_blank" rel="noopener" style="color: #0056b3; font-weight: 600; text-decoration: underline;">sondaggipoliticoelettorali.it</a>.
-          </div>
-
-          <!-- 3 ARTICOLI CONSIGLIATI -->
-          <div id="pv-related-box" class="related-links-box"></div>
-
-        </div>
+        <div id="captureArea" class="bg-white text-slate-800 p-5 rounded-xl shadow-2xl max-w-[800px] mx-auto"></div>
       </div>
 
       <div class="lg:col-span-5 space-y-4">
+        <!-- BOX TITOLO SEO -->
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-blue-400 text-xs uppercase">Titolo SEO Pronto per Blogger</h2>
+            <button onclick="copyTitle()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-copy"></i> Copia Titolo
+            </button>
+          </div>
+          <input type="text" id="output-title" readonly class="w-full bg-slate-950 text-white font-semibold text-xs p-2.5 rounded-lg border border-slate-700 focus:outline-none">
+        </div>
+
+        <!-- BOX CODICE HTML -->
         <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
           <h2 class="font-bold text-white text-sm">Codice HTML Finale Blogger</h2>
           <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-            <i class="fa-solid fa-copy"></i> Copia Codice
+            <i class="fa-solid fa-copy"></i> Copia Codice HTML
           </button>
         </div>
 
         <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
-          <textarea id="output-code" readonly rows="28" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+          <textarea id="output-code" readonly rows="26" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
         </div>
       </div>
 
@@ -299,18 +167,51 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
   </main>
 
   <script>
+    const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
+
     const COLOR_MAP = {
       "FRATELLI D'ITALIA": "#0b3c5d",
-      "PARTITO DEMOCRATICO": "#ef4444",
-      "MOVIMENTO 5 STELLE": "#f59e0b",
+      "PARTITO DEMOCRATICO": "#dc2626",
+      "MOVIMENTO 5 STELLE": "#d97706",
       "FORZA ITALIA": "#0284c7",
       "LEGA": "#15803d",
-      "ALLEANZA VERDI-SINISTRA": "#10b981",
+      "ALLEANZA VERDI-SINISTRA": "#059669",
       "FUTURO NAZIONALE": "#1e293b",
-      "AZIONE": "#9333ea",
-      "ITALIA VIVA": "#ec4899",
-      "+EUROPA": "#f97316",
-      "NOI MODERATI": "#3b82f6"
+      "AZIONE": "#6d28d9",
+      "ITALIA VIVA": "#db2777",
+      "+EUROPA": "#ea580c",
+      "NOI MODERATI": "#2563eb",
+      "SUD CHIAMA NORD": "#0284c7"
+    };
+
+    const DEFAULT_LOGOS = {
+      "FRATELLI D'ITALIA": "fdi.png",
+      "PARTITO DEMOCRATICO": "pd.png",
+      "MOVIMENTO 5 STELLE": "m5s.png",
+      "FORZA ITALIA": "fi.png",
+      "LEGA": "lega.png",
+      "ALLEANZA VERDI-SINISTRA": "avs.png",
+      "FUTURO NAZIONALE": "fn.png",
+      "AZIONE": "azione.png",
+      "ITALIA VIVA": "iv.png",
+      "+EUROPA": "europa.png",
+      "NOI MODERATI": "nm.png",
+      "SUD CHIAMA NORD": "scn.png"
+    };
+
+    const SHORT_NAMES = {
+      "FRATELLI D'ITALIA": "FdI",
+      "PARTITO DEMOCRATICO": "PD",
+      "MOVIMENTO 5 STELLE": "M5S",
+      "FORZA ITALIA": "FI",
+      "LEGA": "Lega",
+      "ALLEANZA VERDI-SINISTRA": "AVS",
+      "FUTURO NAZIONALE": "FN",
+      "AZIONE": "Azione",
+      "ITALIA VIVA": "IV",
+      "+EUROPA": "+Eu",
+      "NOI MODERATI": "NM",
+      "SUD CHIAMA NORD": "SCN"
     };
 
     const MESI_MAP = {
@@ -319,19 +220,104 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       "09": "Settembre", "10": "Ottobre", "11": "Novembre", "12": "Dicembre"
     };
 
+    let blogFeedPosts = [];
+
     let partiesData = [
-      { nome: "FRATELLI D'ITALIA", img: "../img/fdi.png", coalizione: "Centrodestra", val: "28.33", trend: -0.32 },
-      { nome: "PARTITO DEMOCRATICO", img: "../img/pd.png", coalizione: "Centrosinistra", val: "20.23", trend: -0.07 },
-      { nome: "MOVIMENTO 5 STELLE", img: "../img/m5s.png", coalizione: "Centrosinistra", val: "12.83", trend: 0.93 },
-      { nome: "FORZA ITALIA", img: "../img/fi.png", coalizione: "Centrodestra", val: "7.17", trend: -0.28 },
-      { nome: "FUTURO NAZIONALE", img: "../img/iv.png", coalizione: "Destra Indipendente", val: "6.43", trend: 0.23 },
-      { nome: "ALLEANZA VERDI-SINISTRA", img: "../img/avs.png", coalizione: "Centrosinistra", val: "6.13", trend: -0.27 },
-      { nome: "LEGA", img: "../img/lega.png", coalizione: "Centrodestra", val: "5.37", trend: -0.53 },
-      { nome: "AZIONE", img: "../img/azione.png", coalizione: "Terzo Polo", val: "3.07", trend: -0.03 },
-      { nome: "ITALIA VIVA", img: "../img/iv.png", coalizione: "Terzo Polo", val: "2.40", trend: 0.05 },
-      { nome: "+EUROPA", img: "../img/europa.png", coalizione: "Centrosinistra", val: "1.30", trend: -0.20 },
-      { nome: "NOI MODERATI", img: "../img/nm.png", coalizione: "Centrodestra", val: "1.17", trend: 0.17 }
+      { nome: "FRATELLI D'ITALIA", img: LOGO_BASE + "fdi.png", coalizione: "Centrodestra", val: "28.33", trend: -0.32 },
+      { nome: "PARTITO DEMOCRATICO", img: LOGO_BASE + "pd.png", coalizione: "Centrosinistra", val: "20.23", trend: -0.07 },
+      { nome: "MOVIMENTO 5 STELLE", img: LOGO_BASE + "m5s.png", coalizione: "Centrosinistra", val: "12.83", trend: 0.93 },
+      { nome: "FORZA ITALIA", img: LOGO_BASE + "fi.png", coalizione: "Centrodestra", val: "7.17", trend: -0.28 },
+      { nome: "FUTURO NAZIONALE", img: LOGO_BASE + "fn.png", coalizione: "Destra Indipendente", val: "6.43", trend: 0.23 },
+      { nome: "ALLEANZA VERDI-SINISTRA", img: LOGO_BASE + "avs.png", coalizione: "Centrosinistra", val: "6.13", trend: -0.27 },
+      { nome: "LEGA", img: LOGO_BASE + "lega.png", coalizione: "Centrodestra", val: "5.37", trend: -0.53 },
+      { nome: "AZIONE", img: LOGO_BASE + "azione.png", coalizione: "Terzo Polo", val: "3.07", trend: -0.03 },
+      { nome: "ITALIA VIVA", img: LOGO_BASE + "iv.png", coalizione: "Terzo Polo", val: "2.40", trend: 0.05 },
+      { nome: "+EUROPA", img: LOGO_BASE + "europa.png", coalizione: "Centrosinistra", val: "1.30", trend: -0.20 },
+      { nome: "NOI MODERATI", img: LOGO_BASE + "nm.png", coalizione: "Centrodestra", val: "1.17", trend: 0.17 }
     ];
+
+    // Normalizza il percorso immagine verso https://grafici.brunorachiele.it/img/
+    function resolveLogoUrl(rawImg, partyName) {
+      const upper = partyName.toUpperCase();
+      if (rawImg && rawImg.startsWith("http")) return rawImg;
+      if (rawImg && rawImg.includes("/")) {
+        const fileName = rawImg.split("/").pop();
+        if (upper === "FUTURO NAZIONALE" && fileName === "iv.png") {
+          return LOGO_BASE + "fn.png";
+        }
+        return LOGO_BASE + fileName;
+      }
+      return LOGO_BASE + (DEFAULT_LOGOS[upper] || "fdi.png");
+    }
+
+    // Caricamento automatico degli articoli recenti dal Feed JSONP di Blogger
+    function loadBlogFeed() {
+      const statusEl = document.getElementById("feed-status");
+      statusEl.innerText = "Sincronizzazione feed da brunorachiele.it...";
+      statusEl.className = "text-[11px] text-amber-400 font-medium";
+
+      const oldScript = document.getElementById("blogger-feed-script");
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement("script");
+      script.id = "blogger-feed-script";
+      script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+      script.onerror = function() {
+        statusEl.innerText = "Feed non raggiungibile offline (puoi comunque scrivere i link manualmente).";
+        statusEl.className = "text-[11px] text-red-400 font-medium";
+      };
+      document.body.appendChild(script);
+    }
+
+    window.handleBloggerFeed = function(data) {
+      const statusEl = document.getElementById("feed-status");
+      const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+
+      blogFeedPosts = entries.map(entry => {
+        const title = entry.title ? entry.title.$t.trim() : "Articolo";
+        const altLink = (entry.link || []).find(l => l.rel === "alternate");
+        const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+        const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+        return { title, url, pubDate };
+      }).filter(p => p.url);
+
+      if (!blogFeedPosts.length) {
+        statusEl.innerText = "Nessun articolo trovato nel feed.";
+        return;
+      }
+
+      statusEl.innerText = `Connesso! Caricati ${blogFeedPosts.length} articoli recenti dal blog.`;
+      statusEl.className = "text-[11px] text-emerald-400 font-medium";
+
+      [1, 2, 3].forEach((slot, idx) => {
+        const sel = document.getElementById(`feed-select-${slot}`);
+        sel.innerHTML = `<option value="">-- Scegli dal feed del blog (${blogFeedPosts.length} post) --</option>`;
+        blogFeedPosts.forEach((post, pIdx) => {
+          const opt = document.createElement("option");
+          opt.value = pIdx;
+          opt.textContent = `[${post.pubDate}] ${post.title}`;
+          sel.appendChild(opt);
+        });
+
+        // Pre-seleziona automaticamente gli ultimi 3 articoli (escludendo eventuali doppioni)
+        if (blogFeedPosts[idx]) {
+          sel.value = idx;
+          document.getElementById(`link${slot}-title`).value = blogFeedPosts[idx].title;
+          document.getElementById(`link${slot}-url`).value = blogFeedPosts[idx].url;
+        }
+      });
+
+      updateAll();
+    };
+
+    function applyFeedSelection(slot) {
+      const sel = document.getElementById(`feed-select-${slot}`);
+      const pIdx = sel.value;
+      if (pIdx === "" || !blogFeedPosts[pIdx]) return;
+      document.getElementById(`link${slot}-title`).value = blogFeedPosts[pIdx].title;
+      document.getElementById(`link${slot}-url`).value = blogFeedPosts[pIdx].url;
+      updateAll();
+    }
 
     function sortParties() {
       partiesData.sort((a, b) => {
@@ -369,7 +355,8 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       partiesData.forEach((item, index) => {
         list.innerHTML += `
           <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-700 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-            <div class="sm:col-span-3">
+            <div class="sm:col-span-4 flex items-center gap-2">
+              <img src="${item.img}" class="w-6 h-6 rounded-full bg-white object-contain p-0.5 flex-shrink-0" onerror="this.style.display='none'">
               <input type="text" value="${item.nome}" oninput="partiesData[${index}].nome=this.value; updateAll();" class="w-full bg-slate-800 text-white text-xs px-2 py-1 rounded border border-slate-600 font-bold">
             </div>
             <div class="sm:col-span-3">
@@ -381,8 +368,8 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
             <div class="sm:col-span-2">
               <input type="number" step="0.01" value="${item.trend}" oninput="partiesData[${index}].trend=parseFloat(this.value)||0; updateAll();" class="w-full bg-slate-800 text-emerald-400 font-bold text-xs px-2 py-1 rounded border border-slate-600 text-center">
             </div>
-            <div class="sm:col-span-2 flex justify-end">
-              <button onclick="partiesData.splice(${index},1); renderPartiesEditor(); updateAll();" class="text-red-400 text-xs hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+            <div class="sm:col-span-1 flex justify-end">
+              <button onclick="partiesData.splice(${index},1); renderPartiesEditor(); updateAll();" class="text-red-400 text-xs hover:text-red-300" title="Elimina"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `;
@@ -393,26 +380,17 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
       const rawText = document.getElementById('pasteInput').value.trim();
       if (!rawText) return;
 
-      // 1. ESTRAZIONE AUTOMATICA DATA (es. SUPERMEDIA 07/11/2026)
       const dateMatch = rawText.match(/(\d{2})[\/\-](\d{2})[\/\-](\d{4})/);
       if (dateMatch) {
         const dd = dateMatch[1];
         const mm = dateMatch[2];
         const yyyy = dateMatch[3];
         const nomeMese = MESI_MAP[mm] || "Novembre";
-        
-        const dataFormatted = `${dd} ${nomeMese} ${yyyy}`;
-        const urlSlug = `https://www.brunorachiele.it/${yyyy}/${mm}/supermedia-sondaggi-politici-${dd}-${nomeMese.toLowerCase()}-${yyyy}.html`;
 
-        document.getElementById('input-date').value = dataFormatted;
-        document.getElementById('input-post-url').value = urlSlug;
-
-        // Auto-generazione Titolo e Link 1
-        document.getElementById('link1-title').value = `Sondaggio Politico ${dataFormatted} – Supermedia Bruno Rachiele`;
-        document.getElementById('link1-url').value = urlSlug;
+        document.getElementById('input-date').value = `${dd} ${nomeMese} ${yyyy}`;
+        document.getElementById('input-date-short').value = `${dd}/${mm}/${yyyy}`;
       }
 
-      // 2. PARSING TABELLA PARTITI
       const lines = rawText.split('\n');
       let newParties = [];
 
@@ -422,7 +400,7 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
           let rawName = cols[0].replace(/^\./, '').toUpperCase();
           if (rawName.includes("PARTITI") || rawName.includes("STIMA") || rawName.includes("SUPERMEDIA")) return;
 
-          let rawImg = cols[1] || "../img/party.png";
+          let rawImg = resolveLogoUrl(cols[1], rawName);
           let rawCoalizione = cols[2] || "Indipendente";
           let rawVal = cols[cols.length - 3] ? cols[cols.length - 3].replace(',', '.') : (cols[3] ? cols[3].replace(',', '.') : "0.0");
           let rawTrend = cols[cols.length - 1] ? parseFloat(cols[cols.length - 1].replace(',', '.')) : 0;
@@ -442,293 +420,192 @@ NOI MODERATI	../img/nm.png	Centrodestra	1,5	0,9	1,1	1,17	1,00	0,17</textarea>
         sortParties();
         renderPartiesEditor();
         updateAll();
-        alert(`Data estratta e ${newParties.length} partiti ordinati con successo!`);
       }
     }
 
     function updateAll() {
       sortParties();
-      
+
       const dateVal = document.getElementById('input-date').value || "07 Novembre 2026";
-      const postUrl = document.getElementById('input-post-url').value || "https://www.brunorachiele.it";
+      const dateShort = document.getElementById('input-date-short').value || "07/11/2026";
 
-      document.getElementById('pv-date').innerText = dateVal;
-
-      // 1. RENDER CARDS PARTITI AD ALTO IMPATTO
-      const cardsBox = document.getElementById('pv-party-cards');
-      cardsBox.innerHTML = '';
-      let cardsHtmlForExport = '';
-
+      // Calcolo somme per coalizione (extra SEO & chiarezza immediata)
+      let sumCdx = 0, sumCsx = 0, sumTerzo = 0;
       partiesData.forEach(p => {
-        let trendVal = parseFloat(p.trend) || 0;
-        let badgeClass = 'trend-eq';
-        let symbol = '= 0,00';
-        let trendFormatted = trendVal.toFixed(2).replace('.', ',');
-
-        if (trendVal > 0) {
-          badgeClass = 'trend-up';
-          symbol = '▲ +' + trendFormatted;
-        } else if (trendVal < 0) {
-          badgeClass = 'trend-down';
-          symbol = '▼ ' + trendFormatted;
-        }
-
-        let pctVal = parseFloat(p.val.replace(',', '.')) || 0;
-        let brandColor = COLOR_MAP[p.nome] || "#0056b3";
-
-        const cardSnippet = `
-          <div class="party-card" style="border-left-color: ${brandColor};">
-            <img src="${p.img}" class="party-logo" alt="${p.nome}" onerror="this.src='https://placehold.co/100x100/0056b3/ffffff?text=Logo'">
-            <div class="party-info">
-              <div class="party-header-row">
-                <div class="party-name">${p.nome}</div>
-                <span class="trend-badge ${badgeClass}">${symbol}</span>
-              </div>
-              <div class="party-coalition">${p.coalizione}</div>
-              <div class="party-metrics">
-                <span class="party-pct">${p.val}%</span>
-              </div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${Math.min(pctVal * 2.5, 100)}%; background-color: ${brandColor};"></div>
-              </div>
-            </div>
-          </div>
-        `;
-        cardsBox.innerHTML += cardSnippet;
-        cardsHtmlForExport += cardSnippet;
+        const v = parseFloat(String(p.val).replace(',', '.')) || 0;
+        const c = (p.coalizione || "").toLowerCase();
+        if (c.includes("centrodestra")) sumCdx += v;
+        else if (c.includes("centrosinistra")) sumCsx += v;
+        else if (c.includes("terzo") || c.includes("centro")) sumTerzo += v;
       });
 
-      // 2. GENERAZIONE AUTOMATICA SINTESI SEO
-      let topParty = partiesData[0] || { nome: "Fratelli d'Italia", val: "28.33" };
-      let secondParty = partiesData[1] || { nome: "Partito Democratico", val: "20.23" };
-      let thirdParty = partiesData[2] || { nome: "Movimento 5 Stelle", val: "12.83" };
+      // Costruzione Card Partiti con stili inline 100% compatibili con Blogger Mobile (?m=1)
+      let cardsHtmlForExport = '';
+      partiesData.forEach(p => {
+        let trendVal = parseFloat(p.trend) || 0;
+        let badgeBg = '#f1f5f9', badgeColor = '#475569';
+        let symbol = '= 0,00%';
+        let trendFormatted = Math.abs(trendVal).toFixed(2).replace('.', ',');
 
-      let summaryHtml = `
-        <p style="margin:0 0 8px 0;"><strong>Analisi dei dati alla data del ${dateVal}:</strong></p>
-        <p style="margin:0;">
-          In base alla supermedia aggiornata, <strong>${topParty.nome}</strong> si conferma prima forza politica con il <strong>${topParty.val}%</strong> delle preferenze. 
-          Al secondo posto si colloca il <strong>${secondParty.nome}</strong> attestato al <strong>${secondParty.val}%</strong>, seguito dal <strong>${thirdParty.nome}</strong> al <strong>${thirdParty.val}%</strong>. 
-          Di seguito il dettaglio completo delle altre forze politiche registrate nell'ultima rilevazione nazionale.
-        </p>
-      `;
-      document.getElementById('pv-seo-summary').innerHTML = summaryHtml;
+        if (trendVal > 0) {
+          badgeBg = '#dcfce7'; badgeColor = '#15803d';
+          symbol = '▲ +' + trendFormatted + '%';
+        } else if (trendVal < 0) {
+          badgeBg = '#fee2e2'; badgeColor = '#b91c1c';
+          symbol = '▼ -' + trendFormatted + '%';
+        }
 
-      // 3. RENDER 3 LINK CONSIGLIATI
-      let l1T = document.getElementById('link1-title').value;
-      let l1U = document.getElementById('link1-url').value;
-      let l2T = document.getElementById('link2-title').value;
-      let l2U = document.getElementById('link2-url').value;
-      let l3T = document.getElementById('link3-title').value;
-      let l3U = document.getElementById('link3-url').value;
+        let pctVal = parseFloat(String(p.val).replace(',', '.')) || 0;
+        let pctFormatted = pctVal.toFixed(2).replace('.', ',');
+        let brandColor = COLOR_MAP[p.nome.toUpperCase()] || "#0b3d91";
+        let logoUrl = resolveLogoUrl(p.img, p.nome);
 
-      let relatedHtml = `
-        <div class="related-title"><i class="fa-solid fa-newspaper"></i> Potrebbe interessarti anche:</div>
-        <a class="related-item" href="${l1U}" target="_blank"><i class="fa-solid fa-chevron-right text-xs text-blue-600"></i> ${l1T}</a>
-        <a class="related-item" href="${l2U}" target="_blank"><i class="fa-solid fa-chevron-right text-xs text-blue-600"></i> ${l2T}</a>
-        <a class="related-item" href="${l3U}" target="_blank"><i class="fa-solid fa-chevron-right text-xs text-blue-600"></i> ${l3T}</a>
-      `;
-      document.getElementById('pv-related-box').innerHTML = relatedHtml;
+        cardsHtmlForExport += `
+    <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${brandColor}; border-radius:12px; padding:13px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+      <img src="${logoUrl}" alt="${p.nome}" width="48" height="48" style="width:48px; height:48px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="font-size:14px; font-weight:800; color:#0f172a; text-transform:uppercase; line-height:1.2; word-wrap:break-word;">${p.nome}</div>
+          <span style="background:${badgeBg}; color:${badgeColor}; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap; flex-shrink:0;">${symbol}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+          <span style="font-size:11px; color:#64748b; font-weight:600;">${p.coalizione}</span>
+          <span style="font-size:22px; font-weight:900; color:${brandColor}; line-height:1;">${pctFormatted}%</span>
+        </div>
+        <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; margin-top:6px; overflow:hidden;">
+          <div style="width:${Math.min(pctVal * 2.6, 100)}%; height:100%; background:${brandColor}; border-radius:999px;"></div>
+        </div>
+      </div>
+    </div>`;
+      });
 
-      generateFinalHtmlCode(dateVal, postUrl, cardsHtmlForExport, summaryHtml, relatedHtml);
-    }
+      // Sintesi SEO automatica
+      let top1 = partiesData[0] || { nome: "Fratelli d'Italia", val: "28.33" };
+      let top2 = partiesData[1] || { nome: "Partito Democratico", val: "20.23" };
+      let top3 = partiesData[2] || { nome: "Movimento 5 Stelle", val: "12.83" };
 
-    function generateFinalHtmlCode(dateVal, postUrl, cardsHtml, summaryHtml, relatedHtml) {
-      const now = new Date().toISOString();
-      const code = `<!-- METADATI SCHEMA.ORG (NEWSARTICLE) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "${postUrl}"
-  },
-  "url": "${postUrl}",
-  "headline": "Supermedia Sondaggi Politici - ${dateVal}",
-  "image": [
-    "https://static.brunorachiele.it/supermedie_2027.png"
-  ],
-  "datePublished": "${now}",
-  "dateModified": "${now}",
-  "author": {
-    "@type": "Person",
-    "name": "Bruno Rachiele",
-    "url": "https://bio.brunorachiele.it"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "brunorachiele.it",
-    "url": "https://www.brunorachiele.it",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://static.brunorachiele.it/logo.png"
-    }
-  },
-  "description": "Supermedia sondaggi politici aggiornata al ${dateVal}: intenzioni di voto dei partiti, trend e dati di preferenza."
-}
-<\/script>
+      const fmtPct = v => (parseFloat(String(v).replace(',', '.')) || 0).toFixed(2).replace('.', ',') + '%';
+      const s1 = SHORT_NAMES[top1.nome.toUpperCase()] || top1.nome;
+      const s2 = SHORT_NAMES[top2.nome.toUpperCase()] || top2.nome;
 
-<!-- STILI CSS DEDICATI BLOGGER (MOBILE-FIRST) -->
+      // Titolo SEO automatico
+      const seoTitle = `Supermedia sondaggi politici oggi (${dateShort}): ${s1} al ${fmtPct(top1.val)}, ${s2} al ${fmtPct(top2.val)}, tutti i dati - Bruno Rachiele`;
+      document.getElementById('output-title').value = seoTitle;
+
+      const summaryHtml = `
+      <p style="margin:0 0 8px 0; font-weight:800; color:#0f172a;">Sintesi dei dati alla data del ${dateVal}:</p>
+      <p style="margin:0;">
+        In base alla Supermedia elaborata da <strong>brunorachiele.it</strong>, <strong>${top1.nome}</strong> si conferma prima forza politica con il <strong>${fmtPct(top1.val)}</strong> delle intenzioni di voto. Al secondo posto si colloca il <strong>${top2.nome}</strong> attestato al <strong>${fmtPct(top2.val)}</strong>, seguito dal <strong>${top3.nome}</strong> al <strong>${fmtPct(top3.val)}</strong>. A livello di aree politiche, il <strong>Centrodestra</strong> raccoglie complessivamente il <strong>${sumCdx.toFixed(2).replace('.', ',')}%</strong> mentre il <strong>Centrosinistra</strong> si attesta al <strong>${sumCsx.toFixed(2).replace('.', ',')}%</strong>.
+      </p>`;
+
+      // 3 Articoli consigliati dal feed (senza target="_blank" per migliorare la navigazione interna)
+      const links = [
+        { t: document.getElementById('link1-title').value, u: document.getElementById('link1-url').value },
+        { t: document.getElementById('link2-title').value, u: document.getElementById('link2-url').value },
+        { t: document.getElementById('link3-title').value, u: document.getElementById('link3-url').value }
+      ].filter(l => l.t && l.u);
+
+      const relatedItemsHtml = links.map(l => `
+      <a href="${l.u}" style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:14px; line-height:1.35;">
+        <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+        <span>${l.t}</span>
+      </a>`).join("");
+
+      const finalPostHtml = `<!-- INIZIO SUPERMEDIA SONDAGGI POLITICI - BRUNORACHIELE.IT (${dateShort}) -->
 <style>
-  .sondaggi-container {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #2c3e50;
-    line-height: 1.6;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 10px;
-  }
-  .sondaggi-header {
-    background-color: #f8f9fa;
-    border-left: 5px solid #0056b3;
-    padding: 15px 20px;
-    margin-bottom: 20px;
-    border-radius: 0 8px 8px 0;
-  }
-  .sondaggi-credit {
-    font-size: 0.9rem;
-    color: #6c757d;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .sondaggio-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-    margin-bottom: 20px;
-  }
-
-  .party-grid {
+  .br-supermedia-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
-    margin: 20px 0;
+    margin: 18px 0;
   }
   @media (min-width: 640px) {
-    .party-grid { grid-template-columns: repeat(2, 1fr); }
+    .br-supermedia-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
-
-  .party-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-    position: relative;
-    overflow: hidden;
-    border-left: 6px solid #0056b3;
-  }
-  .party-logo {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    object-fit: contain;
-    background: #ffffff;
-    border: 2px solid #f1f5f9;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-    padding: 3px;
-    flex-shrink: 0;
-  }
-  .party-info { flex: 1; min-width: 0; }
-  .party-header-row { display: flex; justify-content: space-between; align-items: center; }
-  .party-name { font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase; line-height: 1.2; }
-  .party-coalition { font-size: 11px; color: #64748b; font-weight: 600; }
-  .party-metrics { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
-  .party-pct { font-size: 24px; font-weight: 900; color: #0f172a; }
-
-  .progress-bar-bg { width: 100%; height: 6px; background: #f1f5f9; border-radius: 3px; margin-top: 6px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; border-radius: 3px; }
-
-  .trend-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 3px; }
-  .trend-up { background-color: #dcfce7; color: #15803d; }
-  .trend-down { background-color: #fee2e2; color: #b91c1c; }
-  .trend-eq { background-color: #f1f5f9; color: #475569; }
-
-  .seo-summary-box {
-    background: #f8fafc;
-    border-left: 4px solid #0056b3;
-    padding: 16px;
-    border-radius: 0 8px 8px 0;
-    margin: 25px 0;
-    font-size: 14px;
-    color: #334155;
-    line-height: 1.6;
-  }
-
-  .methodology-note-box {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin: 20px 0;
-    font-size: 13px;
-    color: #475569;
-    line-height: 1.55;
-  }
-
-  .related-links-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 18px;
-    margin-top: 25px;
-  }
-  .related-title { font-size: 13px; font-weight: 800; text-transform: uppercase; color: #0056b3; letter-spacing: 0.5px; margin-bottom: 12px; }
-  .related-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; color: #1e293b; text-decoration: none; font-weight: 600; font-size: 13.5px; }
 </style>
 
-<div class="sondaggi-container">
+<div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
-  <!-- INTRODUZIONE E CREDIT -->
-  <div class="sondaggi-header">
-    <p>Di seguito la supermedia dei sondaggi politici italiani aggiornata al <strong>${dateVal}</strong>, con le intenzioni di voto ed i trend di variazione.</p>
-    <div class="sondaggi-credit">Supermedia a cura di Bruno Rachiele</div>
+  <!-- Box Introduttivo -->
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
+      Supermedia Settimanale &bull; Aggiornamento del ${dateVal}
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
+      Di seguito la Supermedia dei sondaggi politici italiani aggiornata al <strong>${dateVal}</strong>, con le intenzioni di voto partito per partito, le variazioni settimanali e i saldi delle coalizioni.
+    </p>
   </div>
 
-  <!-- COPERTINA SONDAGGI -->
-  <div class="sondaggio-card">
-    <img src="https://static.brunorachiele.it/supermedie_2027.png" alt="Supermedia Sondaggi Politici Bruno Rachiele" width="1200" height="675">
+  <!-- Immagine di Copertina Ufficiale -->
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="https://static.brunorachiele.it/supermedie_2027.png" alt="Supermedia Sondaggi Politici (${dateShort}) - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <!-- Riepilogo Coalizioni -->
+  <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-bottom:18px; text-align:center;">
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:10px 6px;">
+      <div style="font-size:10px; font-weight:800; color:#0369a1; text-transform:uppercase;">Centrodestra</div>
+      <div style="font-size:18px; font-weight:900; color:#0f172a; margin-top:2px;">${sumCdx.toFixed(2).replace('.', ',')}%</div>
+    </div>
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px 6px;">
+      <div style="font-size:10px; font-weight:800; color:#dc2626; text-transform:uppercase;">Centrosinistra</div>
+      <div style="font-size:18px; font-weight:900; color:#0f172a; margin-top:2px;">${sumCsx.toFixed(2).replace('.', ',')}%</div>
+    </div>
+    <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 6px;">
+      <div style="font-size:10px; font-weight:800; color:#6d28d9; text-transform:uppercase;">Area Centro</div>
+      <div style="font-size:18px; font-weight:900; color:#0f172a; margin-top:2px;">${sumTerzo.toFixed(2).replace('.', ',')}%</div>
+    </div>
   </div>
 
-  <!-- CARD PARTITI -->
-  <div class="party-grid">
-    ${cardsHtml}
+  <!-- Griglia Card Partiti -->
+  <div class="br-supermedia-grid">
+    ${cardsHtmlForExport}
   </div>
 
-  <!-- SINTESI TESTUALE AUTOMATICA PER GOOGLE -->
-  <div class="seo-summary-box">
+  <!-- Sintesi Testuale SEO -->
+  <div style="box-sizing:border-box; background:#f8fafc; border-left:4px solid #0b3d91; padding:16px; border-radius:0 12px 12px 0; margin:22px 0; font-size:14px; color:#334155; line-height:1.6;">
     ${summaryHtml}
   </div>
 
-  <!-- NOTA METODOLOGICA E FONTI -->
-  <div class="methodology-note-box">
-    <strong>Nota metodologica e fonti:</strong> I dati della presente Supermedia sono elaborati sulla base dei sondaggi politico-elettorali realizzati dai principali istituti demoscopici italiani e regolarmente depositati presso il portale ufficiale della Presidenza del Consiglio dei Ministri <a href="https://www.sondaggipoliticoelettorali.it/" target="_blank" rel="noopener" style="color: #0056b3; font-weight: 600; text-decoration: underline;">sondaggipoliticoelettorali.it</a>.
+  <!-- Nota Metodologica e Fonti -->
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:12px; padding:15px 16px; margin:20px 0; font-size:13px; color:#334155; line-height:1.55;">
+    <strong>Nota metodologica e fonti:</strong> I dati della presente Supermedia sono elaborati da <strong>brunorachiele.it</strong> sulla base dei sondaggi politico-elettorali realizzati dai principali istituti demoscopici italiani e regolarmente depositati presso il portale ufficiale del Dipartimento per l'Informazione e l'Editoria della Presidenza del Consiglio dei Ministri <a href="https://www.sondaggipoliticoelettorali.it/" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">sondaggipoliticoelettorali.it</a>.
+  </section>
+
+  <!-- 3 Articoli Consigliati -->
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:22px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      Potrebbe interessarti anche:
+    </div>
+    ${relatedItemsHtml}
   </div>
 
-  <!-- 3 ARTICOLI CONSIGLIATI -->
-  <div class="related-links-box">
-    ${relatedHtml}
-  </div>
+</div>
+<!-- FINE SUPERMEDIA SONDAGGI POLITICI - BRUNORACHIELE.IT -->`;
 
-</div>`;
+      document.getElementById('captureArea').innerHTML = finalPostHtml;
+      document.getElementById('output-code').value = finalPostHtml;
+    }
 
-      document.getElementById('output-code').value = code;
+    function copyTitle() {
+      const titleInput = document.getElementById('output-title');
+      titleInput.select();
+      navigator.clipboard.writeText(titleInput.value);
+      alert("Titolo SEO copiato!");
     }
 
     function copyGeneratedCode() {
       const codeArea = document.getElementById('output-code');
       codeArea.select();
-      document.execCommand('copy');
+      navigator.clipboard.writeText(codeArea.value);
       alert("Codice HTML copiato negli appunti!");
     }
 
     renderPartiesEditor();
     updateAll();
+    loadBlogFeed();
   </script>
 </body>
 </html>
