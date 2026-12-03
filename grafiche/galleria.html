@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Galleria &amp; Link Static • static.brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .header-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .header-bar h1 { font-size: 20px; font-weight: 800; }
+    .header-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      align-items: end;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    input:focus, select:focus { outline: none; border-color: #2563eb; background: #fff; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: #0b3d91; color: #fff; }
+    .btn-primary:hover { background: #1e3a8a; }
+    .btn-back { background: #334155; color: #fff; border: 1px solid #475569; }
+    .btn-back:hover { background: #475569; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .img-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .img-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+    }
+    .thumb-box {
+      width: 100%;
+      height: 165px;
+      background-color: #f8fafc;
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .thumb-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .file-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-all;
+    }
+    .file-path {
+      font-size: 11px;
+      color: #64748b;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .btn-copy-url {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy-url:hover { background: #15803d; }
+    .btn-copy-tag {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy-tag:hover { background: #dbeafe; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-bar">
+    <div>
+      <h1>Archivio Immagini &amp; Link &bull; static.brunorachiele.it</h1>
+      <p id="status-text">Caricamento automatico dal repository GitHub...</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-back">&larr; Torna alla Dashboard</a>
+      <button class="btn btn-primary" onclick="loadRepoImages()">&#x21bb; Aggiorna Lista</button>
+    </div>
+  </div>
+
+  <!-- IMPOSTAZIONI REPOSITORY & FILTRI -->
+  <div class="controls-panel">
+    <div>
+      <label>Utente GitHub</label>
+      <input type="text" id="gh-user" value="brunorachiele" onchange="saveConfigAndLoad()" />
+    </div>
+    <div>
+      <label>Nome Repository Statics</label>
+      <input type="text" id="gh-repo" value="statics" placeholder="es. statics o static" onchange="saveConfigAndLoad()" />
+    </div>
+    <div>
+      <label>Filtra per Cartella</label>
+      <select id="folder-filter" onchange="renderGallery()">
+        <option value="ALL">Tutte le cartelle</option>
+      </select>
+    </div>
+    <div>
+      <label>Cerca File (es. fdi, copertina, logo)</label>
+      <input type="text" id="search-input" placeholder="Scrivi nome file..." oninput="renderGallery()" />
+    </div>
+  </div>
+
+  <!-- GRIGLIA ANTEPRIME -->
+  <div id="gallery-grid" class="gallery-grid"></div>
+
+</div>
+
+<div id="toast" class="toast">Copiato negli appunti!</div>
+
+<script>
+const STATIC_DOMAIN = "https://static.brunorachiele.it";
+const IMAGE_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico"];
+
+let allImages = [];
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2800);
+}
+
+function copyText(txt, label) {
+  navigator.clipboard.writeText(txt);
+  showToast(label);
+}
+
+function saveConfigAndLoad() {
+  localStorage.setItem("br_gh_user", document.getElementById("gh-user").value.trim());
+  localStorage.setItem("br_gh_repo", document.getElementById("gh-repo").value.trim());
+  loadRepoImages();
+}
+
+async function loadRepoImages() {
+  const user = document.getElementById("gh-user").value.trim() || "brunorachiele";
+  const repo = document.getElementById("gh-repo").value.trim() || "statics";
+  const statusEl = document.getElementById("status-text");
+  const grid = document.getElementById("gallery-grid");
+
+  statusEl.textContent = `Lettura file dal repository ${user}/${repo} in corso...`;
+  grid.innerHTML = "";
+
+  // Prova prima branch main, poi master
+  const branches = ["main", "master"];
+  let treeData = null;
+
+  for (const branch of branches) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/git/trees/${branch}?recursive=1`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.tree)) {
+          treeData = data.tree;
+          break;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!treeData) {
+    statusEl.textContent = `Impossibile leggere ${user}/${repo}. Verifica che il nome del repository sia esatto e pubblico.`;
+    grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:20px; border-radius:12px; border:1px solid #fca5a5; color:#991b1b; font-size:13.5px;">
+      <strong>Repository non trovato o privato:</strong> controlla i campi <em>Utente GitHub</em> e <em>Nome Repository Statics</em> qui sopra (ad esempio <code>statics</code>, <code>static</code> o <code>static.brunorachiele.it</code>).
+    </div>`;
+    return;
+  }
+
+  allImages = treeData
+    .filter(item => item.type === "blob" && IMAGE_EXTS.some(ext => item.path.toLowerCase().endsWith(ext)))
+    .map(item => {
+      const parts = item.path.split("/");
+      const fileName = parts[parts.length - 1];
+      const folder = parts.length > 1 ? parts.slice(0, -1).join("/") : "Cartella principale (/)";
+      const fullUrl = `${STATIC_DOMAIN}/${item.path}`;
+      return { path: item.path, fileName, folder, fullUrl };
+    });
+
+  // Popola filtro cartelle
+  const folderSel = document.getElementById("folder-filter");
+  const uniqueFolders = [...new Set(allImages.map(i => i.folder))].sort();
+  folderSel.innerHTML = `<option value="ALL">Tutte le cartelle (${allImages.length})</option>` +
+    uniqueFolders.map(f => `<option value="${f}">${f}</option>`).join("");
+
+  statusEl.textContent = `Trovate ${allImages.length} immagini su ${STATIC_DOMAIN}`;
+  renderGallery();
+}
+
+function renderGallery() {
+  const grid = document.getElementById("gallery-grid");
+  const folderFilter = document.getElementById("folder-filter").value;
+  const search = document.getElementById("search-input").value.trim().toLowerCase();
+
+  const filtered = allImages.filter(img => {
+    const matchFolder = folderFilter === "ALL" || img.folder === folderFilter;
+    const matchSearch = !search || img.path.toLowerCase().includes(search);
+    return matchFolder && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:20px; border-radius:12px; border:1px solid #e2e8f0; color:#475569; text-align:center;">Nessuna immagine trovata con questi filtri.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(img => {
+    const imgTag = `<img src="${img.fullUrl}" alt="${img.fileName}" loading="lazy" />`;
+    const safeUrl = img.fullUrl.replace(/'/g, "\'");
+    const safeTag = imgTag.replace(/'/g, "\'").replace(/"/g, "&quot;");
+
+    return `
+    <div class="img-card">
+      <div class="thumb-box">
+        <a href="${img.fullUrl}" target="_blank" rel="noopener" title="Apri immagine a dimensione reale" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;">
+          <img src="${img.fullUrl}" alt="${img.fileName}" loading="lazy" />
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="file-name">${img.fileName}</div>
+        <div class="file-path">${img.fullUrl}</div>
+        <div class="card-actions">
+          <button class="btn-copy-url" onclick="copyText('${safeUrl}', 'URL copiato: ${img.fileName}')">Copia Link</button>
+          <button class="btn-copy-tag" onclick="copyText('${safeTag}', 'Tag <img> copiato!')">Copia &lt;img&gt;</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function init() {
+  const savedUser = localStorage.getItem("br_gh_user");
+  const savedRepo = localStorage.getItem("br_gh_repo");
+  if (savedUser) document.getElementById("gh-user").value = savedUser;
+  if (savedRepo) document.getElementById("gh-repo").value = savedRepo;
+  loadRepoImages();
+}
+
+init();
+</script>
+</body>
+</html>
