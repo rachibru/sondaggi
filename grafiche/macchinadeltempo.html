@@ -211,7 +211,7 @@
 <script>
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
-const COVER_IMG = "https://static.brunorachiele.it/supermedie_2027.png";
+const COVER_IMG = "https://static.brunorachiele.it/macchinadeltempo.png";
 
 const PARTIES = [
   { key: "Fratelli d'Italia", short: "FdI", color: "#0b3c5d", softBg: "#f0f9ff", logo: "fdi.png", area: "cdx" },
@@ -240,22 +240,21 @@ function fmt(v, sign = false) {
 
 function fmtBadge(v) {
   if (v === null || isNaN(v)) {
-    return `<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px;">n.d.</span>`;
+    return `<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;">n.d.</span>`;
   }
   const rounded = +v.toFixed(2);
   if (rounded > 0) {
-    return `<span style="display:inline-block; background:#dcfce7; color:#15803d; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">▲ +${rounded.toFixed(2).replace(".", ",")}%</span>`;
+    return `<span style="display:inline-block; background:#dcfce7; color:#15803d; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap;">▲ +${rounded.toFixed(2).replace(".", ",")}%</span>`;
   } else if (rounded < 0) {
-    return `<span style="display:inline-block; background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">▼ -${Math.abs(rounded).toFixed(2).replace(".", ",")}%</span>`;
+    return `<span style="display:inline-block; background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap;">▼ -${Math.abs(rounded).toFixed(2).replace(".", ",")}%</span>`;
   }
-  return `<span style="display:inline-block; background:#f1f5f9; color:#475569; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">= 0,00%</span>`;
+  return `<span style="display:inline-block; background:#f1f5f9; color:#475569; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap;">= 0,00%</span>`;
 }
 
-// Calcola la data del primo martedì successivo alla rilevazione CSV
 function getNextTuesdayIt(isoDateStr) {
   const [y, m, d] = isoDateStr.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
-  const dayOfWeek = dt.getUTCDay(); // 0=Dom, 1=Lun, 2=Mar ... 6=Sab
+  const dayOfWeek = dt.getUTCDay();
   let daysToAdd = (2 - dayOfWeek + 7) % 7;
   if (daysToAdd === 0) daysToAdd = 7;
   dt.setUTCDate(dt.getUTCDate() + daysToAdd);
@@ -303,7 +302,6 @@ window.handleBloggerFeed = function(data) {
   if (allRows.length) updateView();
 };
 
-// Trova la riga più vicina a targetIsoDate entro una tolleranza di giorni
 function findClosestRow(rowsSlice, targetIsoDate, maxDaysTolerance = 35) {
   const targetTime = new Date(targetIsoDate).getTime();
   let bestRow = null;
@@ -334,21 +332,18 @@ function updateView() {
 
   document.getElementById("tuesday-badge").textContent = `Uscita Martedì ${tuesdayDateIt}`;
 
-  // Calcolo date storiche di confronto
   const currDt = new Date(curr.data);
   const iso1y = new Date(currDt.getTime() - 365 * 86400000).toISOString().slice(0, 10);
   const iso2y = new Date(currDt.getTime() - 730 * 86400000).toISOString().slice(0, 10);
 
   const row1y = findClosestRow(rowsSlice, iso1y, 30);
   const row2y = findClosestRow(rowsSlice, iso2y, 35);
-  // Prima rilevazione utile dopo le elezioni politiche del 25/09/2022
   const rowLegStart = rowsSlice.find(r => r.data >= "2022-09-26") || rowsSlice[0];
 
   const date1yIt = row1y ? row1y.data_it : "1 anno fa";
   const date2yIt = row2y ? row2y.data_it : "2 anni fa";
   const dateLegIt = rowLegStart ? rowLegStart.data_it : "Inizio Legislatura";
 
-  // Analisi partiti
   const partyStats = PARTIES.map(p => {
     const vNow = parsePartyVal(curr, p.key);
     if (vNow === null) return null;
@@ -368,7 +363,6 @@ function updateView() {
     };
   }).filter(Boolean).sort((a, b) => b.vNow - a.vNow);
 
-  // Calcolo saldi coalizioni (Centrodestra vs Centrosinistra)
   const sumArea = (row, areas) => {
     if (!row) return 0;
     return PARTIES.filter(p => areas.includes(p.area))
@@ -383,7 +377,6 @@ function updateView() {
   const csx1y = sumArea(row1y, ["csx"]);
   const csxLeg = sumArea(rowLegStart, ["csx"]);
 
-  // Top Gainer e Top Loser a 1 anno
   const with1y = partyStats.filter(p => p.diff1y !== null);
   const topGainer1y = [...with1y].sort((a, b) => b.diff1y - a.diff1y)[0];
   const topLoser1y = [...with1y].sort((a, b) => a.diff1y - b.diff1y)[0];
@@ -392,75 +385,133 @@ function updateView() {
     ? `Sondaggi politici oggi vs 1 e 2 anni fa (${tuesdayDateIt}): ${topGainer1y.short} (${fmt(topGainer1y.diff1y, true)}) e ${topLoser1y.short} (${fmt(topLoser1y.diff1y, true)}), il bilancio della legislatura - Bruno Rachiele`
     : `Sondaggi politici oggi vs 1 e 2 anni fa (${tuesdayDateIt}): com'è cambiato il consenso in Italia - Bruno Rachiele`;
 
-  // Cards comparazione storica per partito
+  // Podio Migliore e Peggiore dell'ultimo anno
+  const podiumHTML = (topGainer1y && topLoser1y) ? `
+  <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; margin-bottom:18px;">
+    <div style="box-sizing:border-box; background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border:1px solid #86efac; border-radius:14px; padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <img src="${LOGO_BASE}${topGainer1y.logo}" alt="${topGainer1y.key}" width="38" height="38" style="width:38px; height:38px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #bbf7d0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
+        <div style="min-width:0;">
+          <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:#15803d; letter-spacing:0.4px;">Top Crescita (12 Mesi)</div>
+          <div style="font-size:14px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${topGainer1y.key}</div>
+          <div style="font-size:11px; color:#166534; font-weight:600;">Oggi al ${fmt(topGainer1y.vNow)}</div>
+        </div>
+      </div>
+      <div style="background:#16a34a; color:#ffffff; font-size:14px; font-weight:900; padding:6px 10px; border-radius:10px; white-space:nowrap; flex-shrink:0;">
+        ▲ ${fmt(topGainer1y.diff1y, true)}
+      </div>
+    </div>
+
+    <div style="box-sizing:border-box; background:linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border:1px solid #fca5a5; border-radius:14px; padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <img src="${LOGO_BASE}${topLoser1y.logo}" alt="${topLoser1y.key}" width="38" height="38" style="width:38px; height:38px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #fecaca; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
+        <div style="min-width:0;">
+          <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:#b91c1c; letter-spacing:0.4px;">Maggior Calo (12 Mesi)</div>
+          <div style="font-size:14px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${topLoser1y.key}</div>
+          <div style="font-size:11px; color:#991b1b; font-weight:600;">Oggi al ${fmt(topLoser1y.vNow)}</div>
+        </div>
+      </div>
+      <div style="background:#dc2626; color:#ffffff; font-size:14px; font-weight:900; padding:6px 10px; border-radius:10px; white-space:nowrap; flex-shrink:0;">
+        ▼ ${fmt(topLoser1y.diff1y, true)}
+      </div>
+    </div>
+  </div>` : "";
+
+  // Cards comparazione storica per partito (design pulito a barre + timeline saldi)
   const cardsHTML = partyStats.map(p => {
     const maxBar = 35;
     const wNow = Math.min(100, Math.max(4, Math.round((p.vNow / maxBar) * 100)));
     const w1y = p.v1y !== null ? Math.min(100, Math.max(4, Math.round((p.v1y / maxBar) * 100))) : 0;
     const w2y = p.v2y !== null ? Math.min(100, Math.max(4, Math.round((p.v2y / maxBar) * 100))) : 0;
+    const wLeg = p.vLeg !== null ? Math.min(100, Math.max(4, Math.round((p.vLeg / maxBar) * 100))) : 0;
 
     return `
-    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${p.color}; border-radius:12px; padding:14px 16px; margin-bottom:14px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-top:4px solid ${p.color}; border-radius:14px; padding:16px; margin-bottom:15px; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
+      
+      <!-- Header Partito -->
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <img src="${LOGO_BASE}${p.logo}" alt="${p.key}" width="38" height="38" style="width:38px; height:38px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
+          <img src="${LOGO_BASE}${p.logo}" alt="${p.key}" width="40" height="40" style="width:40px; height:40px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
           <div>
-            <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a; text-transform:uppercase; line-height:1.2;">${p.key}</h3>
-            <div style="font-size:11px; color:#64748b; margin-top:2px;">Dato attuale al ${curr.data_it}</div>
+            <h3 style="margin:0; font-size:15.5px; font-weight:900; color:#0f172a; text-transform:uppercase; line-height:1.2;">${p.key}</h3>
+            <div style="font-size:11px; color:#64748b; margin-top:2px;">Rilevazione attuale al <strong>${curr.data_it}</strong></div>
           </div>
         </div>
         <div style="text-align:right; flex-shrink:0;">
-          <div style="font-size:23px; font-weight:900; color:${p.color}; line-height:1;">${fmt(p.vNow)}</div>
-          <div style="margin-top:4px;">${fmtBadge(p.diff1y)} <span style="font-size:10px; color:#64748b;">vs 1 anno</span></div>
+          <div style="font-size:25px; font-weight:900; color:${p.color}; line-height:1; letter-spacing:-0.5px;">${fmt(p.vNow)}</div>
         </div>
       </div>
 
-      <!-- Barre Comparazione Temporale -->
-      <div style="background:#f8fafc; border-radius:9px; padding:9px 11px; space-y:6px; font-size:11.5px;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
-          <span style="width:76px; font-weight:800; color:#0f172a; flex-shrink:0;">Oggi</span>
-          <div style="flex:1; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+      <!-- Grafico a Barre Orizzontali Cronologiche -->
+      <div style="background:#f8fafc; border:1px solid #f1f5f9; border-radius:10px; padding:11px 12px; font-size:12px;">
+        
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
+          <span style="width:86px; font-weight:800; color:#0f172a; flex-shrink:0;">Oggi</span>
+          <div style="flex:1; height:9px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
             <div style="width:${wNow}%; height:100%; background:${p.color}; border-radius:999px;"></div>
           </div>
-          <span style="width:48px; text-align:right; font-weight:800; color:#0f172a;">${fmt(p.vNow)}</span>
+          <span style="width:52px; text-align:right; font-weight:900; color:${p.color};">${fmt(p.vNow)}</span>
         </div>
 
         ${p.v1y !== null ? `
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
-          <span style="width:76px; font-weight:600; color:#475569; flex-shrink:0;">1 anno fa</span>
-          <div style="flex:1; height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-            <div style="width:${w1y}%; height:100%; background:#64748b; border-radius:999px;"></div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
+          <span style="width:86px; font-weight:600; color:#334155; flex-shrink:0;">1 anno fa</span>
+          <div style="flex:1; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+            <div style="width:${w1y}%; height:100%; background:#475569; border-radius:999px;"></div>
           </div>
-          <span style="width:48px; text-align:right; font-weight:700; color:#475569;">${fmt(p.v1y)}</span>
+          <span style="width:52px; text-align:right; font-weight:700; color:#334155;">${fmt(p.v1y)}</span>
         </div>` : ""}
 
         ${p.v2y !== null ? `
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="width:76px; font-weight:600; color:#64748b; flex-shrink:0;">2 anni fa</span>
-          <div style="flex:1; height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
+          <span style="width:86px; font-weight:600; color:#64748b; flex-shrink:0;">2 anni fa</span>
+          <div style="flex:1; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
             <div style="width:${w2y}%; height:100%; background:#94a3b8; border-radius:999px;"></div>
           </div>
-          <span style="width:48px; text-align:right; font-weight:700; color:#64748b;">${fmt(p.v2y)}</span>
+          <span style="width:52px; text-align:right; font-weight:700; color:#64748b;">${fmt(p.v2y)}</span>
         </div>` : ""}
+
+        ${p.vLeg !== null ? `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="width:86px; font-weight:600; color:#64748b; flex-shrink:0;">Inizio Leg.</span>
+          <div style="flex:1; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+            <div style="width:${wLeg}%; height:100%; background:#cbd5e1; border-radius:999px;"></div>
+          </div>
+          <span style="width:52px; text-align:right; font-weight:700; color:#64748b;">${fmt(p.vLeg)}</span>
+        </div>` : ""}
+
       </div>
 
-      <!-- Riga Saldi Storici -->
-      <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:8px; text-align:center; font-size:11px;">
-        <div style="background:#f8fafc; border:1px solid #f1f5f9; border-radius:7px; padding:5px 4px;">
-          <div style="color:#64748b; font-weight:700; font-size:9.5px; text-transform:uppercase;">Vs 1 Anno</div>
-          <div style="margin-top:2px;">${fmtBadge(p.diff1y)}</div>
+      <!-- Pillole Variazioni Nette -->
+      <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:10px; text-align:center;">
+        <div style="background:${p.softBg}; border-radius:8px; padding:6px 4px;">
+          <div style="color:#475569; font-weight:800; font-size:9.5px; text-transform:uppercase; margin-bottom:3px;">Saldo 1 Anno</div>
+          <div>${fmtBadge(p.diff1y)}</div>
         </div>
-        <div style="background:#f8fafc; border:1px solid #f1f5f9; border-radius:7px; padding:5px 4px;">
-          <div style="color:#64748b; font-weight:700; font-size:9.5px; text-transform:uppercase;">Vs 2 Anni</div>
-          <div style="margin-top:2px;">${fmtBadge(p.diff2y)}</div>
+        <div style="background:${p.softBg}; border-radius:8px; padding:6px 4px;">
+          <div style="color:#475569; font-weight:800; font-size:9.5px; text-transform:uppercase; margin-bottom:3px;">Saldo 2 Anni</div>
+          <div>${fmtBadge(p.diff2y)}</div>
         </div>
-        <div style="background:#f8fafc; border:1px solid #f1f5f9; border-radius:7px; padding:5px 4px;">
-          <div style="color:#64748b; font-weight:700; font-size:9.5px; text-transform:uppercase;">Da Inizio Leg.</div>
-          <div style="margin-top:2px;">${fmtBadge(p.diffLeg)}</div>
+        <div style="background:${p.softBg}; border-radius:8px; padding:6px 4px;">
+          <div style="color:#475569; font-weight:800; font-size:9.5px; text-transform:uppercase; margin-bottom:3px;">Saldo Legislatura</div>
+          <div>${fmtBadge(p.diffLeg)}</div>
         </div>
       </div>
+
     </article>`;
   }).join("\n");
+
+  // Tabella riassuntiva compatta
+  const tableRowsHTML = partyStats.map(p => `
+    <tr style="border-bottom:1px solid #e2e8f0;">
+      <td style="padding:9px 6px; font-weight:800; color:#0f172a; text-align:left;">
+        <img src="${LOGO_BASE}${p.logo}" alt="${p.short}" width="16" height="16" style="width:16px; height:16px; border-radius:50%; object-fit:contain; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />${p.short}
+      </td>
+      <td style="padding:9px 6px; font-weight:900; color:${p.color}; text-align:right;">${fmt(p.vNow)}</td>
+      <td style="padding:9px 6px; text-align:right;">${fmt(p.diff1y, true)}</td>
+      <td style="padding:9px 6px; text-align:right;">${fmt(p.diff2y, true)}</td>
+      <td style="padding:9px 6px; font-weight:800; color:#0f172a; text-align:right;">${fmt(p.diffLeg, true)}</td>
+    </tr>`).join("");
 
   // 3 Articoli consigliati dal feed
   const selectedLinks = [1, 2, 3].map(slot => {
@@ -485,34 +536,39 @@ function updateView() {
 <div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
   <!-- Immagine di Copertina Ufficiale -->
-  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 6px 18px rgba(15,23,42,0.08); background:#ffffff;">
     <img src="${COVER_IMG}" alt="La Macchina del Tempo dei Sondaggi Politici (${tuesdayDateIt}) - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
   </figure>
 
-  <!-- Box Introduttivo -->
+  <!-- Box Introduttivo Editoriale -->
   <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
     <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
       La Macchina del Tempo &bull; Edizione di Martedì ${tuesdayDateIt}
     </div>
     <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
-      Come sono cambiati gli equilibri politici italiani rispetto a <strong>1 anno fa</strong> (${date1yIt}), <strong>2 anni fa</strong> (${date2yIt}) e all'<strong>inizio della legislatura</strong> (${dateLegIt})? Nell'ultimo anno il saldo migliore appartiene a <strong>${topGainer1y ? topGainer1y.key : ""}</strong> (${topGainer1y ? fmt(topGainer1y.diff1y, true) : ""}), mentre il calo più netto riguarda <strong>${topLoser1y ? topLoser1y.key : ""}</strong> (${topLoser1y ? fmt(topLoser1y.diff1y, true) : ""}).
+      Come sono cambiati gli equilibri politici italiani rispetto a <strong>1 anno fa</strong> (${date1yIt}), <strong>2 anni fa</strong> (${date2yIt}) e all'<strong>inizio della legislatura</strong> (${dateLegIt})? Il viaggio nei dati storici di <strong>brunorachiele.it</strong> mostra chi ha consolidato i propri consensi e chi ha perso terreno nel medio-lungo periodo.
     </p>
   </div>
 
+  <!-- Podio Migliore / Peggiore dell'Anno -->
+  ${podiumHTML}
+
   <!-- Bilancio Aree Politiche nella Legislatura -->
-  <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:20px;">
-    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:12px;">
+  <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:22px;">
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:13px;">
       <div style="font-size:10.5px; font-weight:800; color:#0369a1; text-transform:uppercase;">Area Centrodestra</div>
-      <div style="font-size:22px; font-weight:900; color:#0f172a; margin:3px 0;">${fmt(cdxNow)}</div>
-      <div style="font-size:11px; color:#334155;">
-        Vs 1 anno fa: <strong>${fmt(cdxNow - cdx1y, true)}</strong> &bull; Da inizio leg.: <strong>${fmt(cdxNow - cdxLeg, true)}</strong>
+      <div style="font-size:23px; font-weight:900; color:#0f172a; margin:3px 0;">${fmt(cdxNow)}</div>
+      <div style="font-size:11.5px; color:#334155; line-height:1.4;">
+        Vs 1 anno fa: <strong>${fmt(cdxNow - cdx1y, true)}</strong><br/>
+        Da inizio leg.: <strong>${fmt(cdxNow - cdxLeg, true)}</strong>
       </div>
     </div>
-    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:12px;">
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:13px;">
       <div style="font-size:10.5px; font-weight:800; color:#dc2626; text-transform:uppercase;">Area Centrosinistra</div>
-      <div style="font-size:22px; font-weight:900; color:#0f172a; margin:3px 0;">${fmt(csxNow)}</div>
-      <div style="font-size:11px; color:#334155;">
-        Vs 1 anno fa: <strong>${fmt(csxNow - csx1y, true)}</strong> &bull; Da inizio leg.: <strong>${fmt(csxNow - csxLeg, true)}</strong>
+      <div style="font-size:23px; font-weight:900; color:#0f172a; margin:3px 0;">${fmt(csxNow)}</div>
+      <div style="font-size:11.5px; color:#334155; line-height:1.4;">
+        Vs 1 anno fa: <strong>${fmt(csxNow - csx1y, true)}</strong><br/>
+        Da inizio leg.: <strong>${fmt(csxNow - csxLeg, true)}</strong>
       </div>
     </div>
   </div>
@@ -522,6 +578,27 @@ function updateView() {
   </h2>
 
   ${cardsHTML}
+
+  <h2 style="font-size:18px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:24px 0 12px 0;">
+    Tabella Riepilogativa dei Saldi Storici
+  </h2>
+
+  <div style="box-sizing:border-box; width:100%; overflow-x:auto; margin-bottom:22px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">
+    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+      <thead>
+        <tr style="background:#0f172a; color:#ffffff; font-size:10.5px; text-transform:uppercase;">
+          <th style="padding:10px 6px; text-align:left;">Partito</th>
+          <th style="padding:10px 6px; text-align:right;">Oggi</th>
+          <th style="padding:10px 6px; text-align:right;">Vs 1 Anno</th>
+          <th style="padding:10px 6px; text-align:right;">Vs 2 Anni</th>
+          <th style="padding:10px 6px; text-align:right;">Da Inizio Leg.</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${tableRowsHTML}
+      </tbody>
+    </table>
+  </div>
 
   <!-- Nota Metodologica -->
   <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
