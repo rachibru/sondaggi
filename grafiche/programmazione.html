@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gestione Programmazione &amp; Pause • Dashboard | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .header-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .header-bar h1 { font-size: 20px; font-weight: 800; }
+    .header-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 6fr 5fr; align-items: start; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; background: #fff; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: #0b3d91; color: #fff; }
+    .btn-primary:hover { background: #1e3a8a; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover { background: #15803d; }
+    .btn-back { background: #334155; color: #fff; border: 1px solid #475569; }
+    .btn-del { background: #fee2e2; color: #b91c1c; padding: 5px 9px; font-size: 11px; }
+
+    .avviso-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0b3d91;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    textarea#json-output {
+      height: 240px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-bar">
+    <div>
+      <h1>Gestione Programmazione &amp; Calendario Pause</h1>
+      <p>Imposta i periodi senza sondaggi o gli avvisi speciali per la pagina Programmazione di brunorachiele.it</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-back">&larr; Dashboard</a>
+      <button class="btn btn-green" onclick="copyJson()">Copia JSON Aggiornato</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- SINISTRA: EDITOR CALENDARIO -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Stato Generale del Sito</span>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Modalità Attuale</label>
+            <select id="stato-generale" onchange="updateJsonOutput()">
+              <option value="regolare">🟢 Programmazione Regolare</option>
+              <option value="pausa">🟡 Pausa / Variazione Straordinaria</option>
+            </select>
+          </div>
+          <div>
+            <label>Messaggio Barra in Alto</label>
+            <input type="text" id="messaggio-stato" value="Programmazione settimanale regolare: tutte le rubriche e i sondaggi sono attivi." oninput="updateJsonOutput()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>2. Periodi di Pausa Sondaggi o Eventi Speciali</span>
+          <button class="btn btn-primary" style="padding:5px 10px; font-size:11.5px;" onclick="addAvviso()">+ Aggiungi Periodo</button>
+        </div>
+        <div id="avvisi-list"></div>
+      </div>
+    </div>
+
+    <!-- DESTRA: CODICE JSON DA SALVARE SU GITHUB -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>3. File <code>programmazione.json</code> (Aggiorna su GitHub)</span>
+        </div>
+        <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">
+          Dopo aver aggiunto o modificato le date a sinistra, clicca su <strong>Copia JSON</strong> o <strong>Scarica programmazione.json</strong> e caricalo nella cartella principale del repository della Dashboard: la pagina su Blogger si aggiornerà subito in automatico.
+        </p>
+        <textarea id="json-output" readonly></textarea>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="copyJson()">Copia JSON</button>
+          <button class="btn btn-primary" onclick="downloadJsonFile()">Scarica programmazione.json</button>
+        </div>
+        <div id="copy-toast" class="toast">JSON copiato! Incollalo nel file programmazione.json su GitHub.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let scheduleData = {
+  statoGenerale: "regolare",
+  messaggioStato: "Programmazione settimanale regolare: tutte le rubriche e i sondaggi sono attivi.",
+  avvisi: []
+};
+
+async function loadCurrentJson() {
+  try {
+    const res = await fetch(`../programmazione.json?t=${Date.now()}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        scheduleData = data;
+      }
+    }
+  } catch (e) {}
+
+  document.getElementById("stato-generale").value = scheduleData.statoGenerale || "regolare";
+  document.getElementById("messaggio-stato").value = scheduleData.messaggioStato || "";
+  renderAvvisi();
+  updateJsonOutput();
+}
+
+function addAvviso() {
+  const today = new Date().toISOString().slice(0, 10);
+  scheduleData.avvisi.push({
+    id: Date.now(),
+    dal: today,
+    al: today,
+    tipo: "pausa_sondaggi",
+    titolo: "Pausa Sondaggi Politici",
+    descrizione: "In questo periodo non verranno pubblicati sondaggi. Proseguono regolarmente ogni mattina le Prime Pagine dei giornali e la Rassegna Stampa."
+  });
+  renderAvvisi();
+  updateJsonOutput();
+}
+
+function removeAvviso(idx) {
+  scheduleData.avvisi.splice(idx, 1);
+  renderAvvisi();
+  updateJsonOutput();
+}
+
+function renderAvvisi() {
+  const box = document.getElementById("avvisi-list");
+  if (!scheduleData.avvisi.length) {
+    box.innerHTML = `<div style="font-size:13px; color:#64748b; padding:10px 0;">Nessuna pausa programmata. Clicca su "+ Aggiungi Periodo" per inserirne una.</div>`;
+    return;
+  }
+
+  box.innerHTML = scheduleData.avvisi.map((a, idx) => `
+    <div class="avviso-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:11.5px; font-weight:900; color:#0b3d91;">PERIODO #${idx + 1}</span>
+        <button class="btn btn-del" onclick="removeAvviso(${idx})">Elimina</button>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Dal giorno</label>
+          <input type="date" value="${a.dal}" onchange="scheduleData.avvisi[${idx}].dal=this.value; updateJsonOutput();" />
+        </div>
+        <div>
+          <label>Al giorno</label>
+          <input type="date" value="${a.al}" onchange="scheduleData.avvisi[${idx}].al=this.value; updateJsonOutput();" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Tipologia</label>
+          <select onchange="scheduleData.avvisi[${idx}].tipo=this.value; updateJsonOutput();">
+            <option value="pausa_sondaggi" ${a.tipo === "pausa_sondaggi" ? "selected" : ""}>🟡 Pausa Sondaggi</option>
+            <option value="silenzio_elettorale" ${a.tipo === "silenzio_elettorale" ? "selected" : ""}>🔵 Silenzio Elettorale</option>
+            <option value="pausa_totale" ${a.tipo === "pausa_totale" ? "selected" : ""}>🔴 Pausa Totale Sito</option>
+            <option value="speciale" ${a.tipo === "speciale" ? "selected" : ""}>🟢 Speciale / Variazione</option>
+          </select>
+        </div>
+        <div>
+          <label>Titolo Avviso</label>
+          <input type="text" value="${a.titolo.replace(/"/g, "&quot;")}" oninput="scheduleData.avvisi[${idx}].titolo=this.value; updateJsonOutput();" />
+        </div>
+      </div>
+      <div>
+        <label>Spiegazione per i lettori</label>
+        <textarea rows="2" oninput="scheduleData.avvisi[${idx}].descrizione=this.value; updateJsonOutput();">${a.descrizione}</textarea>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateJsonOutput() {
+  scheduleData.statoGenerale = document.getElementById("stato-generale").value;
+  scheduleData.messaggioStato = document.getElementById("messaggio-stato").value;
+  document.getElementById("json-output").value = JSON.stringify(scheduleData, null, 2);
+}
+
+function copyJson() {
+  const ta = document.getElementById("json-output");
+  ta.select();
+  navigator.clipboard.writeText(ta.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function downloadJsonFile() {
+  const blob = new Blob([document.getElementById("json-output").value], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "programmazione.json";
+  a.click();
+}
+
+loadCurrentJson();
+</script>
+</body>
+</html>
