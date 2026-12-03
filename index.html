@@ -8,36 +8,145 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background-color: #f4f6f9; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        body {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
         /* --- LOGO --- */
-        .logo-container { margin-bottom: 25px; text-align: center; }
-        .logo-container img { max-width: 180px; height: auto; }
+        .logo-container { margin-bottom: 22px; text-align: center; }
+        .logo-container img { max-width: 190px; height: auto; }
 
-        /* --- SCHEDA LOGIN & DASHBOARD --- */
-        .card { background: #ffffff; border-radius: 12px; max-width: 420px; width: 100%; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-        h1 { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 8px; }
-        p.subtitle { font-size: 13px; color: #64748b; text-align: center; margin-bottom: 25px; }
+        /* --- SCHEDA LOGIN --- */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+        h1 { font-size: 21px; font-weight: 800; text-align: center; margin-bottom: 6px; letter-spacing: -0.3px; }
+        p.subtitle { font-size: 13px; color: #64748b; text-align: center; margin-bottom: 24px; }
 
         /* --- FORM LOGIN --- */
         .input-group { margin-bottom: 15px; }
         label { font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; display: block; color: #475569; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
-        input:focus { border-color: #2563eb; }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #f8fafc;
+        }
+        input:focus { border-color: #0b3d91; background: #ffffff; }
 
-        .btn { background: #2563eb; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; transition: background 0.2s; }
-        .btn:hover { background: #1d4ed8; }
+        .btn {
+            background: #0b3d91;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn:hover { background: #1e3a8a; }
+        .btn:active { transform: scale(0.99); }
 
         .error-msg { color: #ef4444; font-size: 12px; text-align: center; margin-top: 12px; font-weight: 600; display: none; }
 
         /* --- DASHBOARD PROGETTI --- */
-        .dashboard { display: none; }
-        .project-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-        .project-card { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; transition: all 0.2s; }
-        .project-card:hover { border-color: #2563eb; background: #eff6ff; color: #2563eb; transform: translateY(-2px); }
-        .project-card span.icon { font-size: 18px; }
+        .dashboard { display: none; max-width: 880px; }
+        .section-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #0b3d91;
+            margin: 18px 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
 
-        .logout-btn { background: #64748b; margin-top: 25px; }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        .project-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #0f172a;
+            transition: all 0.2s;
+        }
+        .project-card:hover {
+            border-color: #0b3d91;
+            background: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(11, 61, 145, 0.08);
+        }
+        .card-left { display: flex; align-items: center; gap: 12px; }
+        .day-badge {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 7px;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: #1e40af;
+            display: inline-block;
+            margin-bottom: 3px;
+        }
+        .card-title { font-weight: 800; font-size: 14px; color: #0f172a; line-height: 1.25; }
+        .card-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+        .arrow { font-size: 16px; color: #0b3d91; font-weight: 800; }
+
+        /* --- LINK RAPIDI DATI & SITO --- */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+        }
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .quick-link:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .logout-btn { background: #64748b; margin-top: 24px; max-width: 220px; display: block; margin-left: auto; margin-right: auto; }
         .logout-btn:hover { background: #475569; }
     </style>
 </head>
@@ -50,8 +159,8 @@
 
     <!-- SCHEDA LOGIN -->
     <div class="card" id="loginCard">
-        <h1>Area Riservata</h1>
-        <p class="subtitle">Inserisci le credenziali per accedere ai progetti</p>
+        <h1>Sala Regia &bull; brunorachiele.it</h1>
+        <p class="subtitle">Inserisci le credenziali per accedere agli strumenti editoriali</p>
 
         <form onsubmit="handleLogin(event)">
             <div class="input-group">
@@ -62,57 +171,147 @@
                 <label>Password</label>
                 <input type="password" id="password" placeholder="Inserisci password" required>
             </div>
-            <button type="submit" class="btn">Accedi</button>
+            <button type="submit" class="btn">Accedi alla Dashboard</button>
             <div class="error-msg" id="errorMsg">Username o password errati!</div>
         </form>
     </div>
 
     <!-- DASHBOARD PROGETTI (SBLOCCATA) -->
     <div class="card dashboard" id="dashboardCard">
-        <h1>I Tuoi Progetti</h1>
-        <p class="subtitle">Seleziona lo strumento che desideri utilizzare</p>
+        <h1>Sala Regia &bull; Palinsesto Settimanale</h1>
+        <p class="subtitle">Tutti i generatori automatici HTML e gli archivi dati di brunorachiele.it</p>
 
-        <div class="project-list">
-            <a href="grafiche/editorhtml.html" class="project-card">
-                <span>⚡ Sondaggi Politici - Sabato</span>
-                <span class="icon">➔</span>
-            </a>
+        <div class="section-label">Generatori Post Settimanali (Ordine di Pubblicazione)</div>
+        <div class="project-grid">
+
             <a href="grafiche/gradimentoleader.html" class="project-card">
-                <span> Gradimento dei Leader - Lunedì</span>
-                <span class="icon">➔</span>
+                <div class="card-left">
+                    <span style="font-size:22px;">👔</span>
+                    <div>
+                        <span class="day-badge">Lunedì (Mensile)</span>
+                        <div class="card-title">Gradimento dei Leader</div>
+                        <div class="card-desc">Fiducia nei leader politici</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
             </a>
+
+            <a href="grafiche/macchinadeltempo.html" class="project-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">⏳</span>
+                    <div>
+                        <span class="day-badge">Martedì</span>
+                        <div class="card-title">La Macchina del Tempo</div>
+                        <div class="card-desc">Confronto 1, 2 anni e inizio leg.</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
             <a href="grafiche/scenaristabilicum.html" class="project-card">
-                <span> Scenari Stabilicum - Mercoledì</span>
-                <span class="icon">➔</span>
+                <div class="card-left">
+                    <span style="font-size:22px;">🏛️</span>
+                    <div>
+                        <span class="day-badge">Mercoledì</span>
+                        <div class="card-title">Scenari Stabilicum</div>
+                        <div class="card-desc">Simulazione seggi Camera</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
             </a>
-                        <a href="grafiche/proiezioni.html" class="project-card">
-                <span> Proiezioni a lungo termine - Venerdì </span>
-                <span class="icon">➔</span>
+
+            <a href="grafiche/flussi.html" class="project-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🔄</span>
+                    <div>
+                        <span class="day-badge">Giovedì</span>
+                        <div class="card-title">Flussi Elettorali</div>
+                        <div class="card-desc">Travasi di voto tra i partiti</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/proiezioni.html" class="project-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">📈</span>
+                    <div>
+                        <span class="day-badge">Venerdì</span>
+                        <div class="card-title">Osservatorio Lungo Termine</div>
+                        <div class="card-desc">Trend e proiezioni elettorali</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/supermedie.html" class="project-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">⚡</span>
+                    <div>
+                        <span class="day-badge" style="background:#dcfce7; color:#15803d;">Sabato</span>
+                        <div class="card-title">La Supermedia Settimanale</div>
+                        <div class="card-desc">Media ponderata sondaggi</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/domenica.html" class="project-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">📜</span>
+                    <div>
+                        <span class="day-badge" style="background:#fef3c7; color:#b45309;">Domenica</span>
+                        <div class="card-title">Leggi in Gazzetta Ufficiale</div>
+                        <div class="card-desc">Resoconto norme e CdM</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+        </div>
+
+        <div class="section-label">Database, Fogli di Calcolo &amp; Fonti Ufficiali</div>
+        <div class="quick-links">
+            <a href="https://docs.google.com/spreadsheets/d/1emELLSxHF3ynkXwh0-sKEwKfXk_HQUHCyK0FR6yztNw/edit" target="_blank" rel="noopener" class="quick-link">
+                <span>📊</span> Foglio Google Sondaggi
+            </a>
+            <a href="https://archiviosupermedie.brunorachiele.it/" target="_blank" rel="noopener" class="quick-link">
+                <span>🗄️</span> Archivio Supermedie CSV
+            </a>
+            <a href="https://www.gazzettaufficiale.it/" target="_blank" rel="noopener" class="quick-link">
+                <span>📜</span> Gazzetta Ufficiale
+            </a>
+            <a href="https://www.sondaggipoliticoelettorali.it/" target="_blank" rel="noopener" class="quick-link">
+                <span>🗳️</span> Sondaggi AGCOM / Gov
+            </a>
+            <a href="https://www.blogger.com/" target="_blank" rel="noopener" class="quick-link">
+                <span>✍️</span> Pannello Blogger
+            </a>
+            <a href="https://www.brunorachiele.it/" target="_blank" rel="noopener" class="quick-link">
+                <span>🌐</span> Vai a brunorachiele.it
             </a>
         </div>
 
-        <button onclick="handleLogout()" class="btn logout-btn">Logout</button>
+        <button onclick="handleLogout()" class="btn logout-btn">Esci (Logout)</button>
     </div>
 
 <script>
-    // Controllo se l'utente è già loggato
     if (sessionStorage.getItem('isLoggedIn') === 'true') {
         showDashboard();
     }
 
-function handleLogin(e) {
-    e.preventDefault();
-    const u = document.getElementById('username').value;
-    const p = document.getElementById('password').value;
+    function handleLogin(e) {
+        e.preventDefault();
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
 
-    // Controllo con password in Base64 ('MTkxMDA0' corrisponde a '191004')
-    if (u === 'brunorachiele' && btoa(p) === 'MTkxMDA0') {
-        sessionStorage.setItem('isLoggedIn', 'true');
-        showDashboard();
-    } else {
-        document.getElementById('errorMsg').style.display = 'block';
+        if (u === 'brunorachiele' && btoa(p) === 'MTkxMDA0') {
+            sessionStorage.setItem('isLoggedIn', 'true');
+            showDashboard();
+        } else {
+            document.getElementById('errorMsg').style.display = 'block';
+        }
     }
-}
 
     function showDashboard() {
         document.getElementById('loginCard').style.display = 'none';
