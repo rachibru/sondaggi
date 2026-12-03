@@ -140,7 +140,7 @@
   <div class="editor-bar">
     <div>
       <h1>Fabbrica Post Settimanali &bull; brunorachiele.it</h1>
-      <p>Titolo automatico con data del venerdì di uscita e schede mobile-first pronte per Blogger.</p>
+      <p>Titolo automatico con data del venerdì di uscita, copertina ufficiale e schede mobile-first.</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="date-picker" title="Scegli data consolidata"></select>
@@ -180,6 +180,7 @@
 <script>
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
+const COVER_IMG = "https://static.brunorachiele.it/sondaggilungotermine.svg";
 
 const PARTIES = [
   { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png" },
@@ -454,6 +455,12 @@ function generatePostPackage(endIndex) {
   const html = `<!-- INIZIO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${fridayDateIt}) -->
 <div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
+  <!-- Immagine di Copertina Ufficiale del Post -->
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="Sondaggi politici a lungo termine e proiezioni (${fridayDateIt}) - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <!-- Box Introduttivo Editoriale -->
   <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
     <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
       Osservatorio Lungo Termine &bull; Edizione di Venerdì ${fridayDateIt}
