@@ -43,7 +43,7 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -54,6 +54,8 @@
     .btn-copy:hover { background: #15803d; }
     .btn-title { background: #2563eb; color: #fff; }
     .btn-title:hover { background: #1d4ed8; }
+    .btn-refresh { background: #334155; color: #fff; }
+    .btn-refresh:hover { background: #475569; }
     select.date-picker {
       background: #0f172a;
       color: #fff;
@@ -62,6 +64,7 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
+      max-width: 100%;
     }
 
     .panel {
@@ -105,6 +108,21 @@
       background: #f8fafc;
       color: #0f172a;
     }
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    select.feed-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+    }
     textarea#html-output {
       width: 100%;
       height: 150px;
@@ -139,11 +157,12 @@
 
   <div class="editor-bar">
     <div>
-      <h1>Fabbrica Post Settimanali &bull; brunorachiele.it</h1>
-      <p>Titolo automatico con data del venerdì di uscita, copertina ufficiale e schede mobile-first.</p>
+      <h1>Fabbrica Post del Venerdì &bull; Osservatorio Lungo Termine</h1>
+      <p id="csv-status-bar">Sincronizzazione archivio CSV in corso...</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="date-picker" title="Scegli data consolidata"></select>
+      <button class="btn btn-refresh" onclick="init()">&#x21bb; Aggiorna CSV</button>
       <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
     </div>
   </div>
@@ -162,7 +181,19 @@
 
   <div class="panel">
     <div class="panel-title">
-      <span>2. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
+      <span>2. Tre Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+      <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Caricamento feed...</span>
+    </div>
+    <div class="feed-grid">
+      <select id="feed-select-1" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-2" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-3" class="feed-select" onchange="updateOutput()"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
     </div>
     <textarea id="html-output" readonly></textarea>
     <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" su Blogger.</div>
@@ -170,7 +201,7 @@
 
   <div class="panel">
     <div class="panel-title">
-      <span>3. Anteprima Reale dell'Articolo (Ottimizzata Desktop & Smartphone)</span>
+      <span>4. Anteprima Reale dell'Articolo (Ottimizzata Desktop &amp; Smartphone)</span>
     </div>
     <div class="preview-frame" id="post-preview"></div>
   </div>
@@ -198,6 +229,7 @@ const PARTIES = [
 ];
 
 let allRows = [];
+let blogFeedPosts = [];
 
 function fmt(v, sign = false) {
   if (v === null || isNaN(v)) return "n.d.";
@@ -219,6 +251,44 @@ function getNextFridayIt(isoDateStr) {
   return `${dd}/${mm}/${yyyy}`;
 }
 
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
+
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+
+  if (allRows.length) updateOutput();
+};
+
 function fmtDiffPill(v) {
   if (v === null || isNaN(v)) {
     return `<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-weight:700; padding:3px 8px; border-radius:6px; font-size:12px;">n.d.</span>`;
@@ -237,7 +307,7 @@ function getPastValue(rowsSlice, partyKey, daysAgo) {
   let closest = null;
   let minDiff = Infinity;
   for (const r of rowsSlice) {
-    const val = parseFloat(r[partyKey]);
+    const val = parseFloat((r[partyKey] || "").replace(",", "."));
     if (isNaN(val)) continue;
     const d = Math.abs(new Date(r.data).getTime() - targetTime);
     if (d < minDiff) {
@@ -250,7 +320,7 @@ function getPastValue(rowsSlice, partyKey, daysAgo) {
 
 function computeStats(rowsSlice, partyKey) {
   const valid = rowsSlice
-    .map(r => ({ date: r.data, dateIt: r.data_it, val: parseFloat(r[partyKey]) }))
+    .map(r => ({ date: r.data, dateIt: r.data_it, val: parseFloat((r[partyKey] || "").replace(",", ".")) }))
     .filter(d => !isNaN(d.val));
 
   if (!valid.length) return null;
@@ -452,6 +522,25 @@ function generatePostPackage(endIndex) {
       </tr>`;
   }).join("");
 
+  // 3 Articoli consigliati dal feed
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  const relatedBlockHTML = selectedLinks.length ? `
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      Potrebbe interessarti anche:
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>` : "";
+
   const html = `<!-- INIZIO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${fridayDateIt}) -->
 <div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
@@ -500,7 +589,7 @@ function generatePostPackage(endIndex) {
   <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
     <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di calcolo</h3>
     <p style="margin:0 0 8px 0;">
-      <strong>1. Fonte dei dati e cadenza:</strong> L’analisi utilizza l’archivio storico della <em>Supermedia settimanale</em> elaborato da <strong>brunorachiele.it</strong> a partire dal 23 maggio 2020 (dato consolidato al <strong>${dateIt}</strong>, pari a ${rowsSlice.length} rilevazioni settimanali). La rubrica esce ogni venerdì sui dati consolidati della settimana precedente, prima delle rilevazioni del sabato.
+      <strong>1. Fonte dei dati e cadenza:</strong> L’analisi utilizza l’archivio storico della <em>Supermedia settimanale</em> elaborato da <strong>brunorachiele.it</strong> a partire dal 23 maggio 2020 (dato consolidato al <strong>${dateIt}</strong>, pari a ${rowsSlice.length} rilevazioni settimanali).
     </p>
     <p style="margin:0 0 8px 0;">
       <strong>2. Variazioni di medio e lungo periodo:</strong> Gli scostamenti a 3, 6 e 12 mesi confrontano l’ultima Supermedia consolidata con i valori registrati rispettivamente 90, 180 e 365 giorni prima, depurando il dato dal rumore statistico settimanale.
@@ -513,6 +602,8 @@ function generatePostPackage(endIndex) {
     </p>
   </section>
 
+  ${relatedBlockHTML}
+
 </div>
 <!-- FINE OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT -->`;
 
@@ -520,6 +611,7 @@ function generatePostPackage(endIndex) {
 }
 
 function updateOutput() {
+  if (!allRows.length) return;
   const idx = parseInt(document.getElementById("week-select").value, 10);
   const { title, html } = generatePostPackage(idx);
   document.getElementById("post-title-output").value = title;
@@ -546,37 +638,44 @@ function copyPostHTML() {
 }
 
 async function init() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(new Date());
-  const m = {}; parts.forEach(p => m[p.type] = p.value);
-  const todayISO = `${m.year}-${m.month}-${m.day}`;
+  const statusBar = document.getElementById("csv-status-bar");
+  statusBar.textContent = "Scaricamento aggiornato dal CSV su GitHub...";
 
-  const res = await fetch(CSV_URL + "?t=" + Date.now());
-  const text = await res.text();
-  const lines = text.trim().split(/\r?\n/);
-  const headers = lines[0].split(",").map(h => h.trim());
+  try {
+    const res = await fetch(CSV_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const text = await res.text();
+    const lines = text.trim().split(/\r?\n/);
+    const headers = lines[0].split(",").map(h => h.trim());
 
-  allRows = lines.slice(1).map(l => {
-    const cols = l.split(",");
-    const obj = {};
-    headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
-    return obj;
-  }).filter(r => r.data && r.data <= todayISO && r["Fratelli d'Italia"] !== "")
-    .sort((a, b) => a.data.localeCompare(b.data));
+    allRows = lines.slice(1).map(l => {
+      const cols = l.split(",");
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+      return obj;
+    }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+      .sort((a, b) => a.data.localeCompare(b.data));
 
-  const select = document.getElementById("week-select");
-  allRows.slice(-15).reverse().forEach((r, revIdx) => {
-    const realIndex = allRows.length - 1 - revIdx;
-    const fri = getNextFridayIt(r.data);
-    const opt = document.createElement("option");
-    opt.value = realIndex;
-    opt.textContent = `Dati ${r.data_it} → Uscita Ven. ${fri}`;
-    select.appendChild(opt);
-  });
+    const select = document.getElementById("week-select");
+    select.innerHTML = "";
+    allRows.slice(-20).reverse().forEach((r, revIdx) => {
+      const realIndex = allRows.length - 1 - revIdx;
+      const fri = getNextFridayIt(r.data);
+      const opt = document.createElement("option");
+      opt.value = realIndex;
+      opt.textContent = `Dati ${r.data_it} → Uscita Ven. ${fri}` + (revIdx === 0 ? " (Ultima)" : "");
+      select.appendChild(opt);
+    });
 
-  select.onchange = updateOutput;
-  updateOutput();
+    const lastRow = allRows[allRows.length - 1];
+    statusBar.textContent = `CSV connesso (${allRows.length} settimane • ultima rilevazione: ${lastRow ? lastRow.data_it : ""})`;
+
+    select.onchange = updateOutput;
+    updateOutput();
+  } catch (e) {
+    statusBar.textContent = "Errore nel caricamento del CSV. Premi Aggiorna CSV.";
+  }
+
+  loadBlogFeed();
 }
 
 init();
