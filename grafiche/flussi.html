@@ -140,7 +140,7 @@
   <div class="editor-bar">
     <div>
       <h1>Fabbrica Post del Giovedì &bull; Travasi di Voto</h1>
-      <p>Genera titolo SEO con data del giovedì successivo, mappa flussi SVG e nota metodologica.</p>
+      <p>Diagramma Sankey vettoriale + schede SEO indicizzabili pronte per Blogger.</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="picker" title="Scegli rilevazione"></select>
@@ -174,7 +174,7 @@
 
   <div class="panel">
     <div class="panel-title">
-      <span>3. Anteprima Reale del Post del Giovedì</span>
+      <span>3. Anteprima Reale del Post del Giovedì (Sankey + Schede SEO)</span>
     </div>
     <div class="preview-frame" id="flow-preview"></div>
   </div>
@@ -184,20 +184,21 @@
 <script>
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
+const COVER_IMG = "https://static.brunorachiele.it/flussielettorali.png";
 
 const PARTIES = [
-  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", logo: "fdi.png", area: "cdx" },
-  { key: "Partito Democratico", short: "PD", color: "#dc2626", logo: "pd.png", area: "csx" },
-  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", logo: "m5s.png", area: "m5s" },
-  { key: "Forza Italia", short: "FI", color: "#2563eb", logo: "fi.png", area: "cdx" },
-  { key: "Lega", short: "Lega", color: "#15803d", logo: "lega.png", area: "cdx" },
-  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", logo: "avs.png", area: "csx" },
-  { key: "Azione", short: "Azione", color: "#4f46e5", logo: "azione.png", area: "centro" },
-  { key: "Italia Viva", short: "IV", color: "#db2777", logo: "iv.png", area: "centro" },
-  { key: "+Europa", short: "+Eu", color: "#d97706", logo: "europa.png", area: "centro" },
-  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", logo: "nm.png", area: "cdx" },
-  { key: "Futuro Nazionale", short: "FN", color: "#334155", logo: "fn.png", area: "destra" },
-  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", logo: "scn.png", area: "altri" }
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png", area: "cdx" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png", area: "csx" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png", area: "m5s" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png", area: "cdx" },
+  { key: "Lega", short: "Lega", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png", area: "cdx" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", softBg: "#ecfdf5", logo: "avs.png", area: "csx" },
+  { key: "Azione", short: "Azione", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png", area: "centro" },
+  { key: "Italia Viva", short: "IV", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png", area: "centro" },
+  { key: "+Europa", short: "+Eu", color: "#d97706", softBg: "#fffbeb", logo: "europa.png", area: "centro" },
+  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png", area: "cdx" },
+  { key: "Futuro Nazionale", short: "FN", color: "#334155", softBg: "#f8fafc", logo: "fn.png", area: "destra" },
+  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png", area: "altri" }
 ];
 
 const AFFINITY = {
@@ -223,11 +224,10 @@ function fmt(v, sign = false) {
   return (v > 0 ? "+" : (v < 0 ? "-" : "")) + s;
 }
 
-// Calcola la data del primo giovedì successivo alla rilevazione consolidata
 function getNextThursdayIt(isoDateStr) {
   const [y, m, d] = isoDateStr.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
-  const dayOfWeek = dt.getUTCDay(); // 0=Dom, ..., 4=Gio, ..., 6=Sab
+  const dayOfWeek = dt.getUTCDay();
   let daysToAdd = (4 - dayOfWeek + 7) % 7;
   if (daysToAdd === 0) daysToAdd = 7;
   dt.setUTCDate(dt.getUTCDate() + daysToAdd);
@@ -247,9 +247,9 @@ function computeFlows(currRow, prevRow) {
     if (isNaN(vCurr) || isNaN(vPrev)) return;
     const diff = +(vCurr - vPrev).toFixed(2);
     if (diff <= -0.05) {
-      losers.push({ ...p, amount: Math.abs(diff), curr: vCurr });
+      losers.push({ ...p, amount: Math.abs(diff), curr: vCurr, prev: vPrev });
     } else if (diff >= 0.05) {
-      winners.push({ ...p, amount: diff, curr: vCurr });
+      winners.push({ ...p, amount: diff, curr: vCurr, prev: vPrev });
     }
   });
 
@@ -261,13 +261,13 @@ function computeFlows(currRow, prevRow) {
 
   if (sumGain - sumLoss > 0.04) {
     losers.push({
-      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b",
-      logo: null, area: "altri", amount: +(sumGain - sumLoss).toFixed(2), curr: null
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b", softBg: "#f8fafc",
+      logo: null, area: "altri", amount: +(sumGain - sumLoss).toFixed(2), curr: null, prev: null
     });
   } else if (sumLoss - sumGain > 0.04) {
     winners.push({
-      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b",
-      logo: null, area: "altri", amount: +(sumLoss - sumGain).toFixed(2), curr: null
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b", softBg: "#f8fafc",
+      logo: null, area: "altri", amount: +(sumLoss - sumGain).toFixed(2), curr: null, prev: null
     });
   }
 
@@ -293,87 +293,155 @@ function computeFlows(currRow, prevRow) {
   return { losers, winners, flows };
 }
 
+// Diagramma Sankey Vettoriale migliorato: nastri fluidi e zero sovrapposizioni
 function buildFlowSVG(losers, winners, flows) {
   if (!losers.length || !winners.length) {
-    return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border-radius:12px;">
+    return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px;">
       Periodo di sostanziale stabilità: nessuna variazione superiore a ±0,05% rilevata.
     </div>`;
   }
 
-  const rowH = 64;
+  const rowH = 68;
   const maxNodes = Math.max(losers.length, winners.length);
-  const svgH = Math.max(240, maxNodes * rowH + 36);
-  const svgW = 680;
-  const leftX = 185;
-  const rightX = 495;
+  const svgH = Math.max(250, maxNodes * rowH + 44);
+  const svgW = 700;
+  const leftBoxW = 186;
+  const rightBoxW = 186;
+  const leftX = 12 + leftBoxW;
+  const rightX = svgW - 12 - rightBoxW;
 
-  const leftStep = (svgH - 30) / losers.length;
-  const rightStep = (svgH - 30) / winners.length;
+  const leftStep = (svgH - 36) / losers.length;
+  const rightStep = (svgH - 36) / winners.length;
 
   const leftNodes = losers.map((l, i) => ({
-    ...l, x: leftX, y: 25 + leftStep * i + leftStep / 2
+    ...l, x: leftX, y: 30 + leftStep * i + leftStep / 2
   }));
 
   const rightNodes = winners.map((w, i) => ({
-    ...w, x: rightX, y: 25 + rightStep * i + rightStep / 2
+    ...w, x: rightX, y: 30 + rightStep * i + rightStep / 2
   }));
 
   const maxFlow = Math.max(...flows.map(f => f.value), 0.1);
 
-  const pathsSVG = flows.map((f, idx) => {
+  // Ordiniamo i flussi dal più grande al più piccolo così i principali restano in primo piano
+  const sortedForDraw = [...flows].sort((a, b) => a.value - b.value);
+
+  const defsSVG = sortedForDraw.map((f, idx) => {
     const src = leftNodes[f.fromIdx];
     const dst = rightNodes[f.toIdx];
-    const strokeW = Math.max(2.5, Math.min(18, (f.value / maxFlow) * 16));
-    const cx1 = src.x + (dst.x - src.x) * 0.45;
-    const cx2 = src.x + (dst.x - src.x) * 0.55;
-    const midX = (src.x + dst.x) / 2;
-    const midY = (src.y + dst.y) / 2;
-    const gradId = `fg-${idx}`;
+    return `
+      <linearGradient id="sankey-grad-${idx}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${src.color}" stop-opacity="0.32" />
+        <stop offset="50%" stop-color="${src.color}" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.42" />
+      </linearGradient>`;
+  }).join("");
+
+  const pathsSVG = sortedForDraw.map((f, idx) => {
+    const src = leftNodes[f.fromIdx];
+    const dst = rightNodes[f.toIdx];
+    const strokeW = Math.max(4, Math.min(22, (f.value / maxFlow) * 20));
+    const cx1 = src.x + (dst.x - src.x) * 0.48;
+    const cx2 = src.x + (dst.x - src.x) * 0.52;
+
+    // Sfalsiamo la posizione del pill numerico (t = 0.38 o 0.62) per evitare collisioni al centro
+    const t = (idx % 2 === 0) ? 0.36 : 0.64;
+    const invT = 1 - t;
+    const labelX = (invT * invT * invT * src.x) + (3 * invT * invT * t * cx1) + (3 * invT * t * t * cx2) + (t * t * t * (dst.x - 6));
+    const labelY = (invT * invT * invT * src.y) + (3 * invT * invT * t * src.y) + (3 * invT * t * t * dst.y) + (t * t * t * dst.y);
 
     return `
-      <defs>
-        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="${src.color}" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.65" />
-        </linearGradient>
-      </defs>
-      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 6} ${dst.y}"
-            fill="none" stroke="url(#${gradId})" stroke-width="${strokeW}" stroke-linecap="round" />
-      <polygon points="${dst.x},${dst.y} ${dst.x - 9},${dst.y - 5} ${dst.x - 9},${dst.y + 5}" fill="${dst.color}" opacity="0.85" />
-      <rect x="${midX - 24}" y="${midY - 9}" width="48" height="18" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
-      <text x="${midX}" y="${midY + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
+      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 7} ${dst.y}"
+            fill="none" stroke="url(#sankey-grad-${idx})" stroke-width="${strokeW}" stroke-linecap="butt" />
+      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 7} ${dst.y}"
+            fill="none" stroke="${dst.color}" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3,3" />
+      <polygon points="${dst.x},${dst.y} ${dst.x - 10},${dst.y - 6} ${dst.x - 10},${dst.y + 6}" fill="${dst.color}" />
+      ${f.value >= 0.05 ? `
+        <rect x="${labelX - 23}" y="${labelY - 9}" width="46" height="18" rx="9" fill="#ffffff" stroke="${dst.color}" stroke-opacity="0.45" stroke-width="1.2" />
+        <text x="${labelX}" y="${labelY + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
+      ` : ""}
     `;
   }).join("");
 
   const leftSVG = leftNodes.map(n => `
-    <g transform="translate(8, ${n.y - 22})">
-      <rect x="0" y="0" width="174" height="44" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
-      ${n.logo ? `<image href="${LOGO_BASE}${n.logo}" x="8" y="7" width="30" height="30" />` : `<circle cx="23" cy="22" r="14" fill="#cbd5e1" />`}
-      <text x="45" y="19" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
-      <text x="45" y="34" font-size="11" font-weight="800" fill="#b91c1c">▼ ${fmt(n.amount)}</text>
+    <g transform="translate(12, ${n.y - 24})">
+      <rect x="0" y="0" width="${leftBoxW}" height="48" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+      <rect x="0" y="0" width="5" height="48" rx="2" fill="${n.color}" />
+      ${n.logo
+        ? `<image href="${LOGO_BASE}${n.logo}" x="12" y="8" width="32" height="32" />`
+        : `<circle cx="28" cy="24" r="15" fill="#e2e8f0" /><text x="28" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">?</text>`}
+      <text x="52" y="21" font-size="13" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="52" y="37" font-size="11.5" font-weight="800" fill="#b91c1c">▼ -${fmt(n.amount)}</text>
     </g>
   `).join("");
 
   const rightSVG = rightNodes.map(n => `
-    <g transform="translate(${rightX + 4}, ${n.y - 22})">
-      <rect x="0" y="0" width="174" height="44" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
-      ${n.logo ? `<image href="${LOGO_BASE}${n.logo}" x="8" y="7" width="30" height="30" />` : `<circle cx="23" cy="22" r="14" fill="#cbd5e1" />`}
-      <text x="45" y="19" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
-      <text x="45" y="34" font-size="11" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
+    <g transform="translate(${rightX}, ${n.y - 24})">
+      <rect x="0" y="0" width="${rightBoxW}" height="48" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
+      <rect x="${rightBoxW - 5}" y="0" width="5" height="48" rx="2" fill="${n.color}" />
+      ${n.logo
+        ? `<image href="${LOGO_BASE}${n.logo}" x="12" y="8" width="32" height="32" />`
+        : `<circle cx="28" cy="24" r="15" fill="#e2e8f0" /><text x="28" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">+</text>`}
+      <text x="52" y="21" font-size="13" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="52" y="37" font-size="11.5" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
     </g>
   `).join("");
 
   return `
-  <div style="box-sizing:border-box; width:100%; overflow-x:auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:10px;">
-    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:520px; height:auto; display:block;" role="img" aria-label="Mappa dei flussi elettorali tra partiti">
-      <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" letter-spacing="0.5">IN CALO (CEDONO)</text>
-      <text x="340" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.5">FLUSSI STIMATI</text>
-      <text x="586" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" letter-spacing="0.5">IN CRESCITA (ASSORBONO)</text>
+  <div style="box-sizing:border-box; width:100%; overflow-x:auto; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #e2e8f0; border-radius:16px; padding:12px; box-shadow:0 4px 14px rgba(15,23,42,0.04);">
+    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:540px; height:auto; display:block;" role="img" aria-label="Diagramma dei flussi elettorali tra partiti">
+      <defs>${defsSVG}</defs>
+      <text x="${12 + leftBoxW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c" letter-spacing="0.6">CHI CEDE CONSENSO</text>
+      <text x="${svgW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569" letter-spacing="0.6">DIRETTRICI DI FLUSSO</text>
+      <text x="${rightX + rightBoxW / 2}" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d" letter-spacing="0.6">CHI GUADAGNA CONSENSO</text>
       ${pathsSVG}
       ${leftSVG}
       ${rightSVG}
     </svg>
   </div>`;
+}
+
+// Schede HTML Semantiche Mobile-First per ciascun travaso (massima indicizzazione SEO su Google)
+function buildSEODirectiveCards(flows, prevDateIt, currDateIt) {
+  const topFlows = [...flows].sort((a, b) => b.value - a.value).filter(f => f.value >= 0.04);
+  if (!topFlows.length) return "";
+
+  const maxVal = topFlows[0].value || 0.1;
+
+  return topFlows.map((f, idx) => {
+    const barPct = Math.min(100, Math.max(12, Math.round((f.value / maxVal) * 100)));
+    const fromLogoHTML = f.from.logo
+      ? `<img src="${LOGO_BASE}${f.from.logo}" alt="${f.from.key}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" />`
+      : `<span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#e2e8f0; color:#475569; font-size:12px; font-weight:800;">?</span>`;
+
+    const toLogoHTML = f.to.logo
+      ? `<img src="${LOGO_BASE}${f.to.logo}" alt="${f.to.key}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" />`
+      : `<span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#e2e8f0; color:#475569; font-size:12px; font-weight:800;">+</span>`;
+
+    return `
+    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid ${f.to.color}; border-radius:12px; padding:14px 16px; margin-bottom:12px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          ${fromLogoHTML}
+          <span style="font-size:14px; font-weight:800; color:#0f172a;">${f.from.key}</span>
+          <span style="display:inline-block; background:#f1f5f9; color:#0b3d91; font-weight:900; padding:2px 8px; border-radius:999px; font-size:12px;">&rarr;</span>
+          ${toLogoHTML}
+          <span style="font-size:14px; font-weight:800; color:${f.to.color};">${f.to.key}</span>
+        </div>
+        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:14px; font-weight:900; padding:4px 10px; border-radius:8px;">
+          Flusso stimato: ${fmt(f.value)}
+        </div>
+      </div>
+
+      <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; overflow:hidden; margin-bottom:8px;">
+        <div style="width:${barPct}%; height:100%; background:linear-gradient(90deg, ${f.from.color} 0%, ${f.to.color} 100%); border-radius:999px;"></div>
+      </div>
+
+      <p style="margin:0; font-size:13px; color:#334155; line-height:1.5;">
+        Tra il <strong>${prevDateIt}</strong> e il <strong>${currDateIt}</strong> si stima un trasferimento netto pari al <strong>${fmt(f.value)}</strong> dell'elettorato da <strong>${f.from.key}</strong> (${f.from.curr !== null ? `oggi al ${fmt(f.from.curr)}` : "area indecisi"}) verso <strong>${f.to.key}</strong> (${f.to.curr !== null ? `salito al ${fmt(f.to.curr)}` : "area indecisi"}).
+      </p>
+    </article>`;
+  }).join("\n");
 }
 
 function updateView() {
@@ -390,10 +458,10 @@ function updateView() {
 
   const { losers, winners, flows } = computeFlows(curr, prev);
   const svgHTML = buildFlowSVG(losers, winners, flows);
+  const directiveCardsHTML = buildSEODirectiveCards(flows, prev.data_it, curr.data_it);
 
   const sortedFlows = [...flows].sort((a, b) => b.value - a.value);
   const top1 = sortedFlows[0];
-  const top2 = sortedFlows[1];
 
   const titleStr = top1
     ? `Flussi elettorali e travasi di voto (${thursdayDateIt}): ${top1.from.short} verso ${top1.to.short} (${fmt(top1.value)}), chi sale e chi scende - Bruno Rachiele`
@@ -401,37 +469,51 @@ function updateView() {
 
   const topFlowsText = sortedFlows
     .slice(0, 3)
-    .map(f => `<strong>${f.from.short} → ${f.to.short}</strong> (${fmt(f.value)})`)
+    .map(f => `<strong>${f.from.key} → ${f.to.key}</strong> (${fmt(f.value)})`)
     .join(", ");
 
   const fullBlockHTML = `<!-- INIZIO MAPPA FLUSSI ELETTORALI - BRUNORACHIELE.IT (${thursdayDateIt}) -->
 <div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
-  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+  <!-- Immagine di Copertina Ufficiale -->
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="Flussi elettorali e travasi di voto (${thursdayDateIt}) - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <!-- Box Introduttivo Editoriale -->
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
     <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
       Osservatorio Travasi di Voto &bull; Edizione di Giovedì ${thursdayDateIt}
     </div>
     <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
-      Confronto ${labelWindow.toLowerCase()} elaborato da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia tra il <strong>${prev.data_it}</strong> e il <strong>${curr.data_it}</strong>. ${topFlowsText ? `Le direttrici principali di spostamento stimato riguardano ${topFlowsText}.` : "Quadro di sostanziale equilibrio tra le principali forze politiche."}
+      Analisi ${labelWindow.toLowerCase()} elaborata da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia tra il <strong>${prev.data_it}</strong> e il <strong>${curr.data_it}</strong>. ${topFlowsText ? `Le direttrici principali di spostamento stimato riguardano ${topFlowsText}.` : "Quadro di sostanziale equilibrio tra le principali forze politiche."}
     </p>
   </div>
 
   <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
-    Mappa dei Flussi Stimati (${prev.data_it} &rarr; ${curr.data_it})
+    Diagramma dei Flussi Stimati (${prev.data_it} &rarr; ${curr.data_it})
   </h2>
 
   ${svgHTML}
 
-  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
+  ${directiveCardsHTML ? `
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:24px 0 14px 0;">
+    Dettaglio delle Direttrici di Travaso
+  </h2>
+  ${directiveCardsHTML}
+  ` : ""}
+
+  <!-- Nota Metodologica e Trasparenza -->
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:22px; font-size:13px; color:#334155;">
     <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di stima</h3>
     <p style="margin:0 0 8px 0;">
       <strong>1. Fonte dei dati:</strong> L’elaborazione confronta le serie storiche della <em>Supermedia settimanale</em> archiviate da <strong>brunorachiele.it</strong> nelle rilevazioni del <strong>${prev.data_it}</strong> e del <strong>${curr.data_it}</strong>.
     </p>
     <p style="margin:0 0 8px 0;">
-      <strong>2. Modello di allocazione dei flussi:</strong> Le frecce vettoriali rappresentano i <em>flussi netti stimati</em> dai partiti con saldo negativo (a sinistra) verso i partiti con saldo positivo (a destra), calcolati tramite una matrice di bilanciamento pesata per prossimità politica e correlazione storica tra aree elettorali.
+      <strong>2. Modello di allocazione dei flussi:</strong> Il diagramma Sankey e le schede analitiche ricostruiscono i <em>flussi netti stimati</em> dai partiti con saldo negativo verso i partiti con saldo positivo, calcolati tramite una matrice di bilanciamento pesata per prossimità politica e correlazione storica tra aree elettorali.
     </p>
     <p style="margin:0; font-size:12px; color:#64748b;">
-      <strong>Avvertenza statistica:</strong> Trattandosi di dati aggregati provenienti da medie di sondaggi, il grafico ricostruisce i saldi netti stimati tra forze politiche e non costituisce una rilevazione panel sui singoli elettori.
+      <strong>Avvertenza statistica:</strong> Trattandosi di dati aggregati provenienti da medie di sondaggi, l’analisi ricostruisce i saldi netti stimati tra forze politiche e non costituisce una rilevazione panel sui singoli elettori.
     </p>
   </section>
 
