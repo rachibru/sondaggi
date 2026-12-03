@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Generatore Automatico Lunedì • Parlamento &amp; Leggi | brunorachiele.it</title>
+  <title>Generatore Automatico Domenica • Parlamento &amp; Governo | brunorachiele.it</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -22,7 +22,7 @@
       line-height: 1.55;
       padding: 16px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     .editor-bar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -66,7 +66,7 @@
       grid-template-columns: 1fr;
       gap: 20px;
     }
-    @media (min-width: 960px) {
+    @media (min-width: 980px) {
       .grid-layout {
         grid-template-columns: 5fr 7fr;
         align-items: start;
@@ -119,6 +119,32 @@
       outline: none;
       border-color: #2563eb;
       background: #ffffff;
+    }
+
+    .source-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .source-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .source-pill.ok {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .source-pill.err {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
     }
 
     .rss-feed-item {
@@ -203,11 +229,11 @@
   <!-- HEADER -->
   <div class="editor-bar">
     <div>
-      <h1>Fabbrica Automatica del Lunedì &bull; Cosa Decidono in Parlamento</h1>
-      <p id="rss-status-bar">Sincronizzazione automatica con i feed RSS di Camera, Senato e Governo...</p>
+      <h1>Fabbrica Automatica Domenica &bull; Parlamento &amp; Governo</h1>
+      <p id="rss-status-bar">Interrogazione diretta XML/RSS Camera, Senato, Gazzetta Ufficiale e Palazzo Chigi...</p>
     </div>
     <div class="btn-group">
-      <button class="btn btn-refresh" onclick="fetchParliamentFeeds()">&#x21bb; Ricarica Feed RSS</button>
+      <button class="btn btn-refresh" onclick="fetchAllInstitutionalData()">&#x21bb; Aggiorna Dati Settimana</button>
       <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
     </div>
   </div>
@@ -217,31 +243,34 @@
     <!-- COLONNA SINISTRA: CONTROLLO AUTOMATICO -->
     <div>
 
-      <!-- FEED RSS IN TEMPO REALE DA CAMERA / SENATO / GOVERNO -->
+      <!-- STATO SORGENTI UFFICIALI -->
       <div class="panel" style="border:2px solid #2563eb;">
         <div class="panel-title">
-          <span>&#x1F4E1; Ultime dai Feed RSS Istituzionali</span>
-          <span id="rss-count-badge" style="background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:999px; font-size:10.5px;">Caricamento...</span>
+          <span>&#x1F4E1; Sorgenti Ufficiali Acquisite</span>
+          <span id="rss-count-badge" style="background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:999px; font-size:10.5px;">Sincronizzazione...</span>
         </div>
-        <p style="font-size:12px; color:#475569; margin-bottom:10px;">
-          Le 4 notizie legislative più recenti sono già caricate automaticamente nell'articolo. Puoi sostituirne una con un clic da questa lista:
-        </p>
+        <div class="source-pills" id="source-status-pills">
+          <span class="source-pill" id="pill-camera">Camera: in attesa</span>
+          <span class="source-pill" id="pill-senato">Senato: in attesa</span>
+          <span class="source-pill" id="pill-gu">Gazzetta Uff. / Leggi: in attesa</span>
+          <span class="source-pill" id="pill-chigi">Palazzo Chigi: in attesa</span>
+        </div>
         <div id="rss-live-list" style="max-height:240px; overflow-y:auto;"></div>
       </div>
 
       <!-- SCHEDE CARICATE NELL'ARTICOLO -->
       <div class="panel">
         <div class="panel-title">
-          <span>Schede nell'Articolo (Già Pronte)</span>
+          <span>Provvedimenti &amp; Leggi della Settimana</span>
           <button class="btn btn-add" style="padding:5px 9px; font-size:11px;" onclick="addNewBill()">+ Aggiungi</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
           <div>
-            <label class="field-label">Data Lunedì di Uscita</label>
-            <input type="text" id="monday-date-input" oninput="updateAll()" />
+            <label class="field-label">Data Domenica di Uscita</label>
+            <input type="text" id="sunday-date-input" oninput="updateAll()" />
           </div>
           <div>
-            <label class="field-label">Settimana</label>
+            <label class="field-label">Settimana Conclusa</label>
             <input type="text" id="week-range-input" oninput="updateAll()" />
           </div>
         </div>
@@ -287,7 +316,7 @@
 
       <div class="panel">
         <div class="panel-title">
-          <span>3. Anteprima Visiva (Come la vedono i lettori)</span>
+          <span>3. Anteprima Visiva (Come la vedono i lettori la Domenica)</span>
         </div>
         <div id="post-preview"></div>
       </div>
@@ -299,14 +328,44 @@
 </div>
 
 <script>
-const COVER_IMG = "https://static.brunorachiele.it/agendaparlamentare.png";
+const COVER_IMG = "https://static.brunorachiele.it/parlamentodomenica.png";
 
-// Feed RSS ufficiali di Camera, Senato e Governo
-const PARLIAMENT_RSS_SOURCES = [
-  { source: "Camera", url: "https://www.camera.it/leg19/46?tipo=rss" },
-  { source: "Camera", url: "https://www.camera.it/leg19/1132?tipo=rss" },
-  { source: "Senato", url: "https://www.senato.it/rss/lavori.xml" },
-  { source: "Governo", url: "https://www.governo.it/it/rss.xml" }
+// Sorgenti ufficiali XML/RSS distinte per Parlamento (Leggi/Atti) e Palazzo Chigi
+const FEEDS_CONFIG = [
+  {
+    id: "camera",
+    label: "Camera",
+    pillId: "pill-camera",
+    urls: [
+      "https://www.camera.it/leg19/46?tipo=rss",
+      "https://www.camera.it/leg19/29?tipo=rss"
+    ]
+  },
+  {
+    id: "senato",
+    label: "Senato",
+    pillId: "pill-senato",
+    urls: [
+      "https://www.senato.it/rss/ddl.xml",
+      "https://www.senato.it/rss/comunicati.xml"
+    ]
+  },
+  {
+    id: "gu",
+    label: "Gazzetta Ufficiale",
+    pillId: "pill-gu",
+    urls: [
+      "https://www.gazzettaufficiale.it/rss/SG"
+    ]
+  },
+  {
+    id: "chigi",
+    label: "Palazzo Chigi",
+    pillId: "pill-chigi",
+    urls: [
+      "https://www.governo.it/it/rss.xml"
+    ]
+  }
 ];
 
 const TOPICS = [
@@ -316,7 +375,7 @@ const TOPICS = [
     icon: "💰",
     color: "#0369a1",
     bg: "#f0f9ff",
-    keywords: ["fisc", "tass", "irpef", "bilancio", "manovra", "econom", "bollett", "bonus", "iva", "stipend", "reddit", "finanz"],
+    keywords: ["fisc", "tass", "irpef", "bilancio", "manovra", "econom", "bollett", "bonus", "iva", "stipend", "reddit", "finanz", "mef"],
     autoExplain: "Misure che incidono direttamente su tasse, buste paga, agevolazioni fiscali e risorse economiche per famiglie e imprese."
   },
   {
@@ -334,17 +393,17 @@ const TOPICS = [
     icon: "👷",
     color: "#d97706",
     bg: "#fffbeb",
-    keywords: ["lavor", "pension", "inps", "contratt", "occupazion", "cuneo", "precari", "impres", "aziend"],
+    keywords: ["lavor", "pension", "inps", "contratt", "occupazion", "cuneo", "precari", "impres", "aziend", "sindacat"],
     autoExplain: "Novità su contratti di lavoro, requisiti per andare in pensione, tutele dei lavoratori e incentivi alle assunzioni."
   },
   {
     id: "sicurezza",
-    label: "Sicurezza & Ordine Pubblico",
+    label: "Sicurezza, Difesa & Esteri",
     icon: "🛡️",
     color: "#b91c1c",
     bg: "#fef2f2",
-    keywords: ["sicurezz", "migrat", "immigraz", "polizi", "carabinier", "reat", "carcer", "difesa", "forze dell'ordine", "esteri"],
-    autoExplain: "Nuove regole per la sicurezza nelle città, controlli alle frontiere, gestione dei flussi migratori e tutela delle forze dell'ordine."
+    keywords: ["sicurezz", "migrat", "immigraz", "polizi", "carabinier", "reat", "carcer", "difesa", "forze dell'ordine", "esteri", "internazional", "ucrain", "gaza", "ue", "europa"],
+    autoExplain: "Decisioni su sicurezza pubblica, controlli alle frontiere, difesa e posizione internazionale dell'Italia."
   },
   {
     id: "giustizia",
@@ -352,8 +411,8 @@ const TOPICS = [
     icon: "⚖️",
     color: "#4f46e5",
     bg: "#eef2ff",
-    keywords: ["giustizi", "magistrat", "process", "tribunal", "riform", "premierato", "autonomia", "costituz", "elettoral", "legge"],
-    autoExplain: "Cambiamenti nel funzionamento dei tribunali, dei processi oppure riforme istituzionali sull'organizzazione dello Stato."
+    keywords: ["giustizi", "magistrat", "process", "tribunal", "riform", "premierato", "autonomia", "costituz", "elettoral", "legge", "decreto"],
+    autoExplain: "Novità nel funzionamento della giustizia, dei processi oppure riforme istituzionali sull'organizzazione dello Stato."
   },
   {
     id: "trasporti",
@@ -362,7 +421,7 @@ const TOPICS = [
     color: "#0284c7",
     bg: "#f0f9ff",
     keywords: ["strad", "trasport", "ferrovi", "treni", "auto", "patente", "infrastruttur", "ponte", "mobilita", "mobilità"],
-    autoExplain: "Nuove regole per chi guida, sicurezza stradale, potenziamento dei trasporti pubblici e grandi opere."
+    autoExplain: "Nuove regole per chi guida, sicurezza stradale, potenziamento dei trasporti pubblici e infrastrutture."
   },
   {
     id: "scuola",
@@ -379,16 +438,16 @@ const TOPICS = [
     icon: "🌱",
     color: "#15803d",
     bg: "#f0fdf4",
-    keywords: ["ambient", "energi", "clima", "agricoltur", "casa", "ediliz", "rifiut", "acqua", "rinnovabil", "emergenz"],
+    keywords: ["ambient", "energi", "clima", "agricoltur", "casa", "ediliz", "rifiut", "acqua", "rinnovabil", "emergenz", "protezione civile"],
     autoExplain: "Norme su bollette energetiche, tutela del territorio, casa, edilizia e gestione delle emergenze ambientali."
   }
 ];
 
 const STAGES = [
-  { step: 1, label: "1. In discussione", desc: "Primi esami in Commissione" },
-  { step: 2, label: "2. In Aula", desc: "Dibattito e voti sugli emendamenti" },
-  { step: 3, label: "3. Voto decisivo", desc: "Passaggio finale in questa Camera" },
-  { step: 4, label: "4. Diventa Legge", desc: "Approvazione definitiva / Decreto in scadenza" }
+  { step: 1, label: "1. Avviato in Commissione", desc: "Discussione iniziale ed emendamenti" },
+  { step: 2, label: "2. Discusso in Aula", desc: "Esame generale e voti in Aula" },
+  { step: 3, label: "3. Via libera di un Ramo", desc: "Approvato da una Camera, passa all'altra" },
+  { step: 4, label: "4. Legge Approvata / Varo CdM", desc: "Approvazione definitiva o decreto varato" }
 ];
 
 let liveRssPool = [];
@@ -407,12 +466,18 @@ function detectTopic(text) {
   return TOPICS[4];
 }
 
+function stripHtml(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html || "";
+  return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+}
+
 function cleanBureaucratTitle(rawTitle) {
   let clean = rawTitle
     .replace(/<[^>]*>/g, "")
     .replace(/\b(A\.?C\.?|A\.?S\.?|DDL|D\.D\.L\.|DL|D\.L\.)\s*n?\.?\s*\d+(?:\/\d+)?(?:-bis|-ter)?\b/gi, "")
-    .replace(/conversione in legge(?:, con modificazioni,)? del decreto-legge(?:\s+\d+\s+[a-z]+\s+\d{4},?\s*n\.\s*\d+,?)?\s*(?:recante|concernente|in materia di)?/gi, "Decreto su ")
-    .replace(/disegno di legge\s*(?:recante|concernente|in materia di)?/gi, "Nuova legge su ")
+    .replace(/conversione in legge(?:, con modificazioni,)? del decreto-legge(?:\s+\d+\s+[a-z]+\s+\d{4},?\s*n\.\s*\d+,?)?\s*(?:recante|concernente|in materia di)?/gi, "Legge di conversione su ")
+    .replace(/disegno di legge\s*(?:recante|concernente|in materia di)?/gi, "Legge su ")
     .replace(/disposizioni urgenti\s*(?:in materia di|per)?/gi, "Misure urgenti per ")
     .replace(/disposizioni\s*(?:in materia di|per)?/gi, "Nuove regole per ")
     .replace(/\s+/g, " ")
@@ -422,10 +487,57 @@ function cleanBureaucratTitle(rawTitle) {
   return clean.charAt(0).toUpperCase() + clean.slice(1);
 }
 
-function stripHtml(html) {
-  const tmp = document.createElement("div");
-  tmp.innerHTML = html || "";
-  return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+// Scarica XML RSS tramite doppio canale (AllOrigins XML diretto + RSS2JSON fallback)
+async function fetchSingleFeedXml(rssUrl, sourceLabel) {
+  const results = [];
+
+  // Tentativo 1: AllOrigins raw XML (non soffre dei blocchi user-agent di Camera/Senato)
+  try {
+    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}&t=${Date.now()}`;
+    const res = await fetch(proxyUrl);
+    const json = await res.json();
+    if (json && json.contents && json.contents.includes("<item")) {
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(json.contents, "text/xml");
+      const items = Array.from(xmlDoc.querySelectorAll("item"));
+      items.slice(0, 12).forEach(node => {
+        const title = stripHtml(node.querySelector("title")?.textContent || "");
+        const desc = stripHtml(node.querySelector("description")?.textContent || "");
+        const pubDate = node.querySelector("pubDate")?.textContent || "";
+        if (title.length > 10) {
+          results.push({ source: sourceLabel, title, desc, pubDate });
+        }
+      });
+      if (results.length > 0) return results;
+    }
+  } catch (e) {}
+
+  // Tentativo 2: rss2json
+  try {
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+    const res = await fetch(apiUrl);
+    const data = await res.json();
+    if (data && data.status === "ok" && Array.isArray(data.items)) {
+      data.items.slice(0, 12).forEach(it => {
+        const title = stripHtml(it.title);
+        const desc = stripHtml(it.description);
+        if (title.length > 10) {
+          results.push({ source: sourceLabel, title, desc, pubDate: it.pubDate || "" });
+        }
+      });
+    }
+  } catch (e) {}
+
+  return results;
+}
+
+function isLegislativeOrPmRelevant(item) {
+  const txt = `${item.title} ${item.desc}`.toLowerCase();
+  // Esclude convocazioni tecniche inutili (es. "Convocazione ufficio di presidenza")
+  if (txt.includes("ufficio di presidenza") || txt.includes("calendario settimanale dei lavori") || txt.includes("bollettino delle giunte")) {
+    return false;
+  }
+  return true;
 }
 
 function itemToBill(item) {
@@ -434,12 +546,25 @@ function itemToBill(item) {
   const topic = detectTopic(fullText);
 
   let stage = 2;
-  if (lower.includes("definitiv") || lower.includes("fiducia") || lower.includes("approvato il decreto") || lower.includes("consiglio dei ministri")) stage = 4;
-  else if (lower.includes("voto finale") || lower.includes("approvaz") || lower.includes("aula")) stage = 3;
-  else if (lower.includes("commission")) stage = 1;
+  if (
+    item.source === "Gazzetta Ufficiale" ||
+    lower.includes("approvato definitivamente") ||
+    lower.includes("approvata definitivamente") ||
+    lower.includes("via libera definitivo") ||
+    lower.includes("fiducia") ||
+    lower.includes("consiglio dei ministri") ||
+    lower.includes("convertito in legge") ||
+    lower.includes("legge ")
+  ) {
+    stage = 4;
+  } else if (lower.includes("approvato") || lower.includes("approvata") || lower.includes("via libera") || lower.includes("aula")) {
+    stage = 3;
+  } else if (lower.includes("commission")) {
+    stage = 1;
+  }
 
   const cleanDesc = item.desc && item.desc.length > 35
-    ? item.desc.slice(0, 210) + (item.desc.length > 210 ? "..." : "")
+    ? item.desc.slice(0, 220) + (item.desc.length > 220 ? "..." : "")
     : topic.autoExplain;
 
   return {
@@ -451,35 +576,31 @@ function itemToBill(item) {
   };
 }
 
-// Scarica automaticamente i feed RSS istituzionali
-async function fetchParliamentFeeds() {
+async function fetchAllInstitutionalData() {
   const statusBar = document.getElementById("rss-status-bar");
   const countBadge = document.getElementById("rss-count-badge");
-  statusBar.textContent = "Connessione automatica ai feed RSS di Camera, Senato e Governo...";
+  statusBar.textContent = "Interrogazione XML/RSS in corso su Camera, Senato, Gazzetta Ufficiale e Palazzo Chigi...";
 
   const collected = [];
 
-  for (const src of PARLIAMENT_RSS_SOURCES) {
-    try {
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`;
-      const res = await fetch(apiUrl);
-      const data = await res.json();
-      if (data && data.status === "ok" && Array.isArray(data.items)) {
-        data.items.slice(0, 6).forEach(it => {
-          const title = stripHtml(it.title);
-          const desc = stripHtml(it.description);
-          if (title.length > 12) {
-            collected.push({
-              source: src.source,
-              title,
-              desc,
-              pubDate: (it.pubDate || "").slice(0, 10)
-            });
-          }
-        });
-      }
-    } catch (e) {
-      // Continua con gli altri feed se uno non risponde
+  for (const group of FEEDS_CONFIG) {
+    const pill = document.getElementById(group.pillId);
+    let groupItems = [];
+
+    for (const u of group.urls) {
+      const fetched = await fetchSingleFeedXml(u, group.label);
+      const filtered = fetched.filter(isLegislativeOrPmRelevant);
+      groupItems = groupItems.concat(filtered);
+      if (groupItems.length >= 4) break;
+    }
+
+    if (groupItems.length > 0) {
+      pill.textContent = `${group.label}: ${groupItems.length} atti ✓`;
+      pill.className = "source-pill ok";
+      collected.push(...groupItems.slice(0, 5));
+    } else {
+      pill.textContent = `${group.label}: 0 atti`;
+      pill.className = "source-pill err";
     }
   }
 
@@ -493,35 +614,23 @@ async function fetchParliamentFeeds() {
   });
 
   if (liveRssPool.length > 0) {
-    countBadge.textContent = `${liveRssPool.length} atti trovati`;
-    statusBar.textContent = `Feed RSS sincronizzati (${liveRssPool.length} atti parlamentari caricati in automatico)`;
-    bills = liveRssPool.slice(0, 4).map(itemToBill);
-  } else {
-    countBadge.textContent = "Modalità offline";
-    statusBar.textContent = "Feed istituzionali momentaneamente non raggiungibili: caricate schede standard.";
-    bills = [
-      {
-        topicId: "fisco",
-        chamber: "Camera",
-        stage: 2,
-        title: "Manovra economica e Legge di Bilancio: cosa cambia su tasse e stipendi",
-        simpleText: "Entra nel vivo il voto sulle modifiche alla manovra: sul tavolo ci sono il taglio delle tasse sul lavoro, gli aiuti alle famiglie e i fondi per la sanità."
-      },
-      {
-        topicId: "sicurezza",
-        chamber: "Senato",
-        stage: 3,
-        title: "Nuove misure su sicurezza urbana, giustizia e gestione flussi",
-        simpleText: "Settimana decisiva a Palazzo Madama per il via libera alle nuove regole sui controlli e la tutela delle forze dell'ordine."
-      },
-      {
-        topicId: "ambiente",
-        chamber: "Camera",
-        stage: 2,
-        title: "Semplificazioni su casa, edilizia e pratiche negli uffici pubblici",
-        simpleText: "Voto in Aula per ridurre i tempi di attesa nei Comuni, velocizzare i permessi per ristrutturare casa e digitalizzare i certificati."
-      }
+    countBadge.textContent = `${liveRssPool.length} atti acquisiti`;
+    statusBar.textContent = `Dati aggiornati: acquisiti ${liveRssPool.length} atti da Parlamento, Gazzetta Ufficiale e Palazzo Chigi.`;
+
+    // Seleziona automaticamente un mix bilanciato: Camera, Senato/GU e Palazzo Chigi
+    const pickBySource = (srcName, max) => liveRssPool.filter(i => i.source === srcName).slice(0, max);
+    const balanced = [
+      ...pickBySource("Camera", 2),
+      ...pickBySource("Senato", 2),
+      ...pickBySource("Gazzetta Ufficiale", 1),
+      ...pickBySource("Palazzo Chigi", 2)
     ];
+
+    const finalSelection = balanced.length >= 3 ? balanced.slice(0, 5) : liveRssPool.slice(0, 5);
+    bills = finalSelection.map(itemToBill);
+  } else {
+    countBadge.textContent = "Controllo manuale";
+    statusBar.textContent = "Nessun feed raggiungibile dal browser: verifica la connessione o aggiungi i punti.";
   }
 
   renderLiveRssList();
@@ -539,7 +648,7 @@ function renderLiveRssList() {
   box.innerHTML = liveRssPool.map((item, idx) => `
     <div class="rss-feed-item">
       <div style="min-width:0;">
-        <span style="display:inline-block; background:#e2e8f0; color:#0f172a; font-size:10px; font-weight:800; padding:1px 6px; border-radius:4px; margin-right:4px;">${item.source}</span>
+        <span style="display:inline-block; background:#0f172a; color:#ffffff; font-size:10px; font-weight:800; padding:1px 6px; border-radius:4px; margin-right:4px;">${item.source}</span>
         <span style="font-weight:700; color:#0f172a;">${item.title}</span>
       </div>
       <button class="btn-pick" onclick="appendFromRss(${idx})">+ Inserisci</button>
@@ -554,15 +663,15 @@ function appendFromRss(rssIdx) {
   updateAll();
 }
 
-function getTargetMonday() {
+function getTargetSunday() {
   const now = new Date();
   const day = now.getDay();
-  const diffToMonday = day === 1 ? 0 : (day === 0 ? 1 : (8 - day));
-  const mon = new Date(now);
-  mon.setDate(now.getDate() + diffToMonday);
+  const diffToSunday = day === 0 ? 0 : (7 - day);
+  const sun = new Date(now);
+  sun.setDate(now.getDate() + diffToSunday);
 
-  const sun = new Date(mon);
-  sun.setDate(mon.getDate() + 6);
+  const mon = new Date(sun);
+  mon.setDate(sun.getDate() - 6);
 
   const fmtDate = (d) => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
   const mesi = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
@@ -571,7 +680,7 @@ function getTargetMonday() {
     ? `${mon.getDate()} – ${sun.getDate()} ${mesi[mon.getMonth()]} ${mon.getFullYear()}`
     : `${mon.getDate()} ${mesi[mon.getMonth()]} – ${sun.getDate()} ${mesi[sun.getMonth()]} ${sun.getFullYear()}`;
 
-  return { mondayIt: fmtDate(mon), rangeStr };
+  return { sundayIt: fmtDate(sun), rangeStr };
 }
 
 function loadBlogFeed() {
@@ -616,8 +725,8 @@ function addNewBill() {
   bills.push({
     topicId: "fisco",
     chamber: "Camera",
-    stage: 2,
-    title: "Nuovo provvedimento in discussione",
+    stage: 4,
+    title: "Nuova legge o provvedimento della settimana",
     simpleText: "Spiegazione chiara di cosa cambia nella vita quotidiana dei cittadini."
   });
   renderBillsEditor();
@@ -663,13 +772,14 @@ function renderBillsEditor() {
             <select onchange="bills[${idx}].chamber=this.value; updateAll();">
               <option value="Camera" ${b.chamber === "Camera" ? "selected" : ""}>🏛️ Camera</option>
               <option value="Senato" ${b.chamber === "Senato" ? "selected" : ""}>🏛️ Senato</option>
-              <option value="Governo" ${b.chamber === "Governo" ? "selected" : ""}>🏛️ Governo / CdM</option>
+              <option value="Gazzetta Ufficiale" ${b.chamber === "Gazzetta Ufficiale" ? "selected" : ""}>📜 Gazzetta Ufficiale</option>
+              <option value="Palazzo Chigi" ${b.chamber === "Palazzo Chigi" ? "selected" : ""}>🇮🇹 Palazzo Chigi / CdM</option>
             </select>
           </div>
         </div>
 
         <div style="margin-bottom:8px;">
-          <label class="field-label">A che punto è la legge</label>
+          <label class="field-label">Stato raggiunto in settimana</label>
           <select onchange="bills[${idx}].stage=parseInt(this.value,10); updateAll();">
             ${stageOpts}
           </select>
@@ -681,7 +791,7 @@ function renderBillsEditor() {
         </div>
 
         <div>
-          <label class="field-label">Cosa cambia per te</label>
+          <label class="field-label">Cosa cambia per te / Sintesi</label>
           <textarea rows="2" oninput="bills[${idx}].simpleText=this.value; updateAll();">${b.simpleText}</textarea>
         </div>
       </div>
@@ -693,7 +803,7 @@ function buildProgressBarHTML(stage, color) {
   return `
   <div style="margin:12px 0;">
     <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; color:#475569; margin-bottom:5px;">
-      <span>Percorso della legge</span>
+      <span>Punto raggiunto in settimana</span>
       <span style="color:${color};">${STAGES[stage - 1].label} (${stage}/4)</span>
     </div>
     <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;">
@@ -707,13 +817,62 @@ function buildProgressBarHTML(stage, color) {
   </div>`;
 }
 
+function renderSingleCardHTML(b, idx) {
+  const t = getTopicById(b.topicId);
+  let pillBg = "#eff6ff";
+  let pillColor = "#1d4ed8";
+  let pillIcon = "🏛️";
+
+  if (b.chamber === "Camera") {
+    pillBg = "#fef2f2"; pillColor = "#b91c1c"; pillIcon = "🏛️";
+  } else if (b.chamber === "Palazzo Chigi") {
+    pillBg = "#f0fdf4"; pillColor = "#15803d"; pillIcon = "🇮🇹";
+  } else if (b.chamber === "Gazzetta Ufficiale") {
+    pillBg = "#fefce8"; pillColor = "#a16207"; pillIcon = "📜";
+  }
+
+  return `
+  <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-top:5px solid ${t.color}; border-radius:16px; padding:18px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">
+    
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:44px; height:44px; border-radius:12px; background:${t.bg}; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">
+          ${t.icon}
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:${t.color}; letter-spacing:0.4px;">
+            ${t.label}
+          </div>
+          <span style="display:inline-block; background:${pillBg}; color:${pillColor}; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-top:2px;">
+            ${pillIcon} ${b.chamber}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:800; color:#0f172a; line-height:1.3;">
+      ${b.title}
+    </h3>
+
+    ${buildProgressBarHTML(b.stage, t.color)}
+
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:10px; padding:12px 14px; font-size:14px; color:#14532d; line-height:1.5;">
+      <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:#15803d; margin-bottom:3px;">
+        &#x2705; Cosa cambia in concreto / Il punto
+      </div>
+      ${b.simpleText}
+    </div>
+
+  </article>`;
+}
+
 function updateAll() {
   if (!bills.length) return;
-  const mondayDate = document.getElementById("monday-date-input").value || "07/12/2026";
-  const weekRange = document.getElementById("week-range-input").value || "7 – 13 Dicembre 2026";
+  const sundayDate = document.getElementById("sunday-date-input").value || "06/12/2026";
+  const weekRange = document.getElementById("week-range-input").value || "30 Novembre – 6 Dicembre 2026";
 
   const firstTopic = getTopicById(bills[0].topicId).label;
-  const titleStr = `Parlamento questa settimana (${mondayDate}): ${firstTopic}, cosa decidono Camera e Senato per i cittadini - Bruno Rachiele`;
+  const titleStr = `Parlamento e Governo questa settimana (${sundayDate}): ${firstTopic}, le leggi approvate e le decisioni di Palazzo Chigi - Bruno Rachiele`;
   document.getElementById("post-title-output").value = titleStr;
 
   const quickIconsHTML = bills.map(b => {
@@ -726,46 +885,23 @@ function updateAll() {
     </div>`;
   }).join("");
 
-  const cardsHTML = bills.map((b, idx) => {
-    const t = getTopicById(b.topicId);
-    const isCamera = b.chamber === "Camera";
-    const chamberPillBg = isCamera ? "#fef2f2" : "#eff6ff";
-    const chamberPillColor = isCamera ? "#b91c1c" : "#1d4ed8";
+  // Separa nettamente Parlamento (Camera/Senato/GU) e Palazzo Chigi (Governo/CdM)
+  const parliamentBills = bills.filter(b => b.chamber !== "Palazzo Chigi");
+  const chigiBills = bills.filter(b => b.chamber === "Palazzo Chigi");
 
-    return `
-    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-top:5px solid ${t.color}; border-radius:16px; padding:18px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">
-      
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div style="width:44px; height:44px; border-radius:12px; background:${t.bg}; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">
-            ${t.icon}
-          </div>
-          <div>
-            <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:${t.color}; letter-spacing:0.4px;">
-              Tema #${idx + 1} &bull; ${t.label}
-            </div>
-            <span style="display:inline-block; background:${chamberPillBg}; color:${chamberPillColor}; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-top:2px;">
-              &#x1F3DB; ${b.chamber}
-            </span>
-          </div>
-        </div>
-      </div>
+  const parliamentSectionHTML = parliamentBills.length ? `
+    <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
+      &#x1F3DB; Camera e Senato: Le Leggi Approvate e Discusse
+    </h2>
+    ${parliamentBills.map((b, i) => renderSingleCardHTML(b, i)).join("\n")}
+  ` : "";
 
-      <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:800; color:#0f172a; line-height:1.3;">
-        ${b.title}
-      </h3>
-
-      ${buildProgressBarHTML(b.stage, t.color)}
-
-      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:10px; padding:12px 14px; font-size:14px; color:#14532d; line-height:1.5;">
-        <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:#15803d; margin-bottom:3px;">
-          &#x2705; Cosa cambia in concreto per te
-        </div>
-        ${b.simpleText}
-      </div>
-
-    </article>`;
-  }).join("\n");
+  const chigiSectionHTML = chigiBills.length ? `
+    <h2 style="font-size:19px; font-weight:800; color:#15803d; border-bottom:2px solid #bbf7d0; padding-bottom:6px; margin:22px 0 14px 0;">
+      &#x1F1EE;&#x1F1F9; Palazzo Chigi: Consiglio dei Ministri e Presidenza del Consiglio
+    </h2>
+    ${chigiBills.map((b, i) => renderSingleCardHTML(b, i)).join("\n")}
+  ` : "";
 
   const selectedLinks = [1, 2, 3].map(slot => {
     const sel = document.getElementById(`feed-select-${slot}`);
@@ -785,21 +921,21 @@ function updateAll() {
     </a>`).join("")}
   </div>` : "";
 
-  const fullBlockHTML = `<!-- INIZIO GUIDA PARLAMENTO SEMPLICE - BRUNORACHIELE.IT (${mondayDate}) -->
+  const fullBlockHTML = `<!-- INIZIO RESOCONTO PARLAMENTO E GOVERNO - BRUNORACHIELE.IT (${sundayDate}) -->
 <div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
   <!-- Immagine di Copertina Ufficiale -->
   <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 6px 18px rgba(15,23,42,0.08); background:#ffffff;">
-    <img src="${COVER_IMG}" alt="Cosa decidono in Parlamento questa settimana (${mondayDate}) - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+    <img src="${COVER_IMG}" alt="Parlamento e Governo questa settimana (${sundayDate}) - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
   </figure>
 
-  <!-- Box Introduttivo Chiaro e Diretto -->
+  <!-- Box Introduttivo Domenicale -->
   <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:16px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
     <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
-      Il Parlamento Spiegato Semplice &bull; Settimana ${weekRange}
+      Il Bilancio Istituzionale della Settimana &bull; ${weekRange}
     </div>
     <p style="margin:0; font-size:15.5px; line-height:1.55; color:#f8fafc;">
-      Niente sigle complicate o linguaggio burocratico: ecco le <strong>${bills.length} decisioni più importanti</strong> su cui Parlamento e Governo lavorano questa settimana e come possono cambiare la vita quotidiana dei cittadini.
+      Cosa hanno approvato Camera e Senato negli ultimi giorni e quali decisioni sono arrivate da Palazzo Chigi? Ecco il riepilogo domenicale di <strong>brunorachiele.it</strong> senza sigle burocratiche: le <strong>${bills.length} novità principali</strong> della settimana spiegate in modo semplice.
     </p>
   </div>
 
@@ -808,17 +944,19 @@ function updateAll() {
     ${quickIconsHTML}
   </div>
 
-  ${cardsHTML}
+  ${parliamentSectionHTML}
+
+  ${chigiSectionHTML}
 
   <!-- Box Fonte Istituzionale -->
   <section aria-label="Fonte dati" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:14px 16px; margin-top:20px; font-size:12.5px; color:#334155;">
-    <strong>Fonte ufficiale:</strong> Feed RSS e calendari ufficiali pubblicati dalla <a href="https://www.camera.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Camera dei Deputati</a>, dal <a href="https://www.senato.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Senato della Repubblica</a> e dal <a href="https://www.governo.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Governo Italiano</a>, rielaborati in forma divulgativa da <strong>brunorachiele.it</strong>.
+    <strong>Fonti ufficiali:</strong> Atti parlamentari, leggi pubblicate in <a href="https://www.gazzettaufficiale.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Gazzetta Ufficiale</a> e comunicati ufficiali di <a href="https://www.camera.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Camera</a>, <a href="https://www.senato.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Senato</a> e <a href="https://www.governo.it" target="_blank" rel="noopener noreferrer" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Palazzo Chigi</a>, rielaborati da <strong>brunorachiele.it</strong>.
   </section>
 
   ${relatedBlockHTML}
 
 </div>
-<!-- FINE GUIDA PARLAMENTO SEMPLICE - BRUNORACHIELE.IT -->`;
+<!-- FINE RESOCONTO PARLAMENTO E GOVERNO - BRUNORACHIELE.IT -->`;
 
   document.getElementById("html-output").value = fullBlockHTML;
   document.getElementById("post-preview").innerHTML = fullBlockHTML;
@@ -843,11 +981,11 @@ function copyPostHTML() {
 }
 
 function init() {
-  const target = getTargetMonday();
-  document.getElementById("monday-date-input").value = target.mondayIt;
+  const target = getTargetSunday();
+  document.getElementById("sunday-date-input").value = target.sundayIt;
   document.getElementById("week-range-input").value = target.rangeStr;
 
-  fetchParliamentFeeds();
+  fetchAllInstitutionalData();
   loadBlogFeed();
 }
 
