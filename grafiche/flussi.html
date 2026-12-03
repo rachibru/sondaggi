@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Mappa dei Flussi Elettorali | brunorachiele.it</title>
+  <title>Generatore Post Flussi Elettorali (Giovedì) | brunorachiele.it</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -52,6 +52,8 @@
     .btn:active { transform: scale(0.98); }
     .btn-copy { background: #16a34a; color: #fff; }
     .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
     select.picker {
       background: #0f172a;
       color: #fff;
@@ -84,6 +86,24 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+    .title-box-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input#post-title-output {
+      flex: 1;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
     }
     textarea#html-output {
       width: 100%;
@@ -119,8 +139,8 @@
 
   <div class="editor-bar">
     <div>
-      <h1>Mappa dei Travasi di Voto &bull; brunorachiele.it</h1>
-      <p>Stima grafica con frecce curve dei flussi netti tra partiti su base settimanale o mensile.</p>
+      <h1>Fabbrica Post del Giovedì &bull; Travasi di Voto</h1>
+      <p>Genera titolo SEO con data del giovedì successivo, mappa flussi SVG e nota metodologica.</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="picker" title="Scegli rilevazione"></select>
@@ -128,24 +148,35 @@
         <option value="1">Confronto Settimanale (7 gg)</option>
         <option value="4">Confronto Mensile (30 gg)</option>
       </select>
-      <button class="btn btn-copy" onclick="copyFlowHTML()">Copia HTML per Blogger</button>
+      <button class="btn btn-copy" onclick="copyFlowHTML()">Copia HTML Post</button>
     </div>
   </div>
 
   <div class="panel">
     <div class="panel-title">
-      <span>1. Anteprima Grafica Interattiva & Mobile-First</span>
-      <span id="period-badge" style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:999px; font-size:11px;"></span>
+      <span>1. Titolo SEO Pronto per Blogger (Data Giovedì Successivo Automatica)</span>
+      <span id="thursday-badge" style="background:#e0e7ff; color:#1e40af; padding:3px 9px; border-radius:999px; font-size:11px;"></span>
     </div>
-    <div class="preview-frame" id="flow-preview"></div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato! Incollalo nel campo "Titolo" del nuovo articolo su Blogger.</div>
   </div>
 
   <div class="panel">
     <div class="panel-title">
-      <span>2. Codice HTML Statico SVG da Incollare nell'Articolo</span>
+      <span>2. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
     </div>
     <textarea id="html-output" readonly></textarea>
-    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo nella Visualizzazione HTML del post su Blogger.</div>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo nella Visualizzazione HTML su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Anteprima Reale del Post del Giovedì</span>
+    </div>
+    <div class="preview-frame" id="flow-preview"></div>
   </div>
 
 </div>
@@ -154,7 +185,6 @@
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
 
-// Matrice di prossimità politica (pesi statistici di trasferimento tra aree)
 const PARTIES = [
   { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", logo: "fdi.png", area: "cdx" },
   { key: "Partito Democratico", short: "PD", color: "#dc2626", logo: "pd.png", area: "csx" },
@@ -171,21 +201,13 @@ const PARTIES = [
 ];
 
 const AFFINITY = {
-  "cdx-cdx": 1.0,
-  "cdx-destra": 0.9,
-  "destra-cdx": 0.9,
-  "cdx-centro": 0.45,
-  "centro-cdx": 0.45,
-  "csx-csx": 1.0,
-  "csx-m5s": 0.85,
-  "m5s-csx": 0.85,
-  "csx-centro": 0.55,
-  "centro-csx": 0.55,
+  "cdx-cdx": 1.0, "cdx-destra": 0.9, "destra-cdx": 0.9,
+  "cdx-centro": 0.45, "centro-cdx": 0.45,
+  "csx-csx": 1.0, "csx-m5s": 0.85, "m5s-csx": 0.85,
+  "csx-centro": 0.55, "centro-csx": 0.55,
   "centro-centro": 1.0,
-  "m5s-destra": 0.35,
-  "destra-m5s": 0.35,
-  "m5s-cdx": 0.30,
-  "cdx-m5s": 0.30
+  "m5s-destra": 0.35, "destra-m5s": 0.35,
+  "m5s-cdx": 0.30, "cdx-m5s": 0.30
 };
 
 function getAffinity(a1, a2) {
@@ -199,6 +221,20 @@ function fmt(v, sign = false) {
   const s = Math.abs(v).toFixed(2).replace(".", ",") + "%";
   if (!sign) return v.toFixed(2).replace(".", ",") + "%";
   return (v > 0 ? "+" : (v < 0 ? "-" : "")) + s;
+}
+
+// Calcola la data del primo giovedì successivo alla rilevazione consolidata
+function getNextThursdayIt(isoDateStr) {
+  const [y, m, d] = isoDateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const dayOfWeek = dt.getUTCDay(); // 0=Dom, ..., 4=Gio, ..., 6=Sab
+  let daysToAdd = (4 - dayOfWeek + 7) % 7;
+  if (daysToAdd === 0) daysToAdd = 7;
+  dt.setUTCDate(dt.getUTCDate() + daysToAdd);
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const yyyy = dt.getUTCFullYear();
+  return `${dd}/${mm}/${yyyy}`;
 }
 
 function computeFlows(currRow, prevRow) {
@@ -223,38 +259,24 @@ function computeFlows(currRow, prevRow) {
   const sumLoss = losers.reduce((s, x) => s + x.amount, 0);
   const sumGain = winners.reduce((s, x) => s + x.amount, 0);
 
-  // Bilanciamento con "Altri / Indecisi" se i saldi tra i 12 partiti non pareggiano al centesimo
   if (sumGain - sumLoss > 0.04) {
     losers.push({
-      key: "Altri / Area Indecisi",
-      short: "Altri",
-      color: "#64748b",
-      logo: null,
-      area: "altri",
-      amount: +(sumGain - sumLoss).toFixed(2),
-      curr: null
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b",
+      logo: null, area: "altri", amount: +(sumGain - sumLoss).toFixed(2), curr: null
     });
   } else if (sumLoss - sumGain > 0.04) {
     winners.push({
-      key: "Altri / Area Indecisi",
-      short: "Altri",
-      color: "#64748b",
-      logo: null,
-      area: "altri",
-      amount: +(sumLoss - sumGain).toFixed(2),
-      curr: null
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b",
+      logo: null, area: "altri", amount: +(sumLoss - sumGain).toFixed(2), curr: null
     });
   }
 
-  // Calcolo flussi proporzionali pesati per affinità politica
   const flows = [];
   const totalWeightedTargets = {};
 
   losers.forEach((l, li) => {
     let wSum = 0;
-    winners.forEach(w => {
-      wSum += w.amount * getAffinity(l.area, w.area);
-    });
+    winners.forEach(w => { wSum += w.amount * getAffinity(l.area, w.area); });
     totalWeightedTargets[li] = wSum || 1;
   });
 
@@ -274,7 +296,7 @@ function computeFlows(currRow, prevRow) {
 function buildFlowSVG(losers, winners, flows) {
   if (!losers.length || !winners.length) {
     return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border-radius:12px;">
-      Settimana di sostanziale stabilità: nessuna variazione superiore a ±0,05% rilevata.
+      Periodo di sostanziale stabilità: nessuna variazione superiore a ±0,05% rilevata.
     </div>`;
   }
 
@@ -289,20 +311,15 @@ function buildFlowSVG(losers, winners, flows) {
   const rightStep = (svgH - 30) / winners.length;
 
   const leftNodes = losers.map((l, i) => ({
-    ...l,
-    x: leftX,
-    y: 25 + leftStep * i + leftStep / 2
+    ...l, x: leftX, y: 25 + leftStep * i + leftStep / 2
   }));
 
   const rightNodes = winners.map((w, i) => ({
-    ...w,
-    x: rightX,
-    y: 25 + rightStep * i + rightStep / 2
+    ...w, x: rightX, y: 25 + rightStep * i + rightStep / 2
   }));
 
   const maxFlow = Math.max(...flows.map(f => f.value), 0.1);
 
-  // Disegno delle frecce curve di Bezier
   const pathsSVG = flows.map((f, idx) => {
     const src = leftNodes[f.fromIdx];
     const dst = rightNodes[f.toIdx];
@@ -328,7 +345,6 @@ function buildFlowSVG(losers, winners, flows) {
     `;
   }).join("");
 
-  // Nodi a sinistra (Partiti in calo)
   const leftSVG = leftNodes.map(n => `
     <g transform="translate(8, ${n.y - 22})">
       <rect x="0" y="0" width="174" height="44" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
@@ -338,7 +354,6 @@ function buildFlowSVG(losers, winners, flows) {
     </g>
   `).join("");
 
-  // Nodi a destra (Partiti in crescita)
   const rightSVG = rightNodes.map(n => `
     <g transform="translate(${rightX + 4}, ${n.y - 22})">
       <rect x="0" y="0" width="174" height="44" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
@@ -349,7 +364,7 @@ function buildFlowSVG(losers, winners, flows) {
   `).join("");
 
   return `
-  <div style="width:100%; overflow-x:auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:10px;">
+  <div style="box-sizing:border-box; width:100%; overflow-x:auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:10px;">
     <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:520px; height:auto; display:block;" role="img" aria-label="Mappa dei flussi elettorali tra partiti">
       <text x="95" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" letter-spacing="0.5">IN CALO (CEDONO)</text>
       <text x="340" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.5">FLUSSI STIMATI</text>
@@ -368,40 +383,73 @@ function updateView() {
 
   const curr = allRows[idx];
   const prev = allRows[prevIdx];
+  const thursdayDateIt = getNextThursdayIt(curr.data);
   const labelWindow = stepBack === 1 ? "Settimanale" : "Mensile";
 
-  document.getElementById("period-badge").textContent = `${prev.data_it} → ${curr.data_it} (${labelWindow})`;
+  document.getElementById("thursday-badge").textContent = `Uscita Giovedì ${thursdayDateIt}`;
 
   const { losers, winners, flows } = computeFlows(curr, prev);
   const svgHTML = buildFlowSVG(losers, winners, flows);
 
-  const topFlowsText = [...flows]
-    .sort((a, b) => b.value - a.value)
+  const sortedFlows = [...flows].sort((a, b) => b.value - a.value);
+  const top1 = sortedFlows[0];
+  const top2 = sortedFlows[1];
+
+  const titleStr = top1
+    ? `Flussi elettorali e travasi di voto (${thursdayDateIt}): ${top1.from.short} verso ${top1.to.short} (${fmt(top1.value)}), chi sale e chi scende - Bruno Rachiele`
+    : `Flussi elettorali e travasi di voto (${thursdayDateIt}): gli spostamenti tra partiti nei sondaggi - Bruno Rachiele`;
+
+  const topFlowsText = sortedFlows
     .slice(0, 3)
     .map(f => `<strong>${f.from.short} → ${f.to.short}</strong> (${fmt(f.value)})`)
     .join(", ");
 
-  const fullBlockHTML = `<!-- INIZIO MAPPA FLUSSI ELETTORALI - BRUNORACHIELE.IT (${curr.data_it}) -->
-<div style="box-sizing:border-box; width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; margin:20px 0;">
-  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0b3d91; border-radius:12px; padding:14px 16px; margin-bottom:14px;">
-    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.5px;">
-      Mappa dei Travasi di Voto (${labelWindow}: ${prev.data_it} &rarr; ${curr.data_it})
+  const fullBlockHTML = `<!-- INIZIO MAPPA FLUSSI ELETTORALI - BRUNORACHIELE.IT (${thursdayDateIt}) -->
+<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
+      Osservatorio Travasi di Voto &bull; Edizione di Giovedì ${thursdayDateIt}
     </div>
-    <p style="margin:5px 0 0 0; font-size:14px; color:#334155;">
-      ${topFlowsText ? `I principali spostamenti netti stimati riguardano le direttrici ${topFlowsText}.` : "Equilibrio sostanziale tra le forze politiche nel periodo osservato."}
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
+      Confronto ${labelWindow.toLowerCase()} elaborato da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia tra il <strong>${prev.data_it}</strong> e il <strong>${curr.data_it}</strong>. ${topFlowsText ? `Le direttrici principali di spostamento stimato riguardano ${topFlowsText}.` : "Quadro di sostanziale equilibrio tra le principali forze politiche."}
     </p>
   </div>
 
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
+    Mappa dei Flussi Stimati (${prev.data_it} &rarr; ${curr.data_it})
+  </h2>
+
   ${svgHTML}
 
-  <p style="margin:10px 0 0 0; font-size:11px; color:#64748b; line-height:1.45;">
-    <strong>Nota metodologica:</strong> Il diagramma ricostruisce i <em>flussi netti stimati</em> confrontando la Supermedia del <strong>${curr.data_it}</strong> con quella del <strong>${prev.data_it}</strong> attraverso un modello di bilanciamento pesato per prossimità politica e correlazione storica (archivio <strong>brunorachiele.it</strong>). Trattandosi di dati aggregati, rappresenta una stima statistica dei saldi tra aree e non una rilevazione panel individuale.
-  </p>
-</div>
-<!-- FINE MAPPA FLUSSI ELETTORALI -->`;
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di stima</h3>
+    <p style="margin:0 0 8px 0;">
+      <strong>1. Fonte dei dati:</strong> L’elaborazione confronta le serie storiche della <em>Supermedia settimanale</em> archiviate da <strong>brunorachiele.it</strong> nelle rilevazioni del <strong>${prev.data_it}</strong> e del <strong>${curr.data_it}</strong>.
+    </p>
+    <p style="margin:0 0 8px 0;">
+      <strong>2. Modello di allocazione dei flussi:</strong> Le frecce vettoriali rappresentano i <em>flussi netti stimati</em> dai partiti con saldo negativo (a sinistra) verso i partiti con saldo positivo (a destra), calcolati tramite una matrice di bilanciamento pesata per prossimità politica e correlazione storica tra aree elettorali.
+    </p>
+    <p style="margin:0; font-size:12px; color:#64748b;">
+      <strong>Avvertenza statistica:</strong> Trattandosi di dati aggregati provenienti da medie di sondaggi, il grafico ricostruisce i saldi netti stimati tra forze politiche e non costituisce una rilevazione panel sui singoli elettori.
+    </p>
+  </section>
 
+</div>
+<!-- FINE MAPPA FLUSSI ELETTORALI - BRUNORACHIELE.IT -->`;
+
+  document.getElementById("post-title-output").value = titleStr;
   document.getElementById("flow-preview").innerHTML = fullBlockHTML;
   document.getElementById("html-output").value = fullBlockHTML;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
 }
 
 function copyFlowHTML() {
@@ -436,9 +484,10 @@ async function init() {
   const select = document.getElementById("week-select");
   allRows.slice(-20).reverse().forEach((r, revIdx) => {
     const realIndex = allRows.length - 1 - revIdx;
+    const thu = getNextThursdayIt(r.data);
     const opt = document.createElement("option");
     opt.value = realIndex;
-    opt.textContent = `Rilevazione del ${r.data_it}` + (revIdx === 0 ? " (Ultima)" : "");
+    opt.textContent = `Dati ${r.data_it} → Uscita Gio. ${thu}`;
     select.appendChild(opt);
   });
 
