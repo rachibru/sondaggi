@@ -211,11 +211,11 @@
   <div class="controls-panel">
     <div>
       <label>Utente GitHub</label>
-      <input type="text" id="gh-user" value="brunorachiele" onchange="saveConfigAndLoad()" />
+      <input type="text" id="gh-user" value="rachibru" onchange="saveConfigAndLoad()" />
     </div>
     <div>
       <label>Nome Repository Statics</label>
-      <input type="text" id="gh-repo" value="statics" placeholder="es. statics o static" onchange="saveConfigAndLoad()" />
+      <input type="text" id="gh-repo" value="imgbrunorachiele.it" onchange="saveConfigAndLoad()" />
     </div>
     <div>
       <label>Filtra per Cartella</label>
@@ -256,21 +256,20 @@ function copyText(txt, label) {
 }
 
 function saveConfigAndLoad() {
-  localStorage.setItem("br_gh_user", document.getElementById("gh-user").value.trim());
-  localStorage.setItem("br_gh_repo", document.getElementById("gh-repo").value.trim());
+  localStorage.setItem("br_gh_user_v2", document.getElementById("gh-user").value.trim());
+  localStorage.setItem("br_gh_repo_v2", document.getElementById("gh-repo").value.trim());
   loadRepoImages();
 }
 
 async function loadRepoImages() {
-  const user = document.getElementById("gh-user").value.trim() || "brunorachiele";
-  const repo = document.getElementById("gh-repo").value.trim() || "statics";
+  const user = document.getElementById("gh-user").value.trim() || "rachibru";
+  const repo = document.getElementById("gh-repo").value.trim() || "imgbrunorachiele.it";
   const statusEl = document.getElementById("status-text");
   const grid = document.getElementById("gallery-grid");
 
   statusEl.textContent = `Lettura file dal repository ${user}/${repo} in corso...`;
   grid.innerHTML = "";
 
-  // Prova prima branch main, poi master
   const branches = ["main", "master"];
   let treeData = null;
 
@@ -290,7 +289,7 @@ async function loadRepoImages() {
   if (!treeData) {
     statusEl.textContent = `Impossibile leggere ${user}/${repo}. Verifica che il nome del repository sia esatto e pubblico.`;
     grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:20px; border-radius:12px; border:1px solid #fca5a5; color:#991b1b; font-size:13.5px;">
-      <strong>Repository non trovato o privato:</strong> controlla i campi <em>Utente GitHub</em> e <em>Nome Repository Statics</em> qui sopra (ad esempio <code>statics</code>, <code>static</code> o <code>static.brunorachiele.it</code>).
+      <strong>Repository non trovato o privato:</strong> controlla che il repository <code>${user}/${repo}</code> sia impostato come <strong>Public</strong> su GitHub.
     </div>`;
     return;
   }
@@ -305,13 +304,12 @@ async function loadRepoImages() {
       return { path: item.path, fileName, folder, fullUrl };
     });
 
-  // Popola filtro cartelle
   const folderSel = document.getElementById("folder-filter");
   const uniqueFolders = [...new Set(allImages.map(i => i.folder))].sort();
   folderSel.innerHTML = `<option value="ALL">Tutte le cartelle (${allImages.length})</option>` +
     uniqueFolders.map(f => `<option value="${f}">${f}</option>`).join("");
 
-  statusEl.textContent = `Trovate ${allImages.length} immagini su ${STATIC_DOMAIN}`;
+  statusEl.textContent = `Trovate ${allImages.length} immagini su ${STATIC_DOMAIN} (${user}/${repo})`;
   renderGallery();
 }
 
@@ -356,8 +354,8 @@ function renderGallery() {
 }
 
 function init() {
-  const savedUser = localStorage.getItem("br_gh_user");
-  const savedRepo = localStorage.getItem("br_gh_repo");
+  const savedUser = localStorage.getItem("br_gh_user_v2");
+  const savedRepo = localStorage.getItem("br_gh_repo_v2");
   if (savedUser) document.getElementById("gh-user").value = savedUser;
   if (savedRepo) document.getElementById("gh-repo").value = savedRepo;
   loadRepoImages();
