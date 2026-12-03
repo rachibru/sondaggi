@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Generatore Osservatorio Lungo Termine | brunorachiele.it</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg: #f6f8fa;
@@ -14,8 +13,6 @@
       --muted: #475569;
       --border: #e2e8f0;
       --primary: #0f4c81;
-      --up: #15803d;
-      --down: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,13 +24,12 @@
     }
     .container { max-width: 1120px; margin: 0 auto; }
 
-    /* Barra Strumento Redazionale */
     .editor-bar {
       background: #0f172a;
       color: #fff;
       border-radius: 14px;
       padding: 20px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -47,16 +43,16 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
     }
     .btn-copy { background: #16a34a; color: #fff; }
     .btn-copy:hover { background: #15803d; }
-    .btn-secondary { background: #1e293b; color: #fff; border: 1px solid #334155; }
-    .btn-secondary:hover { background: #334155; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
     select.date-picker {
       background: #1e293b;
       color: #fff;
@@ -72,21 +68,42 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .panel-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .title-box-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input#post-title-output {
+      flex: 1;
+      min-width: 280px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
     }
     textarea#html-output {
       width: 100%;
-      height: 180px;
+      height: 165px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       padding: 12px;
@@ -101,7 +118,7 @@
       background: #dcfce7;
       color: #166534;
       border: 1px solid #86efac;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
@@ -115,22 +132,40 @@
   <div class="editor-bar">
     <div>
       <h1>Fabbrica Post Settimanali &bull; brunorachiele.it</h1>
-      <p>Genera HTML statico congelato alla settimana selezionata, ottimizzato per Google Search e Blogger.</p>
+      <p>Genera titolo SEO e HTML statico congelato alla settimana selezionata, pronto per Blogger.</p>
     </div>
     <div class="btn-group">
       <select id="week-select" class="date-picker" title="Scegli data consolidata"></select>
-      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post Blogger</button>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
     </div>
   </div>
 
+  <!-- BOX 1: TITOLO SEO FISSO PRONTO PER BLOGGER -->
   <div class="panel">
-    <div class="panel-title">1. Codice HTML Statico Pronto per Blogger (Vista HTML)</div>
+    <div class="panel-title">
+      <span>1. Titolo SEO Pronto per Blogger (Copia & Incolla nel campo Titolo)</span>
+    </div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato negli appunti! Incollalo nel campo "Titolo" del nuovo post su Blogger.</div>
+  </div>
+
+  <!-- BOX 2: HTML STATICO PER BLOGGER -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Codice HTML Statico Pronto per Blogger (Vista HTML)</span>
+    </div>
     <textarea id="html-output" readonly></textarea>
     <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" nel nuovo articolo su Blogger.</div>
   </div>
 
+  <!-- BOX 3: ANTEPRIMA -->
   <div class="panel">
-    <div class="panel-title">2. Anteprima esatta di come apparirà nell'articolo</div>
+    <div class="panel-title">
+      <span>3. Anteprima esatta di come apparirà nell'articolo</span>
+    </div>
     <div id="post-preview"></div>
   </div>
 
@@ -199,7 +234,6 @@ function computeStats(rowsSlice, partyKey) {
   const v6m = getPastValue(rowsSlice, partyKey, 180);
   const v1y = getPastValue(rowsSlice, partyKey, 365);
 
-  // Regressione lineare ponderata sugli ultimi 26 punti (~6 mesi)
   const recent = valid.slice(-26);
   const n = recent.length;
   let sumW = 0, sumWX = 0, sumWY = 0, sumWXX = 0, sumWXY = 0;
@@ -215,13 +249,11 @@ function computeStats(rowsSlice, partyKey) {
   const rawSlope = denom !== 0 ? (sumW * sumWXY - sumWX * sumWY) / denom : 0;
   const slope = rawSlope * 0.65;
 
-  // Volatilità storica
   const diffs = [];
   for (let i = 1; i < valid.length; i++) diffs.push(valid[i].val - valid[i - 1].val);
   const meanDiff = diffs.reduce((a, b) => a + b, 0) / (diffs.length || 1);
   const stdDev = Math.sqrt(diffs.reduce((a, b) => a + Math.pow(b - meanDiff, 2), 0) / (diffs.length || 1)) || 0.35;
 
-  // Proiezioni a 3 mesi (12 sett.) e 6 mesi (24 sett.)
   const proj3m = Math.max(0.1, lastVal + slope * 12);
   const margin3m = stdDev * Math.sqrt(12) * 1.15;
 
@@ -239,11 +271,10 @@ function computeStats(rowsSlice, partyKey) {
     proj6m,
     low6m: Math.max(0, proj6m - margin6m),
     high6m: proj6m + margin6m,
-    history: valid.slice(-26) // ultimi 6 mesi per sparkline SVG statica
+    history: valid.slice(-26)
   };
 }
 
-// Disegna una sparkline SVG statica (100% indicizzabile e congelata nel tempo)
 function buildSparklineSVG(points, color) {
   if (!points || points.length < 2) return "";
   const w = 130, h = 34, pad = 4;
@@ -265,16 +296,30 @@ function buildSparklineSVG(points, color) {
   </svg>`;
 }
 
-function generateStaticHTML(endIndex) {
+function generatePostPackage(endIndex) {
   const rowsSlice = allRows.slice(0, endIndex + 1);
   const latest = rowsSlice[rowsSlice.length - 1];
   const dateIt = latest.data_it;
-  const dateIso = latest.data;
 
   const activeParties = PARTIES
     .map(p => ({ ...p, stats: computeStats(rowsSlice, p.key) }))
     .filter(p => p.stats !== null)
     .sort((a, b) => b.stats.lastVal - a.stats.lastVal);
+
+  // Costruzione Titolo SEO Fisso che finisce sempre con "- Bruno Rachiele"
+  const p1 = activeParties[0];
+  const p2 = activeParties[1];
+  const titleStr = `Sondaggi politici a lungo termine (${dateIt}): ${p1.short} al ${fmt(p1.stats.lastVal)}, ${p2.short} al ${fmt(p2.stats.lastVal)}, trend a 6 mesi e proiezioni - Bruno Rachiele`;
+
+  // Sintesi automatica SEO dei movimenti principali a 6 mesi
+  const with6m = activeParties.filter(p => p.stats.d6 !== null);
+  const best6m = [...with6m].sort((a, b) => b.stats.d6 - a.stats.d6)[0];
+  const worst6m = [...with6m].sort((a, b) => a.stats.d6 - b.stats.d6)[0];
+
+  let autoIntro = `Nella fotografia consolidata al <strong>${dateIt}</strong>, <strong>${p1.key}</strong> guida la rilevazione al <strong>${fmt(p1.stats.lastVal)}</strong>, seguito dal <strong>${p2.key}</strong> al <strong>${fmt(p2.stats.lastVal)}</strong>.`;
+  if (best6m && worst6m) {
+    autoIntro += ` Guardando all'orizzonte strutturale degli ultimi 6 mesi, la crescita più marcata si registra per <strong>${best6m.key}</strong> (${fmt(best6m.stats.d6, true)}), mentre la flessione più significativa riguarda <strong>${worst6m.key}</strong> (${fmt(worst6m.stats.d6, true)}).`;
+  }
 
   const partyCardsHTML = activeParties.map(p => {
     const s = p.stats;
@@ -339,26 +384,23 @@ function generateStaticHTML(endIndex) {
       </tr>`;
   }).join("");
 
-  return `<!-- INIZIO BLOCCO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${dateIt}) -->
+  const html = `<!-- INIZIO BLOCCO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${dateIt}) -->
 <div style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#0f172a; line-height:1.6;">
 
   <div style="background:#f6f8fa; border:1px solid #d0d7de; border-left:5px solid #0f4c81; border-radius:10px; padding:16px 18px; margin-bottom:20px;">
     <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0f4c81; letter-spacing:0.5px;">Osservatorio Sondaggi a Lungo Termine &bull; Edizione del Venerdì</div>
-    <p style="margin:6px 0 0 0; font-size:15px; color:#1e293b;">
-      Analisi strutturale delle intenzioni di voto elaborata da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia fino al <strong>${dateIt}</strong> (${rowsSlice.length} rilevazioni storiche analizzate dal maggio 2020). Di seguito il dettaglio per singolo partito con le variazioni a 3, 6 e 12 mesi e le proiezioni statistiche tendenziali.
+    <p style="margin:6px 0 8px 0; font-size:15px; color:#1e293b;">
+      Analisi strutturale delle intenzioni di voto elaborata da <strong>brunorachiele.it</strong> sui dati consolidati della Supermedia fino al <strong>${dateIt}</strong> (${rowsSlice.length} rilevazioni storiche analizzate dal maggio 2020).
     </p>
-  </div>
-
-  <!-- SPAZIO PER IL TUO COMMENTO EDITORIALE SETTIMANALE -->
-  <div style="margin-bottom:22px; font-size:16px; color:#1e293b;">
-    <p><em>[Inserisci qui la tua analisi politica settimanale sui principali movimenti di lungo periodo prima delle nuove rilevazioni del sabato...]</em></p>
+    <p style="margin:0; font-size:15px; color:#1e293b;">
+      ${autoIntro}
+    </p>
   </div>
 
   <h2 style="font-size:20px; font-weight:800; color:#0f4c81; border-bottom:2px solid #e6f0fa; padding-bottom:6px; margin-bottom:16px;">
     Schede Partito: Trend Storico e Proiezioni al ${dateIt}
   </h2>
 
-  <!-- BOX SINGOLI PARTITI (HTML STATICO INDICIZZABILE DA GOOGLE) -->
   ${partyCardsHTML}
 
   <h2 style="font-size:19px; font-weight:800; color:#0f4c81; border-bottom:2px solid #e6f0fa; padding-bottom:6px; margin:26px 0 12px 0;">
@@ -383,7 +425,6 @@ function generateStaticHTML(endIndex) {
     </table>
   </div>
 
-  <!-- NOTA METODOLOGICA E TRASPARENZA (JTI / GOOGLE NEWS) -->
   <section aria-label="Nota metodologica" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px 20px; margin-top:24px; font-size:13px; color:#334155;">
     <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di calcolo</h3>
     <p style="margin:0 0 8px 0;">
@@ -402,13 +443,25 @@ function generateStaticHTML(endIndex) {
 
 </div>
 <!-- FINE BLOCCO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT -->`;
+
+  return { title: titleStr, html };
 }
 
 function updateOutput() {
   const idx = parseInt(document.getElementById("week-select").value, 10);
-  const html = generateStaticHTML(idx);
+  const { title, html } = generatePostPackage(idx);
+  document.getElementById("post-title-output").value = title;
   document.getElementById("html-output").value = html;
   document.getElementById("post-preview").innerHTML = html;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
 }
 
 function copyPostHTML() {
@@ -417,7 +470,7 @@ function copyPostHTML() {
   navigator.clipboard.writeText(textarea.value);
   const toast = document.getElementById("copy-toast");
   toast.style.display = "block";
-  setTimeout(() => { toast.style.display = "none"; }, 4000);
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
 }
 
 async function init() {
