@@ -179,19 +179,21 @@
 
 <script>
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+const LOGO_BASE = "https://grafici.brunorachiele.it/img/";
 
 const PARTIES = [
-  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", area: "Centrodestra" },
-  { key: "Partito Democratico", short: "PD", color: "#dc2626", softBg: "#fef2f2", area: "Centrosinistra" },
-  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", softBg: "#fefce8", area: "Opposizione" },
-  { key: "Forza Italia", short: "FI", color: "#2563eb", softBg: "#eff6ff", area: "Centrodestra" },
-  { key: "Lega", short: "Lega", color: "#15803d", softBg: "#f0fdf4", area: "Centrodestra" },
-  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", softBg: "#ecfdf5", area: "Centrosinistra" },
-  { key: "Azione", short: "Azione", color: "#4f46e5", softBg: "#eef2ff", area: "Centro" },
-  { key: "Italia Viva", short: "IV", color: "#db2777", softBg: "#fdf2f8", area: "Centro" },
-  { key: "+Europa", short: "+Eu", color: "#d97706", softBg: "#fffbeb", area: "Centro" },
-  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", softBg: "#eff6ff", area: "Centrodestra" },
-  { key: "Futuro Nazionale", short: "FN", color: "#334155", softBg: "#f8fafc", area: "Destra" }
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png" },
+  { key: "Lega", short: "Lega", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", softBg: "#ecfdf5", logo: "avs.png" },
+  { key: "Azione", short: "Azione", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png" },
+  { key: "Italia Viva", short: "IV", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png" },
+  { key: "+Europa", short: "+Eu", color: "#d97706", softBg: "#fffbeb", logo: "europa.png" },
+  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png" },
+  { key: "Futuro Nazionale", short: "FN", color: "#334155", softBg: "#f8fafc", logo: "fn.png" },
+  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png" }
 ];
 
 let allRows = [];
@@ -203,13 +205,12 @@ function fmt(v, sign = false) {
   return (v > 0 ? "+" : "") + s;
 }
 
-// Calcola la data del primo venerdì successivo alla data consolidata (YYYY-MM-DD)
 function getNextFridayIt(isoDateStr) {
   const [y, m, d] = isoDateStr.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
-  const dayOfWeek = dt.getUTCDay(); // 0=Dom, 1=Lun, ..., 5=Ven, 6=Sab
+  const dayOfWeek = dt.getUTCDay();
   let daysToAdd = (5 - dayOfWeek + 7) % 7;
-  if (daysToAdd === 0) daysToAdd = 7; // Sempre il venerdì successivo
+  if (daysToAdd === 0) daysToAdd = 7;
   dt.setUTCDate(dt.getUTCDate() + daysToAdd);
   const dd = String(dt.getUTCDate()).padStart(2, "0");
   const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
@@ -299,7 +300,6 @@ function computeStats(rowsSlice, partyKey) {
   };
 }
 
-// Sparkline SVG elegante con area sfumata, perfettamente scalabile su mobile
 function buildSparklineSVG(points, color, uid) {
   if (!points || points.length < 2) return "";
   const w = 120, h = 40, padX = 4, padY = 6;
@@ -347,7 +347,6 @@ function generatePostPackage(endIndex) {
   const p1 = activeParties[0];
   const p2 = activeParties[1];
 
-  // Titolo automatico con la data del venerdì successivo tra parentesi e chiusura fissa "- Bruno Rachiele"
   const titleStr = `Sondaggi politici a lungo termine (${fridayDateIt}): ${p1.short} al ${fmt(p1.stats.lastVal)}, ${p2.short} al ${fmt(p2.stats.lastVal)}, trend a 6 mesi e proiezioni - Bruno Rachiele`;
 
   const with6m = activeParties.filter(p => p.stats.d6 !== null);
@@ -359,7 +358,6 @@ function generatePostPackage(endIndex) {
     autoIntro += ` Sull'orizzonte dei 6 mesi, la crescita più netta appartiene a <strong>${best6m.key}</strong> (${fmt(best6m.stats.d6, true)}), mentre il calo più marcato riguarda <strong>${worst6m.key}</strong> (${fmt(worst6m.stats.d6, true)}).`;
   }
 
-  // Card Partiti Mobile-First ad altissima leggibilità
   const partyCardsHTML = activeParties.map((p, idx) => {
     const s = p.stats;
     const barWidth = Math.min(100, Math.max(4, Math.round((s.lastVal / 35) * 100)));
@@ -368,12 +366,10 @@ function generatePostPackage(endIndex) {
     return `
   <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-top:4px solid ${p.color}; border-radius:14px; padding:16px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">
     
-    <!-- Intestazione Partito + Dato Consolidato -->
-    <div style="box-sizing:border-box; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
-      <div style="min-width:0; flex:1;">
-        <span style="display:inline-block; background:${p.softBg}; color:${p.color}; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; padding:3px 8px; border-radius:999px; margin-bottom:5px;">
-          #${idx + 1} &bull; ${p.area}
-        </span>
+    <!-- Intestazione Partito con Logo Ufficiale + Dato Consolidato -->
+    <div style="box-sizing:border-box; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+        <img src="${LOGO_BASE}${p.logo}" alt="${p.key}" width="40" height="40" style="width:40px; height:40px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
         <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a; line-height:1.25; word-wrap:break-word;">
           ${p.key}
         </h3>
@@ -404,7 +400,7 @@ function generatePostPackage(endIndex) {
       </div>
     </div>
 
-    <!-- Griglia Variazioni Storiche (3 col compatte anche su smartphone) -->
+    <!-- Griglia Variazioni Storiche -->
     <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:8px; text-align:center;">
       <div style="box-sizing:border-box; background:#f8fafc; border:1px solid #f1f5f9; border-radius:9px; padding:8px 4px;">
         <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:4px;">3 Mesi</div>
@@ -420,7 +416,7 @@ function generatePostPackage(endIndex) {
       </div>
     </div>
 
-    <!-- Box Proiezioni Future (2 col fluide auto-adattive su mobile) -->
+    <!-- Box Proiezioni Future -->
     <div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:6px;">
       <div style="box-sizing:border-box; background:${p.softBg}; border-radius:9px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center;">
         <div>
@@ -446,7 +442,7 @@ function generatePostPackage(endIndex) {
     return `
       <tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:9px 6px; font-weight:800; color:#0f172a; text-align:left;">
-          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${p.color}; margin-right:5px;"></span>${p.short}
+          <img src="${LOGO_BASE}${p.logo}" alt="${p.short}" width="16" height="16" style="width:16px; height:16px; border-radius:50%; object-fit:contain; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />${p.short}
         </td>
         <td style="padding:9px 6px; font-weight:800; color:${p.color}; text-align:right;">${fmt(s.lastVal)}</td>
         <td style="padding:9px 6px; text-align:right;">${fmt(s.d3, true)}</td>
@@ -458,7 +454,6 @@ function generatePostPackage(endIndex) {
   const html = `<!-- INIZIO OSSERVATORIO LUNGO TERMINE - BRUNORACHIELE.IT (${fridayDateIt}) -->
 <div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
-  <!-- Box Introduttivo Editoriale -->
   <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
     <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#93c5fd; margin-bottom:6px;">
       Osservatorio Lungo Termine &bull; Edizione di Venerdì ${fridayDateIt}
@@ -478,7 +473,6 @@ function generatePostPackage(endIndex) {
     Quadro Sintetico Comparativo
   </h2>
 
-  <!-- Tabella Compatta Mobile-Friendly -->
   <div style="box-sizing:border-box; width:100%; overflow-x:auto; margin-bottom:22px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">
     <table style="width:100%; border-collapse:collapse; font-size:12px;">
       <thead>
@@ -496,7 +490,6 @@ function generatePostPackage(endIndex) {
     </table>
   </div>
 
-  <!-- Nota Metodologica e Trasparenza -->
   <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
     <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di calcolo</h3>
     <p style="margin:0 0 8px 0;">
