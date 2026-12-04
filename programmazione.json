@@ -9,6 +9,22 @@
       "tipo": "speciale",
       "titolo": "Festività Natalizie ",
       "descrizione": "Durante le festività natalizie gli istituti demoscopici sospendono le rilevazioni pertanto si comunica che i sondaggi previsti per il 24 e 25 dicembre potrebbero essere anticipati o posticipati. Proseguono regolarmente ogni mattina le Prime Pagine e la Rassegna Stampa."
+    },
+    {
+      "id": 1796342795231,
+      "dal": "2027-08-01",
+      "al": "2026-12-31",
+      "tipo": "pausa_sondaggi",
+      "titolo": "Pausa Sondaggi Politici",
+      "descrizione": "In questo periodo i sondaggi non verranno pubblicati in quanto gli istituti demoscopici non forniscono rilevazioni. Proseguono regolarmente ogni mattina le Prime Pagine dei giornali e la Rassegna Stampa."
+    },
+    {
+      "id": 1796342846148,
+      "dal": "2027-04-15",
+      "al": "2027-06-15",
+      "tipo": "speciale",
+      "titolo": "Sondaggi Politici",
+      "descrizione": "In questo periodo verranno pubblicati regolarmente i sondaggi in quanto non interferiscono con le elezioni comunali o regionali e seguiranno inoltre pagine dedicate alla diretta del voto delle città o delle regioni interessate dalle urne. "
     }
   ]
 }
