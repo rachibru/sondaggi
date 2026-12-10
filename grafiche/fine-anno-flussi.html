@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Speciale Fine Anno: Flussi Elettorali Annuali | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .editor-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
+    .btn-refresh { background: #334155; color: #fff; }
+    .btn-refresh:hover { background: #475569; }
+    select.picker {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .title-box-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input#post-title-output {
+      flex: 1;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    select.feed-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    textarea#html-output {
+      width: 100%;
+      height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .preview-frame {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="editor-bar">
+    <div>
+      <h1>Speciale Fine Anno &bull; I Flussi Elettorali dell'Anno</h1>
+      <p id="csv-status-bar">Sincronizzazione archivio CSV in corso...</p>
+    </div>
+    <div class="btn-group">
+      <select id="year-select" class="picker" title="Scegli anno"></select>
+      <select id="mode-select" class="picker" title="Base di calcolo">
+        <option value="open-close">Apertura vs Chiusura Anno (Gen → Dic)</option>
+        <option value="prev-year">Confronto Chiusura Anno Precedente (Dic → Dic)</option>
+      </select>
+      <button class="btn btn-refresh" onclick="init()">&#x21bb; Aggiorna CSV</button>
+      <button class="btn btn-copy" onclick="copyFlowHTML()">Copia HTML Post</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Titolo SEO Pronto per Blogger (Speciale Fine Anno - Flussi)</span>
+      <span id="period-badge" style="background:#fef3c7; color:#92400e; padding:3px 9px; border-radius:999px; font-size:11px;"></span>
+    </div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato! Incollalo nel campo "Titolo" del nuovo articolo su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Tre Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+      <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Caricamento feed...</span>
+    </div>
+    <div class="feed-grid">
+      <select id="feed-select-1" class="feed-select" onchange="updateView()"></select>
+      <select id="feed-select-2" class="feed-select" onchange="updateView()"></select>
+      <select id="feed-select-3" class="feed-select" onchange="updateView()"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
+    </div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo nella Visualizzazione HTML su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>4. Anteprima Reale del Post Speciale Flussi Annuali</span>
+    </div>
+    <div class="preview-frame" id="flow-preview"></div>
+  </div>
+
+</div>
+
+<script>
+const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
+const COVER_IMG = "https://static.brunorachiele.it/flussielettorali.png";
+
+const PARTIES = [
+  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png", area: "cdx" },
+  { key: "Partito Democratico", short: "PD", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png", area: "csx" },
+  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png", area: "m5s" },
+  { key: "Forza Italia", short: "FI", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png", area: "cdx" },
+  { key: "Lega", short: "Lega", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png", area: "cdx" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", softBg: "#ecfdf5", logo: "avs.png", area: "csx" },
+  { key: "Azione", short: "Azione", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png", area: "centro" },
+  { key: "Italia Viva", short: "IV", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png", area: "centro" },
+  { key: "+Europa", short: "+Eu", color: "#d97706", softBg: "#fffbeb", logo: "europa.png", area: "centro" },
+  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png", area: "cdx" },
+  { key: "Futuro Nazionale", short: "FN", color: "#334155", softBg: "#f8fafc", logo: "fn.png", area: "destra" },
+  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png", area: "altri" }
+];
+
+const AFFINITY = {
+  "cdx-cdx": 1.0, "cdx-destra": 0.9, "destra-cdx": 0.9,
+  "cdx-centro": 0.45, "centro-cdx": 0.45,
+  "csx-csx": 1.0, "csx-m5s": 0.85, "m5s-csx": 0.85,
+  "csx-centro": 0.55, "centro-csx": 0.55,
+  "centro-centro": 1.0,
+  "m5s-destra": 0.35, "destra-m5s": 0.35,
+  "m5s-cdx": 0.30, "cdx-m5s": 0.30
+};
+
+function getAffinity(a1, a2) {
+  if (a1 === a2) return 1.0;
+  return AFFINITY[`${a1}-${a2}`] || 0.2;
+}
+
+let allRows = [];
+let blogFeedPosts = [];
+
+function fmt(v, sign = false) {
+  const s = Math.abs(v).toFixed(2).replace(".", ",") + "%";
+  if (!sign) return v.toFixed(2).replace(".", ",") + "%";
+  return (v > 0 ? "+" : (v < 0 ? "-" : "")) + s;
+}
+
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
+
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+
+  if (allRows.length) updateView();
+};
+
+function computeAnnualFlows(currRow, prevRow) {
+  const losers = [];
+  const winners = [];
+
+  PARTIES.forEach(p => {
+    const rawCurr = (currRow[p.key] || "").replace(",", ".");
+    const rawPrev = (prevRow[p.key] || "").replace(",", ".");
+    const vCurr = parseFloat(rawCurr);
+    const vPrev = parseFloat(rawPrev);
+
+    // Gestisce anche partiti nati in corso d'anno (es. Futuro Nazionale)
+    if (!isNaN(vCurr) && isNaN(vPrev) && vCurr >= 0.10) {
+      winners.push({ ...p, amount: +vCurr.toFixed(2), curr: vCurr, prev: 0 });
+      return;
+    }
+    if (isNaN(vCurr) && !isNaN(vPrev) && vPrev >= 0.10) {
+      losers.push({ ...p, amount: +vPrev.toFixed(2), curr: 0, prev: vPrev });
+      return;
+    }
+    if (isNaN(vCurr) || isNaN(vPrev)) return;
+
+    const diff = +(vCurr - vPrev).toFixed(2);
+    if (diff <= -0.10) {
+      losers.push({ ...p, amount: Math.abs(diff), curr: vCurr, prev: vPrev });
+    } else if (diff >= 0.10) {
+      winners.push({ ...p, amount: diff, curr: vCurr, prev: vPrev });
+    }
+  });
+
+  losers.sort((a, b) => b.amount - a.amount);
+  winners.sort((a, b) => b.amount - a.amount);
+
+  const sumLoss = losers.reduce((s, x) => s + x.amount, 0);
+  const sumGain = winners.reduce((s, x) => s + x.amount, 0);
+
+  if (sumGain - sumLoss > 0.08) {
+    losers.push({
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b", softBg: "#f8fafc",
+      logo: null, area: "altri", amount: +(sumGain - sumLoss).toFixed(2), curr: null, prev: null
+    });
+  } else if (sumLoss - sumGain > 0.08) {
+    winners.push({
+      key: "Area Indecisi / Altri", short: "Altri", color: "#64748b", softBg: "#f8fafc",
+      logo: null, area: "altri", amount: +(sumLoss - sumGain).toFixed(2), curr: null, prev: null
+    });
+  }
+
+  const flows = [];
+  const totalWeightedTargets = {};
+
+  losers.forEach((l, li) => {
+    let wSum = 0;
+    winners.forEach(w => { wSum += w.amount * getAffinity(l.area, w.area); });
+    totalWeightedTargets[li] = wSum || 1;
+  });
+
+  losers.forEach((l, li) => {
+    winners.forEach((w, wi) => {
+      const weight = (w.amount * getAffinity(l.area, w.area)) / totalWeightedTargets[li];
+      const flowVal = +(l.amount * weight).toFixed(2);
+      if (flowVal >= 0.08) {
+        flows.push({ fromIdx: li, toIdx: wi, from: l, to: w, value: flowVal });
+      }
+    });
+  });
+
+  return { losers, winners, flows };
+}
+
+function buildFlowSVG(losers, winners, flows) {
+  if (!losers.length || !winners.length) {
+    return `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px;">
+      Anno di sostanziale stabilità: nessuna variazione superiore a ±0,10% rilevata.
+    </div>`;
+  }
+
+  const svgW = 460;
+  const rowH = 66;
+  const maxNodes = Math.max(losers.length, winners.length);
+  const svgH = Math.max(250, maxNodes * rowH + 40);
+  const boxW = 122;
+  const leftX = 8 + boxW;
+  const rightX = svgW - 8 - boxW;
+
+  const leftStep = (svgH - 34) / losers.length;
+  const rightStep = (svgH - 34) / winners.length;
+
+  const leftNodes = losers.map((l, i) => ({
+    ...l, x: leftX, y: 28 + leftStep * i + leftStep / 2
+  }));
+
+  const rightNodes = winners.map((w, i) => ({
+    ...w, x: rightX, y: 28 + rightStep * i + rightStep / 2
+  }));
+
+  const maxFlow = Math.max(...flows.map(f => f.value), 0.1);
+  const sortedForDraw = [...flows].sort((a, b) => a.value - b.value);
+
+  const defsSVG = sortedForDraw.map((f, idx) => {
+    const src = leftNodes[f.fromIdx];
+    const dst = rightNodes[f.toIdx];
+    return `
+      <linearGradient id="sg-ann-${idx}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${src.color}" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="${dst.color}" stop-opacity="0.48" />
+      </linearGradient>`;
+  }).join("");
+
+  const pathsSVG = sortedForDraw.map((f, idx) => {
+    const src = leftNodes[f.fromIdx];
+    const dst = rightNodes[f.toIdx];
+    const strokeW = Math.max(4, Math.min(22, (f.value / maxFlow) * 20));
+    const cx1 = src.x + (dst.x - src.x) * 0.45;
+    const cx2 = src.x + (dst.x - src.x) * 0.55;
+
+    const t = (idx % 2 === 0) ? 0.35 : 0.65;
+    const invT = 1 - t;
+    const labelX = (invT * invT * invT * src.x) + (3 * invT * invT * t * cx1) + (3 * invT * t * t * cx2) + (t * t * t * (dst.x - 5));
+    const labelY = (invT * invT * invT * src.y) + (3 * invT * invT * t * src.y) + (3 * invT * t * t * dst.y) + (t * t * t * dst.y);
+
+    return `
+      <path d="M ${src.x} ${src.y} C ${cx1} ${src.y}, ${cx2} ${dst.y}, ${dst.x - 6} ${dst.y}"
+            fill="none" stroke="url(#sg-ann-${idx})" stroke-width="${strokeW}" />
+      <polygon points="${dst.x},${dst.y} ${dst.x - 9},${dst.y - 5.5} ${dst.x - 9},${dst.y + 5.5}" fill="${dst.color}" />
+      ${f.value >= 0.15 ? `
+        <rect x="${labelX - 21}" y="${labelY - 8.5}" width="42" height="17" rx="8.5" fill="#ffffff" stroke="${dst.color}" stroke-opacity="0.55" stroke-width="1.2" />
+        <text x="${labelX}" y="${labelY + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${fmt(f.value)}</text>
+      ` : ""}
+    `;
+  }).join("");
+
+  const leftSVG = leftNodes.map(n => `
+    <g transform="translate(8, ${n.y - 23})">
+      <rect x="0" y="0" width="${boxW}" height="46" rx="11" fill="#ffffff" stroke="#fecaca" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="46" rx="2" fill="${n.color}" />
+      ${n.logo
+        ? `<image href="${LOGO_BASE}${n.logo}" x="9" y="8" width="30" height="30" />`
+        : `<circle cx="24" cy="23" r="14" fill="#e2e8f0" /><text x="24" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">?</text>`}
+      <text x="45" y="20" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="36" font-size="11" font-weight="800" fill="#b91c1c">▼ -${fmt(n.amount)}</text>
+    </g>
+  `).join("");
+
+  const rightSVG = rightNodes.map(n => `
+    <g transform="translate(${rightX}, ${n.y - 23})">
+      <rect x="0" y="0" width="${boxW}" height="46" rx="11" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.4" />
+      <rect x="${boxW - 4}" y="0" width="4" height="46" rx="2" fill="${n.color}" />
+      ${n.logo
+        ? `<image href="${LOGO_BASE}${n.logo}" x="9" y="8" width="30" height="30" />`
+        : `<circle cx="24" cy="23" r="14" fill="#e2e8f0" /><text x="24" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">+</text>`}
+      <text x="45" y="20" font-size="12" font-weight="800" fill="#0f172a">${n.short}</text>
+      <text x="45" y="36" font-size="11" font-weight="800" fill="#15803d">▲ +${fmt(n.amount)}</text>
+    </g>
+  `).join("");
+
+  return `
+  <div style="box-sizing:border-box; width:100%; max-width:100%; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #e2e8f0; border-radius:16px; padding:8px; box-shadow:0 4px 14px rgba(15,23,42,0.04);">
+    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="width:100%; max-width:100%; height:auto; display:block;" role="img" aria-label="Diagramma dei flussi elettorali annuali tra partiti">
+      <defs>${defsSVG}</defs>
+      <text x="${8 + boxW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c" letter-spacing="0.4">CEDONO NELL'ANNO</text>
+      <text x="${svgW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.4">FLUSSI ANNUALI STIMATI</text>
+      <text x="${rightX + boxW / 2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d" letter-spacing="0.4">ASSORBONO NELL'ANNO</text>
+      ${pathsSVG}
+      ${leftSVG}
+      ${rightSVG}
+    </svg>
+  </div>`;
+}
+
+function buildSEODirectiveCards(flows, prevDateIt, currDateIt, yr) {
+  const topFlows = [...flows].sort((a, b) => b.value - a.value).filter(f => f.value >= 0.12);
+  if (!topFlows.length) return "";
+
+  const maxVal = topFlows[0].value || 0.1;
+
+  return topFlows.map((f) => {
+    const barPct = Math.min(100, Math.max(12, Math.round((f.value / maxVal) * 100)));
+    const fromLogoHTML = f.from.logo
+      ? `<img src="${LOGO_BASE}${f.from.logo}" alt="${f.from.key}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" />`
+      : `<span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#e2e8f0; color:#475569; font-size:12px; font-weight:800;">?</span>`;
+
+    const toLogoHTML = f.to.logo
+      ? `<img src="${LOGO_BASE}${f.to.logo}" alt="${f.to.key}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" />`
+      : `<span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#e2e8f0; color:#475569; font-size:12px; font-weight:800;">+</span>`;
+
+    const fromText = f.from.curr !== null
+      ? `(passato dal ${fmt(f.from.prev)} al ${fmt(f.from.curr)})`
+      : "(area indecisi / astensione)";
+
+    const toText = f.to.curr !== null
+      ? (f.to.prev === 0 ? `(entrato al ${fmt(f.to.curr)})` : `(passato dal ${fmt(f.to.prev)} al ${fmt(f.to.curr)})`)
+      : "(area indecisi / astensione)";
+
+    return `
+    <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid ${f.to.color}; border-radius:12px; padding:14px 16px; margin-bottom:12px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          ${fromLogoHTML}
+          <span style="font-size:14px; font-weight:800; color:#0f172a;">${f.from.key}</span>
+          <span style="display:inline-block; background:#f1f5f9; color:#0b3d91; font-weight:900; padding:2px 8px; border-radius:999px; font-size:12px;">&rarr;</span>
+          ${toLogoHTML}
+          <span style="font-size:14px; font-weight:800; color:${f.to.color};">${f.to.key}</span>
+        </div>
+        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:14px; font-weight:900; padding:4px 10px; border-radius:8px;">
+          Travaso annuo: ${fmt(f.value)}
+        </div>
+      </div>
+
+      <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; overflow:hidden; margin-bottom:8px;">
+        <div style="width:${barPct}%; height:100%; background:linear-gradient(90deg, ${f.from.color} 0%, ${f.to.color} 100%); border-radius:999px;"></div>
+      </div>
+
+      <p style="margin:0; font-size:13px; color:#334155; line-height:1.5;">
+        Nel bilancio complessivo del <strong>${yr}</strong> (tra il <strong>${prevDateIt}</strong> e il <strong>${currDateIt}</strong>), si stima un travaso netto pari al <strong>${fmt(f.value)}</strong> dell'elettorato da <strong>${f.from.key}</strong> ${fromText} verso <strong>${f.to.key}</strong> ${toText}.
+      </p>
+    </article>`;
+  }).join("
+");
+}
+
+function updateView() {
+  if (!allRows.length) return;
+  const yr = document.getElementById("year-select").value;
+  const mode = document.getElementById("mode-select").value;
+
+  const yearRows = allRows.filter(r => r.data.startsWith(yr + "-"));
+  if (!yearRows.length) return;
+
+  const curr = yearRows[yearRows.length - 1];
+  let prev = yearRows[0];
+
+  if (mode === "prev-year") {
+    const prevYr = String(parseInt(yr, 10) - 1);
+    const prevYearRows = allRows.filter(r => r.data.startsWith(prevYr + "-"));
+    if (prevYearRows.length) {
+      prev = prevYearRows[prevYearRows.length - 1];
+    }
+  }
+
+  document.getElementById("period-badge").textContent = `${prev.data_it} → ${curr.data_it}`;
+
+  const { losers, winners, flows } = computeAnnualFlows(curr, prev);
+  const svgHTML = buildFlowSVG(losers, winners, flows);
+  const directiveCardsHTML = buildSEODirectiveCards(flows, prev.data_it, curr.data_it, yr);
+
+  const sortedFlows = [...flows].sort((a, b) => b.value - a.value);
+  const top1 = sortedFlows[0];
+  const top2 = sortedFlows[1];
+
+  const titleStr = top1
+    ? `Flussi elettorali ${yr}: come si sono spostati i voti nell'ultimo anno, ${top1.from.short} verso ${top1.to.short} (${fmt(top1.value)}) - Bruno Rachiele`
+    : `Flussi elettorali ${yr}: il bilancio annuale dei travasi di voto tra partiti - Bruno Rachiele`;
+
+  const topFlowsText = sortedFlows
+    .slice(0, 3)
+    .map(f => `<strong>${f.from.key} → ${f.to.key}</strong> (${fmt(f.value)})`)
+    .join(", ");
+
+  const totalMoved = losers.reduce((s, x) => s + x.amount, 0);
+
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  const relatedBlockHTML = selectedLinks.length ? `
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      Speciale Fine Anno &bull; Approfondimenti:
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>` : "";
+
+  const fullBlockHTML = `<!-- INIZIO SPECIALE FINE ANNO: FLUSSI ELETTORALI ${yr} - BRUNORACHIELE.IT -->
+<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+
+  <!-- Immagine di Copertina Ufficiale -->
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="Flussi elettorali ${yr}: bilancio annuale dei travasi di voto - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <!-- Box Introduttivo Speciale Fine Anno -->
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#fcd34d; margin-bottom:6px;">
+      Speciale Fine Anno &bull; Bilancio Travasi di Voto ${yr}
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
+      Come si è spostato l'elettorato italiano lungo tutto il <strong>${yr}</strong>? L'analisi annuale elaborata da <strong>brunorachiele.it</strong> mette a confronto i dati consolidati tra il <strong>${prev.data_it}</strong> e il <strong>${curr.data_it}</strong>, stimando una mobilità netta complessiva pari al <strong>${fmt(totalMoved)}</strong>. ${topFlowsText ? `Le principali direttrici di travaso dell'anno sono ${topFlowsText}.` : ""}
+    </p>
+  </div>
+
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
+    Mappa Annuale dei Flussi Stimati (${prev.data_it} &rarr; ${curr.data_it})
+  </h2>
+
+  ${svgHTML}
+
+  ${directiveCardsHTML ? `
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:24px 0 14px 0;">
+    Le Principali Direttrici di Travaso nel ${yr}
+  </h2>
+  ${directiveCardsHTML}
+  ` : ""}
+
+  <!-- Nota Metodologica e Trasparenza -->
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:22px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e criteri di stima</h3>
+    <p style="margin:0 0 8px 0;">
+      <strong>1. Fonte dei dati:</strong> L’analisi annuale confronta le serie storiche della <em>Supermedia</em> archiviate da <strong>brunorachiele.it</strong> tra il <strong>${prev.data_it}</strong> e il <strong>${curr.data_it}</strong> (${yearRows.length} rilevazioni complessive nel ${yr}).
+    </p>
+    <p style="margin:0 0 8px 0;">
+      <strong>2. Modello di allocazione dei flussi:</strong> Il diagramma Sankey e le schede analitiche ricostruiscono i <em>flussi netti stimati</em> dai partiti con saldo annuale negativo verso i partiti con saldo positivo, tramite una matrice di bilanciamento pesata per prossimità politica e correlazione storica tra aree elettorali.
+    </p>
+    <p style="margin:0; font-size:12px; color:#64748b;">
+      <strong>Avvertenza statistica:</strong> Trattandosi di dati aggregati provenienti da medie di sondaggi, l’analisi ricostruisce i saldi netti stimati lungo l'arco dell'anno e non costituisce una rilevazione panel sui singoli elettori.
+    </p>
+  </section>
+
+  ${relatedBlockHTML}
+
+</div>
+<!-- FINE SPECIALE FINE ANNO: FLUSSI ELETTORALI ${yr} - BRUNORACHIELE.IT -->`;
+
+  document.getElementById("post-title-output").value = titleStr;
+  document.getElementById("flow-preview").innerHTML = fullBlockHTML;
+  document.getElementById("html-output").value = fullBlockHTML;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function copyFlowHTML() {
+  const ta = document.getElementById("html-output");
+  ta.select();
+  navigator.clipboard.writeText(ta.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+async function init() {
+  const statusBar = document.getElementById("csv-status-bar");
+  statusBar.textContent = "Scaricamento aggiornato dal CSV su GitHub...";
+
+  try {
+    const res = await fetch(CSV_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const text = await res.text();
+    const lines = text.trim().split(/
+?
+/);
+    const headers = lines[0].split(",").map(h => h.trim());
+
+    allRows = lines.slice(1).map(l => {
+      const cols = l.split(",");
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+      return obj;
+    }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+      .sort((a, b) => a.data.localeCompare(b.data));
+
+    const yearsSet = new Set();
+    allRows.forEach(r => {
+      const y = r.data.slice(0, 4);
+      if (/^\d{4}$/.test(y)) yearsSet.add(y);
+    });
+    const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
+    const select = document.getElementById("year-select");
+    select.innerHTML = "";
+    sortedYears.forEach((y, idx) => {
+      const count = allRows.filter(r => r.data.startsWith(y + "-")).length;
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = `Anno ${y} (${count} settimane)` + (idx === 0 ? " - Più recente" : "");
+      select.appendChild(opt);
+    });
+
+    const lastRow = allRows[allRows.length - 1];
+    statusBar.textContent = `CSV connesso (${allRows.length} settimane • ultima rilevazione: ${lastRow ? lastRow.data_it : ""})`;
+
+    select.onchange = updateView;
+    document.getElementById("mode-select").onchange = updateView;
+    updateView();
+  } catch (e) {
+    statusBar.textContent = "Errore nel caricamento del CSV. Premi Aggiorna CSV.";
+  }
+
+  loadBlogFeed();
+}
+
+init();
+</script>
+</body>
+</html>
