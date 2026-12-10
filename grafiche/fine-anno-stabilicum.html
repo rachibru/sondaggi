@@ -1,911 +1,549 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Speciale Fine Anno: Stabilicum — Scenario Conclusivo | brunorachiele.it</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Speciale Fine Anno: Scenari Stabilicum | brunorachiele.it</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-  </style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .editor-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
+    .btn-refresh { background: #334155; color: #fff; }
+    .btn-refresh:hover { background: #475569; }
+    select.date-picker {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 100%;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .title-box-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input#post-title-output {
+      flex: 1;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .feed-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    select.feed-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    textarea#html-output {
+      width: 100%;
+      height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .preview-frame { max-width: 760px; margin: 0 auto; }
+</style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen pb-12">
-
-  <!-- HEADER APPLICAZIONE -->
-  <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <div class="flex items-center gap-3">
-        <div class="bg-blue-600 p-2.5 rounded-xl text-white">
-          <i class="fa-solid fa-chart-pie text-xl"></i>
-        </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight">Speciale Fine Anno &bull; Stabilicum (Scenario Conclusivo)</h1>
-          <p class="text-xs text-slate-400">Chiusura Annuale &amp; Media Anno CSV &bull; 3 Scenari Fissi + Personalizzabili &bull; Emiciclo SVG Mobile-First</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="year-select" onchange="loadSelectedYear()" class="bg-slate-950 text-white border border-slate-600 rounded-lg px-3 py-2 text-xs font-bold"></select>
-        <select id="mode-select" onchange="loadSelectedYear()" class="bg-slate-950 text-white border border-slate-600 rounded-lg px-3 py-2 text-xs font-bold">
-          <option value="close">Chiusura Fine Anno (Dicembre)</option>
-          <option value="avg">Media Annuale Completa</option>
-        </select>
-        <button onclick="reloadAllData()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-lg text-xs font-bold" title="Ricarica CSV e Feed">
-          <i class="fa-solid fa-rotate"></i> Aggiorna
-        </button>
-      </div>
+<body>
+<div class="container">
+  <div class="editor-bar">
+    <div>
+      <h1>Speciale Fine Anno &bull; Scenari Stabilicum (Camera 400 Seggi)</h1>
+      <p id="csv-status-bar">Sincronizzazione archivio CSV in corso...</p>
     </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-4 mt-6">
-
-    <!-- BARRA STATO & TABS -->
-    <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 mb-6 flex flex-wrap justify-between items-center gap-3">
-      <div class="flex flex-wrap items-center gap-4 text-xs">
-        <span id="csv-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Connessione archivio CSV...</span>
-        <span id="feed-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Caricamento feed blog...</span>
-      </div>
-      <div class="flex bg-slate-900 p-1 rounded-lg text-xs">
-        <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow">
-          <i class="fa-solid fa-eye mr-1"></i> Anteprima &amp; Codice Blogger
-        </button>
-        <button id="tab-btn-editor" onclick="switchTab('editor')" class="px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white">
-          <i class="fa-solid fa-sliders mr-1"></i> Personalizza Scenari &amp; Testi
-        </button>
-      </div>
+    <div class="btn-group">
+      <select id="year-select" class="date-picker" title="Scegli anno di bilancio"></select>
+      <button class="btn btn-refresh" onclick="init()">&#x21bb; Aggiorna CSV</button>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
     </div>
-
-    <!-- VISTA PRINCIPALE: ANTEPRIMA + CODICE -->
-    <div id="view-preview" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- COLONNA SINISTRA: ANTEPRIMA REALE -->
-      <div class="lg:col-span-7 space-y-4">
-        <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-700 flex justify-between items-center">
-          <h2 class="font-bold text-white text-sm">Anteprima Post Speciale Fine Anno (Mobile &amp; Desktop)</h2>
-          <span class="text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold">Emiciclo SVG Puro &bull; Zero Schema.org</span>
-        </div>
-
-        <div id="captureArea" class="bg-white text-slate-900 p-5 rounded-xl shadow-2xl max-w-[800px] mx-auto"></div>
-      </div>
-
-      <!-- COLONNA DESTRA: TITOLO, LINK FEED E CODICE HTML -->
-      <div class="lg:col-span-5 space-y-4">
-
-        <!-- 1. TITOLO SEO -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-          <div class="flex justify-between items-center">
-            <h2 class="font-bold text-blue-400 text-xs uppercase">1. Titolo SEO Pronto per Blogger</h2>
-            <button onclick="copyTitle()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-copy"></i> Copia Titolo
-            </button>
-          </div>
-          <input type="text" id="output-title" readonly class="w-full bg-slate-950 text-white font-semibold text-xs p-2.5 rounded-lg border border-slate-700 focus:outline-none">
-          <div id="title-toast" class="hidden text-xs text-emerald-400 font-bold">Titolo copiato!</div>
-        </div>
-
-        <!-- 2. ARTICOLI CONSIGLIATI DAL FEED -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-          <h2 class="font-bold text-blue-400 text-xs uppercase">2. Articoli Consigliati (Dal Feed del Blog)</h2>
-          <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-          <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-          <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-        </div>
-
-        <!-- 3. CODICE HTML FINALE -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-          <div class="flex justify-between items-center">
-            <h2 class="font-bold text-emerald-400 text-xs uppercase">3. Codice HTML Finale (Vista HTML Blogger)</h2>
-            <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-copy"></i> Copia Codice HTML
-            </button>
-          </div>
-          <div id="code-toast" class="hidden text-xs text-emerald-400 font-bold">Codice HTML copiato! Incollalo nella Vista HTML di Blogger.</div>
-          <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
-            <textarea id="output-code" readonly rows="20" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- VISTA SECONDARIA: PERSONALIZZAZIONE SCENARI & TESTI -->
-    <div id="view-editor" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- COLONNA SINISTRA: TESTI E DATE -->
-      <div class="lg:col-span-5 space-y-5">
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">Anno e Riferimento</h2>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Etichetta Testata (es. Bilancio Fine Anno 2026)</label>
-            <input type="text" id="input-date" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Anno / Data Titolo SEO</label>
-            <input type="text" id="input-date-short" oninput="updateAll()" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
-          </div>
-        </div>
-
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">Testo Introduttivo (Sotto Copertina)</h2>
-          <textarea id="intro-text-input" rows="7" oninput="updateAll()" class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white leading-relaxed"></textarea>
-        </div>
-
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
-          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-            <h2 class="text-base font-bold text-blue-400">Commento Editoriale (Dopo Scenario 1)</h2>
-            <button onclick="autoGenerateEditorComment()" class="text-[11px] bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded">
-              Rigenera da dati
-            </button>
-          </div>
-          <textarea id="editor-comment-input" rows="4" oninput="updateAll()" class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white leading-relaxed"></textarea>
-        </div>
-
-        <!-- CAMPI LINK ARTICOLI CONSIGLIATI -->
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2.5">
-          <h2 class="text-base font-bold text-blue-400 border-b border-slate-700 pb-2">Modifica Manuale Link Consigliati</h2>
-          <input type="text" id="link1-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
-          <input type="text" id="link1-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-          <input type="text" id="link2-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
-          <input type="text" id="link2-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-          <input type="text" id="link3-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
-          <input type="text" id="link3-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-        </div>
-      </div>
-
-      <!-- COLONNA DESTRA: CONFIGURATORE SCENARI -->
-      <div class="lg:col-span-7 bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-700 pb-3">
-          <h2 class="text-base font-bold text-blue-400">
-            <i class="fa-solid fa-diagram-project"></i> Configura Scenari, Coalizioni e Liste Autonome
-          </h2>
-          <div class="flex items-center gap-2">
-            <button onclick="addScenario()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
-              <i class="fa-solid fa-plus mr-1"></i> Aggiungi Scenario
-            </button>
-            <button onclick="resetDefaultScenarios()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-              <i class="fa-solid fa-rotate-left"></i> Ripristina 3 Scenari Fissi
-            </button>
-          </div>
-        </div>
-
-        <p class="text-[11px] text-slate-400">
-          Spunta o sposta i partiti tra le coalizioni qualora gli schieramenti cambino. Le tabelle e gli emicicli SVG si aggiornano istantaneamente.
-        </p>
-
-        <div id="scenarios-config-list" class="space-y-5"></div>
-      </div>
-
-    </div>
-
-  </main>
-
-  <script>
-    const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
-    const COVER_IMG = "https://static.brunorachiele.it/sfondo.png";
-
-    function cleanName(str) {
-      return str.toUpperCase().replace(/[’`.]/g, "'").replace(/^\+/, "").trim();
-    }
-
-    function fmtIt(v, dec = 2) {
-      return v.toFixed(dec).replace(".", ",");
-    }
-
-    const PARTIES_CSV_MAP = [
-      { csvKey: "Fratelli d'Italia", nome: "FRATELLI D'ITALIA" },
-      { csvKey: "Partito Democratico", nome: "PARTITO DEMOCRATICO" },
-      { csvKey: "Movimento 5 Stelle", nome: "MOVIMENTO 5 STELLE" },
-      { csvKey: "Forza Italia", nome: "FORZA ITALIA" },
-      { csvKey: "Lega", nome: "LEGA" },
-      { csvKey: "Alleanza Verdi-Sinistra", nome: "ALLEANZA VERDI-SINISTRA" },
-      { csvKey: "Futuro Nazionale", nome: "FUTURO NAZIONALE" },
-      { csvKey: "Azione", nome: "AZIONE" },
-      { csvKey: "Italia Viva", nome: "ITALIA VIVA" },
-      { csvKey: "+Europa", nome: "+EUROPA" },
-      { csvKey: "Noi Moderati", nome: "NOI MODERATI" },
-      { csvKey: "Sud Chiama Nord", nome: "SUD CHIAMA NORD" }
-    ];
-
-    const PARTY_DEFAULT_COLORS = {
-      "FRATELLI D'ITALIA": "#0b3c5d",
-      "PARTITO DEMOCRATICO": "#e63946",
-      "MOVIMENTO 5 STELLE": "#f59e0b",
-      "FUTURO NAZIONALE": "#1e293b",
-      "FORZA ITALIA": "#0284c7",
-      "ALLEANZA VERDI-SINISTRA": "#15803d",
-      "LEGA": "#0f766e",
-      "AZIONE": "#2563eb",
-      "ITALIA VIVA": "#c026d3",
-      "EUROPA": "#eab308",
-      "NOI MODERATI": "#3b82f6",
-      "SUD CHIAMA NORD": "#0284c7"
-    };
-
-    const EXTRA_PALETTE = ["#7c3aed", "#db2777", "#ea580c", "#059669", "#4f46e5", "#64748b", "#b91c1c"];
-
-    const DEFAULT_SCENARI = [
-      {
-        titolo: "SCENARIO 1: CENTRODESTRA VS CAMPO LARGO, FUTURO NAZIONALE E AZIONE SEPARATI",
-        coalizioni: [
-          { nome: "CENTRODESTRA", colore: "#0b3c5d", partiti: ["FRATELLI D'ITALIA", "FORZA ITALIA", "LEGA", "NOI MODERATI"] },
-          { nome: "CAMPOLARGO", colore: "#e63946", partiti: ["PARTITO DEMOCRATICO", "MOVIMENTO 5 STELLE", "ALLEANZA VERDI-SINISTRA", "+EUROPA", "ITALIA VIVA"] },
-          { nome: "FUTURO NAZIONALE", colore: "#1e293b", partiti: ["FUTURO NAZIONALE"] },
-          { nome: "AZIONE", colore: "#2563eb", partiti: ["AZIONE"] }
-        ]
-      },
-      {
-        titolo: "SCENARIO 2: CENTRODESTRA CON FUTURO NAZIONALE VS CAMPOLARGO, AZIONE E ITALIA VIVA SEPARATI",
-        coalizioni: [
-          { nome: "CENTRODESTRA CON FUTURO NAZIONALE", colore: "#0b3c5d", partiti: ["FRATELLI D'ITALIA", "FORZA ITALIA", "LEGA", "NOI MODERATI", "FUTURO NAZIONALE"] },
-          { nome: "CAMPO LARGO", colore: "#e63946", partiti: ["PARTITO DEMOCRATICO", "MOVIMENTO 5 STELLE", "ALLEANZA VERDI-SINISTRA", "+EUROPA"] },
-          { nome: "AZIONE", colore: "#2563eb", partiti: ["AZIONE"] },
-          { nome: "ITALIA VIVA", colore: "#c026d3", partiti: ["ITALIA VIVA"] }
-        ]
-      },
-      {
-        titolo: "SCENARIO 3: CENTRODESTRA CON FUTURO NAZIONALE VS CAMPOLARGO UNITO",
-        coalizioni: [
-          { nome: "CENTRODESTRA CON FUTURO NAZIONALE", colore: "#0b3c5d", partiti: ["FRATELLI D'ITALIA", "FUTURO NAZIONALE", "FORZA ITALIA", "LEGA", "NOI MODERATI"] },
-          { nome: "CAMPO LARGO CON TERZO POLO", colore: "#e63946", partiti: ["PARTITO DEMOCRATICO", "MOVIMENTO 5 STELLE", "ALLEANZA VERDI-SINISTRA", "AZIONE", "ITALIA VIVA", "+EUROPA"] }
-        ]
-      }
-    ];
-
-    let csvRows = [];
-    let blogFeedPosts = [];
-    let PARTITI_DATI = [];
-    let selectedYearGlobal = "2026";
-    let selectedModeGlobal = "close";
-    let SCENARI_CONFIG = JSON.parse(JSON.stringify(DEFAULT_SCENARI));
-
-    function parseVal(row, key) {
-      if (!row || !row[key] || row[key] === "") return null;
-      const n = parseFloat(row[key].replace(",", "."));
-      return isNaN(n) ? null : n;
-    }
-
-    async function loadCsvArchive() {
-      const statusEl = document.getElementById("csv-status");
-      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura CSV in corso...`;
-      statusEl.className = "text-amber-400 font-semibold";
-
-      try {
-        const res = await fetch(CSV_URL + "?t=" + Date.now(), { cache: "no-store" });
-        const text = await res.text();
-        const lines = text.trim().split(/
-?
-/);
-        const headers = lines[0].split(",").map(h => h.trim());
-
-        csvRows = lines.slice(1).map(l => {
-          const cols = l.split(",");
-          const obj = {};
-          headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
-          return obj;
-        }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
-          .sort((a, b) => a.data.localeCompare(b.data));
-
-        const yearsSet = new Set();
-        csvRows.forEach(r => {
-          const y = r.data.slice(0, 4);
-          if (/^\d{4}$/.test(y)) yearsSet.add(y);
-        });
-        const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
-
-        const select = document.getElementById("year-select");
-        select.innerHTML = "";
-        sortedYears.forEach((y, idx) => {
-          const opt = document.createElement("option");
-          opt.value = y;
-          opt.textContent = `Bilancio Anno ${y}` + (idx === 0 ? " (Corrente)" : "");
-          select.appendChild(opt);
-        });
-
-        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> CSV sincronizzato (${csvRows.length} settimane)`;
-        statusEl.className = "text-emerald-400 font-semibold";
-
-        loadSelectedYear();
-      } catch (e) {
-        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Errore caricamento CSV`;
-        statusEl.className = "text-red-400 font-semibold";
-      }
-    }
-
-    function loadSelectedYear() {
-      const yr = document.getElementById("year-select").value;
-      const mode = document.getElementById("mode-select").value;
-      selectedYearGlobal = yr;
-      selectedModeGlobal = mode;
-
-      const rowsOfYear = csvRows.filter(r => r.data.startsWith(yr + "-"));
-      if (!rowsOfYear.length) return;
-
-      const lastRow = rowsOfYear[rowsOfYear.length - 1];
-      const labelMode = mode === "close"
-        ? `Chiusura Fine Anno ${yr} (al ${lastRow.data_it})`
-        : `Media Annuale ${yr} (${rowsOfYear.length} rilevazioni)`;
-
-      document.getElementById("input-date").value = labelMode;
-      document.getElementById("input-date-short").value = yr;
-
-      document.getElementById("intro-text-input").value = `Come chiuderebbe la Camera dei Deputati se si votasse con i dati consolidati di fine ${yr}? La simulazione speciale di fine anno applica i meccanismi della proposta di legge elettorale nota come Stabilicum (400 seggi totali, premio di maggioranza a 220 seggi al superamento della soglia del 42%, riparto proporzionale sotto tale asticella e maggioranza assoluta fissata a 201 deputati).
-
-I grafici e le tabelle seguenti sono elaborati sui dati della Supermedia di chiusura ${yr} (rilevazione del ${lastRow.data_it}) archiviata su brunorachiele.it, mettendo a confronto tre diversi assetti di coalizione e liste autonome.`;
-
-      PARTITI_DATI = [];
-      PARTIES_CSV_MAP.forEach(cfg => {
-        if (mode === "close") {
-          const v = parseVal(lastRow, cfg.csvKey);
-          if (v !== null) {
-            PARTITI_DATI.push({ nome: cfg.nome, voto: v });
-          }
-        } else {
-          const vals = rowsOfYear.map(r => parseVal(r, cfg.csvKey)).filter(v => v !== null);
-          if (vals.length) {
-            const avg = +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
-            PARTITI_DATI.push({ nome: cfg.nome, voto: avg });
-          }
-        }
-      });
-
-      renderScenariosEditor();
-      autoGenerateEditorComment();
-      updateAll();
-    }
-
-    function loadBlogFeed() {
-      const statusEl = document.getElementById("feed-status");
-      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura feed blog...`;
-      statusEl.className = "text-amber-400 font-semibold";
-
-      const oldScript = document.getElementById("blogger-feed-script");
-      if (oldScript) oldScript.remove();
-
-      const script = document.createElement("script");
-      script.id = "blogger-feed-script";
-      script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
-      document.body.appendChild(script);
-    }
-
-    window.handleBloggerFeed = function(data) {
-      const statusEl = document.getElementById("feed-status");
-      const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
-
-      blogFeedPosts = entries.map(entry => {
-        const title = entry.title ? entry.title.$t.trim() : "Articolo";
-        const altLink = (entry.link || []).find(l => l.rel === "alternate");
-        const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
-        const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
-        return { title, url, pubDate };
-      }).filter(p => p.url);
-
-      statusEl.innerHTML = `<i class="fa-solid fa-rss mr-1"></i> Feed blog pronto (${blogFeedPosts.length} post)`;
-      statusEl.className = "text-emerald-400 font-semibold";
-
-      [1, 2, 3].forEach((slot, idx) => {
-        const sel = document.getElementById(`feed-select-${slot}`);
-        sel.innerHTML = `<option value="">-- Articolo ${slot} dal feed --</option>`;
-        blogFeedPosts.forEach((post, pIdx) => {
-          const opt = document.createElement("option");
-          opt.value = pIdx;
-          opt.textContent = `[${post.pubDate}] ${post.title}`;
-          sel.appendChild(opt);
-        });
-
-        if (blogFeedPosts[idx]) {
-          sel.value = idx;
-          document.getElementById(`link${slot}-title`).value = blogFeedPosts[idx].title;
-          document.getElementById(`link${slot}-url`).value = blogFeedPosts[idx].url;
-        }
-      });
-
-      updateAll();
-    };
-
-    function applyFeedSelection(slot) {
-      const sel = document.getElementById(`feed-select-${slot}`);
-      const pIdx = sel.value;
-      if (pIdx === "" || !blogFeedPosts[pIdx]) return;
-      document.getElementById(`link${slot}-title`).value = blogFeedPosts[pIdx].title;
-      document.getElementById(`link${slot}-url`).value = blogFeedPosts[pIdx].url;
-      updateAll();
-    }
-
-    function resetDefaultScenarios() {
-      SCENARI_CONFIG = JSON.parse(JSON.stringify(DEFAULT_SCENARI));
-      renderScenariosEditor();
-      autoGenerateEditorComment();
-      updateAll();
-    }
-
-    function addScenario() {
-      const nextNum = SCENARI_CONFIG.length + 1;
-      SCENARI_CONFIG.push({
-        titolo: `SCENARIO ${nextNum}: NUOVA CONFIGURAZIONE ELETTORALE`,
-        coalizioni: [
-          { nome: "CENTRODESTRA", colore: "#0b3c5d", partiti: ["FRATELLI D'ITALIA", "FORZA ITALIA", "LEGA", "NOI MODERATI"] },
-          { nome: "CENTROSINISTRA", colore: "#e63946", partiti: ["PARTITO DEMOCRATICO", "ALLEANZA VERDI-SINISTRA", "+EUROPA"] },
-          { nome: "MOVIMENTO 5 STELLE", colore: "#f59e0b", partiti: ["MOVIMENTO 5 STELLE"] }
-        ]
-      });
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function removeScenario(sIdx) {
-      if (SCENARI_CONFIG.length <= 1) return;
-      SCENARI_CONFIG.splice(sIdx, 1);
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function addCoalitionToScenario(sIdx) {
-      const colorPick = EXTRA_PALETTE[SCENARI_CONFIG[sIdx].coalizioni.length % EXTRA_PALETTE.length];
-      SCENARI_CONFIG[sIdx].coalizioni.push({
-        nome: "NUOVA COALIZIONE",
-        colore: colorPick,
-        partiti: []
-      });
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function addSoloPartyToScenario(sIdx) {
-      const selectEl = document.getElementById(`solo-party-select-${sIdx}`);
-      if (!selectEl || !selectEl.value) return;
-      const partyName = selectEl.value;
-      const cleanP = cleanName(partyName);
-      const colorPick = PARTY_DEFAULT_COLORS[cleanP] || EXTRA_PALETTE[SCENARI_CONFIG[sIdx].coalizioni.length % EXTRA_PALETTE.length];
-
-      SCENARI_CONFIG[sIdx].coalizioni.forEach(c => {
-        c.partiti = c.partiti.filter(p => cleanName(p) !== cleanP);
-      });
-
-      SCENARI_CONFIG[sIdx].coalizioni.push({
-        nome: partyName,
-        colore: colorPick,
-        partiti: [partyName]
-      });
-
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function removeCoalition(sIdx, cIdx) {
-      if (SCENARI_CONFIG[sIdx].coalizioni.length <= 1) return;
-      SCENARI_CONFIG[sIdx].coalizioni.splice(cIdx, 1);
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function togglePartyInCoalition(sIdx, cIdx, partyName) {
-      let coal = SCENARI_CONFIG[sIdx].coalizioni[cIdx];
-      let cleanTarget = cleanName(partyName);
-      let exists = coal.partiti.some(p => cleanName(p) === cleanTarget);
-      if (exists) {
-        coal.partiti = coal.partiti.filter(p => cleanName(p) !== cleanTarget);
-      } else {
-        coal.partiti.push(partyName);
-      }
-      renderScenariosEditor();
-      updateAll();
-    }
-
-    function switchTab(tab) {
-      const btnEditor = document.getElementById('tab-btn-editor');
-      const btnPreview = document.getElementById('tab-btn-preview');
-      const viewEditor = document.getElementById('view-editor');
-      const viewPreview = document.getElementById('view-preview');
-
-      if (tab === 'editor') {
-        btnEditor.className = "px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
-        btnPreview.className = "px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
-        viewEditor.classList.remove('hidden');
-        viewPreview.classList.add('hidden');
-      } else {
-        btnPreview.className = "px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
-        btnEditor.className = "px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
-        viewPreview.classList.remove('hidden');
-        viewEditor.classList.add('hidden');
-        updateAll();
-      }
-    }
-
-    function renderScenariosEditor() {
-      const container = document.getElementById('scenarios-config-list');
-      container.innerHTML = '';
-
-      const partyOptionsHtml = PARTITI_DATI.map(p =>
-        `<option value="${p.nome}">${p.nome} (${fmtIt(p.voto)}%)</option>`
-      ).join('');
-
-      SCENARI_CONFIG.forEach((sc, sIdx) => {
-        let coalHtml = '';
-        sc.coalizioni.forEach((c, cIdx) => {
-          let partitiCheckboxes = PARTITI_DATI.map(p => {
-            let isChecked = c.partiti.some(cp => cleanName(cp) === cleanName(p.nome)) ? 'checked' : '';
-            return `
-              <label class="inline-flex items-center gap-1 bg-slate-900 px-2 py-1 rounded text-[11px] text-slate-300 cursor-pointer hover:bg-slate-800">
-                <input type="checkbox" ${isChecked} onchange="togglePartyInCoalition(${sIdx}, ${cIdx}, '${p.nome.replace(/'/g, "\'")}')" class="rounded border-slate-700 text-blue-600 focus:ring-0">
-                ${p.nome}
-              </label>
-            `;
-          }).join('');
-
-          const isSolo = c.partiti.length === 1;
-          const badgeType = isSolo
-            ? `<span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded font-bold">Lista autonoma</span>`
-            : `<span class="text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/30 px-1.5 py-0.5 rounded font-bold">Coalizione (${c.partiti.length})</span>`;
-
-          coalHtml += `
-            <div class="bg-slate-950 p-3 rounded border border-slate-800 space-y-2">
-              <div class="flex items-center gap-2">
-                <input type="text" value="${c.nome}" oninput="SCENARI_CONFIG[${sIdx}].coalizioni[${cIdx}].nome=this.value; updateAll();" class="flex-1 bg-slate-900 text-white text-xs px-2.5 py-1.5 rounded border border-slate-700 font-bold">
-                ${badgeType}
-                <input type="color" value="${c.colore}" onchange="SCENARI_CONFIG[${sIdx}].coalizioni[${cIdx}].colore=this.value; updateAll();" class="w-8 h-7 bg-slate-900 border border-slate-700 rounded cursor-pointer">
-                <button onclick="removeCoalition(${sIdx}, ${cIdx})" class="text-slate-400 hover:text-red-400 px-2 py-1 rounded bg-slate-900 border border-slate-800 text-xs">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-              <div class="flex flex-wrap gap-1.5 pt-1">${partitiCheckboxes}</div>
-            </div>
-          `;
-        });
-
-        container.innerHTML += `
-          <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="bg-blue-600 text-white text-[11px] font-black px-2 py-1 rounded">#${sIdx + 1}</span>
-              <input type="text" value="${sc.titolo}" oninput="SCENARI_CONFIG[${sIdx}].titolo=this.value; updateAll();" class="flex-1 bg-slate-800 text-blue-400 font-bold text-xs px-3 py-1.5 rounded border border-slate-600">
-              <button onclick="removeScenario(${sIdx})" class="bg-red-950/60 hover:bg-red-900 text-red-300 text-xs font-bold px-2.5 py-1.5 rounded border border-red-800/60">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-            <div class="space-y-2">${coalHtml}</div>
-            <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <button onclick="addCoalitionToScenario(${sIdx})" class="bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                <i class="fa-solid fa-users-rectangle mr-1"></i> + Aggiungi Coalizione
-              </button>
-              <div class="flex items-center gap-1.5">
-                <select id="solo-party-select-${sIdx}" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none">
-                  ${partyOptionsHtml}
-                </select>
-                <button onclick="addSoloPartyToScenario(${sIdx})" class="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">
-                  <i class="fa-solid fa-user-plus mr-1"></i> + Lista autonoma
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function evaluateScenarioSorted(sc) {
-      let evaluated = sc.coalizioni.map(c => {
-        let sumVoto = 0;
-        let uniqueParties = [];
-
-        c.partiti.forEach(pName => {
-          let cleanP = cleanName(pName);
-          let found = PARTITI_DATI.find(x => cleanName(x.nome) === cleanP);
-          if (found) {
-            sumVoto += found.voto;
-            if (!uniqueParties.includes(found.nome)) {
-              uniqueParties.push(found.nome);
-            }
-          }
-        });
-
-        return {
-          nome: c.nome,
-          colore: c.colore,
-          partiti: uniqueParties,
-          voto: +sumVoto.toFixed(2),
-          seggi: 0,
-          isSolo: uniqueParties.length === 1
-        };
-      });
-
-      evaluated.sort((a, b) => b.voto - a.voto);
-
-      const TOTAL_SEATS = 400;
-      const MAJORITY_BONUS_SEATS = 220;
-      const THRESHOLD_PCT = 42.0;
-
-      const eligible = evaluated.filter(c => c.voto >= 3.0);
-      if (!eligible.length) return evaluated;
-
-      const leader = eligible[0];
-      const totalEligibleVotes = eligible.reduce((s, c) => s + c.voto, 0);
-
-      if (leader.voto >= THRESHOLD_PCT && eligible.length > 1) {
-        leader.seggi = MAJORITY_BONUS_SEATS;
-        const remainingSeats = TOTAL_SEATS - MAJORITY_BONUS_SEATS;
-        const others = eligible.slice(1);
-        const othersVotes = others.reduce((s, c) => s + c.voto, 0);
-
-        let assigned = MAJORITY_BONUS_SEATS;
-        others.forEach((c, idx) => {
-          if (idx === others.length - 1) {
-            c.seggi = TOTAL_SEATS - assigned;
-          } else {
-            const s = Math.round((c.voto / othersVotes) * remainingSeats);
-            c.seggi = s;
-            assigned += s;
-          }
-        });
-      } else {
-        let assigned = 0;
-        eligible.forEach((c, idx) => {
-          if (idx === eligible.length - 1) {
-            c.seggi = TOTAL_SEATS - assigned;
-          } else {
-            const s = Math.round((c.voto / totalEligibleVotes) * TOTAL_SEATS);
-            c.seggi = s;
-            assigned += s;
-          }
-        });
-      }
-
-      evaluated.sort((a, b) => b.seggi - a.seggi || b.voto - a.voto);
-      return evaluated;
-    }
-
-    function buildSemiDonutSVG(coalitions, totalSeats = 400) {
-      const cx = 200;
-      const cy = 190;
-      const rOuter = 165;
-      const rInner = 95;
-
-      let assignedTotal = coalitions.reduce((acc, c) => acc + c.seggi, 0);
-      let slices = coalitions.filter(c => c.seggi > 0).map(c => ({
-        nome: c.nome,
-        colore: c.colore,
-        seggi: c.seggi
-      }));
-
-      if (assignedTotal < totalSeats) {
-        slices.push({
-          nome: "Altre liste / Estero",
-          colore: "#cbd5e1",
-          seggi: totalSeats - assignedTotal
-        });
-      }
-
-      const polar = (r, angleRad) => ({
-        x: +(cx + r * Math.cos(angleRad)).toFixed(2),
-        y: +(cy - r * Math.sin(angleRad)).toFixed(2)
-      });
-
-      let currentAngle = Math.PI;
-      let pathsHtml = "";
-
-      slices.forEach(s => {
-        const sweep = (s.seggi / totalSeats) * Math.PI;
-        const endAngle = Math.max(0, currentAngle - sweep);
-
-        const p1 = polar(rOuter, currentAngle);
-        const p2 = polar(rOuter, endAngle);
-        const p3 = polar(rInner, endAngle);
-        const p4 = polar(rInner, currentAngle);
-
-        const largeArc = sweep > Math.PI ? 1 : 0;
-        const d = `M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x} ${p4.y} Z`;
-
-        pathsHtml += `<path d="${d}" fill="${s.colore}" stroke="#ffffff" stroke-width="2"><title>${s.nome}: ${s.seggi} seggi</title></path>`;
-        currentAngle = endAngle;
-      });
-
-      const majAngle = Math.PI - (201 / totalSeats) * Math.PI;
-      const mIn = polar(rInner - 6, majAngle);
-      const mOut = polar(rOuter + 6, majAngle);
-
-      return `
-      <div style="box-sizing:border-box; width:100%; max-width:440px; margin:14px auto 4px auto; text-align:center;">
-        <svg viewBox="0 0 400 208" width="100%" style="display:block; width:100%; height:auto; overflow:visible;">
-          ${pathsHtml}
-          <line x1="${mIn.x}" y1="${mIn.y}" x2="${mOut.x}" y2="${mOut.y}" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="4,3" />
-          <text x="${cx}" y="${cy - 34}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="30" font-weight="900" fill="#0f172a">${totalSeats}</text>
-          <text x="${cx}" y="${cy - 16}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#64748b">Totale seggi Camera</text>
-          <text x="${cx}" y="${cy - 1}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">Maggioranza: 201</text>
-        </svg>
-      </div>`;
-    }
-
-    function autoGenerateEditorComment() {
-      if (!SCENARI_CONFIG.length || !PARTITI_DATI.length) return;
-      const sc1 = evaluateScenarioSorted(SCENARI_CONFIG[0]);
-      const leader1 = sc1[0];
-      const yr = selectedYearGlobal || "2026";
-
-      let txt = `Il bilancio conclusivo del ${yr} con le regole dello Stabilicum mostra come la soglia del 42% resti il vero ago della bilancia per la governabilità. `;
-      if (leader1 && leader1.seggi >= 201) {
-        txt += `Già nello Scenario 1, ${leader1.nome} (${fmtIt(leader1.voto)}%) supera l'asticella del premio di maggioranza raggiungendo ${leader1.seggi} seggi su 400 e conquistando la maggioranza assoluta alla Camera.`;
-      } else if (leader1) {
-        txt += `Nello Scenario 1 la coalizione di testa (${leader1.nome} al ${fmtIt(leader1.voto)}%) ottiene ${leader1.seggi} seggi, rendendo decisive le alleanze simulabili negli Scenari 2 e 3 per raggiungere quota 201 deputati.`;
-      }
-      document.getElementById("editor-comment-input").value = txt;
-    }
-
-    function updateAll() {
-      if (!PARTITI_DATI.length) return;
-
-      const dateLabel = document.getElementById("input-date").value.trim();
-      const yrShort = document.getElementById("input-date-short").value.trim() || selectedYearGlobal;
-      const introRaw = document.getElementById("intro-text-input").value.trim();
-      const commentRaw = document.getElementById("editor-comment-input").value.trim();
-
-      const introParagraphs = introRaw
-        .split(/
-+/)
-        .map(p => p.trim())
-        .filter(Boolean)
-        .map(p => `<p style="margin:0 0 10px 0; font-size:14.5px; line-height:1.6; color:#334155;">${p}</p>`)
-        .join("");
-
-      const allEvaluated = SCENARI_CONFIG.map(sc => ({
-        titolo: sc.titolo,
-        rows: evaluateScenarioSorted(sc)
-      }));
-
-      const sc1Top = allEvaluated[0] && allEvaluated[0].rows[0] ? allEvaluated[0].rows[0] : null;
-      const titleStr = sc1Top
-        ? `Speciale Fine Anno ${yrShort} • Stabilicum: come cambiano i seggi alla Camera (${sc1Top.nome} a ${sc1Top.seggi} seggi), tutti gli scenari - Bruno Rachiele`
-        : `Speciale Fine Anno ${yrShort} • Simulazione seggi Camera dei Deputati con lo Stabilicum - Bruno Rachiele`;
-
-      let scenariosHTML = "";
-      allEvaluated.forEach((sc, sIdx) => {
-        const tableRows = sc.rows.map(r => {
-          const isMaj = r.seggi >= 201;
-          const pctAula = ((r.seggi / 400) * 100).toFixed(1).replace(".", ",");
-          const barWidth = Math.min(100, Math.max(1, (r.seggi / 400) * 100)).toFixed(1);
-          const partiesSubtitle = r.isSolo
-            ? `<span style="display:inline-block; background:#f1f5f9; color:#475569; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px;">Lista autonoma</span>`
-            : r.partiti.join(" • ");
-
-          const majBadge = isMaj
-            ? `<span style="display:inline-flex; align-items:center; gap:3px; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap;">✓ MAGGIORANZA</span>`
-            : "";
-
-          return `
-          <tr style="border-bottom:1px solid #e2e8f0; background:${isMaj ? "#f0fdf4" : "#ffffff"};">
-            <td style="padding:11px 8px; vertical-align:top;">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
-                <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${r.colore}; flex-shrink:0;"></span>
-                <span style="font-weight:900; font-size:12.5px; color:${r.colore};">${r.nome}</span>
-                ${majBadge}
-              </div>
-              <div style="font-size:10.5px; color:#64748b; line-height:1.35;">${partiesSubtitle}</div>
-            </td>
-            <td style="padding:11px 8px; text-align:right; vertical-align:middle; white-space:nowrap;">
-              <span style="display:inline-block; background:#f8fafc; border:1px solid #cbd5e1; color:#0f172a; font-weight:800; font-size:12.5px; padding:4px 8px; border-radius:8px;">${fmtIt(r.voto, 1)}%</span>
-            </td>
-            <td style="padding:11px 8px; text-align:right; vertical-align:middle; min-width:120px;">
-              <div style="font-size:16px; font-weight:900; color:#0f172a; line-height:1.1;">${r.seggi} <span style="font-size:11px; font-weight:700; color:#475569;">seggi</span></div>
-              <div style="font-size:10.5px; color:#64748b; margin-bottom:4px;">${pctAula}% dell'Aula</div>
-              <div style="position:relative; width:100%; height:7px; background:#e2e8f0; border-radius:999px; overflow:visible;">
-                <div style="width:${barWidth}%; height:100%; background:${r.colore}; border-radius:999px;"></div>
-                <div title="Soglia maggioranza 201 seggi" style="position:absolute; left:50.25%; top:-3px; bottom:-3px; width:2px; background:#0f172a;"></div>
-              </div>
-            </td>
-          </tr>`;
-        }).join("");
-
-        scenariosHTML += `
-        <section style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px; margin-bottom:20px; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
-          <h2 style="margin:0 0 12px 0; font-size:15px; font-weight:900; color:#0b3d91; text-transform:uppercase; line-height:1.3; border-bottom:2px solid #dbeafe; padding-bottom:8px;">
-            ${sc.titolo}
-          </h2>
-
-          <div style="box-sizing:border-box; width:100%; overflow-x:auto; border:1px solid #e2e8f0; border-radius:10px;">
-            <table style="width:100%; border-collapse:collapse; font-size:12px;">
-              <thead>
-                <tr style="background:#0f172a; color:#ffffff; font-size:10.5px; text-transform:uppercase;">
-                  <th style="padding:9px 8px; text-align:left;">Coalizione / Lista</th>
-                  <th style="padding:9px 8px; text-align:right;">Voti</th>
-                  <th style="padding:9px 8px; text-align:right;">Seggi Camera (Soglia 201)</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${tableRows}
-              </tbody>
-            </table>
-          </div>
-
-          ${buildSemiDonutSVG(sc.rows, 400)}
-        </section>`;
-
-        if (sIdx === 0 && commentRaw) {
-          scenariosHTML += `
-          <div style="box-sizing:border-box; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:12px; padding:14px 16px; margin-bottom:20px; font-size:13.5px; color:#1e3a8a; line-height:1.55;">
-            <strong>Analisi Conclusiva ${yrShort}:</strong> ${commentRaw}
-          </div>`;
-        }
-      });
-
-      const links = [1, 2, 3].map(slot => ({
-        title: document.getElementById(`link${slot}-title`).value.trim(),
-        url: document.getElementById(`link${slot}-url`).value.trim()
-      })).filter(l => l.title && l.url);
-
-      const relatedHTML = links.length ? `
-      <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
-        <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
-          Speciale Fine Anno &bull; Leggi anche:
-        </div>
-        ${links.map(l => `
-        <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
-          <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
-          <span>${l.title}</span>
-        </a>`).join("")}
-      </div>` : "";
-
-      const fullHTML = `<!-- INIZIO SPECIALE FINE ANNO STABILICUM (${yrShort}) - BRUNORACHIELE.IT -->
-<div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
-
-  <!-- Intestazione Editoriale -->
-  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:16px;">
-    <div style="font-size:22px; font-weight:900; letter-spacing:-0.4px; color:#0f172a;">Stabilicum &bull; Speciale ${yrShort}</div>
-    <div style="font-size:12px; font-weight:700; color:#475569;">Simulazione Camera dei Deputati &bull; ${dateLabel}</div>
   </div>
 
-  <!-- Immagine di Copertina -->
-  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 6px 18px rgba(15,23,42,0.08); background:#ffffff;">
-    <img src="${COVER_IMG}" alt="Simulazione seggi Camera dei Deputati Stabilicum - Speciale Fine Anno ${yrShort}" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Titolo SEO &amp; Google Discover Pronto per Blogger</span>
+      <span id="horizon-badge" style="background:#fef3c7; color:#92400e; padding:3px 9px; border-radius:999px; font-size:11px;"></span>
+    </div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato! Incollalo nel campo "Titolo" del nuovo articolo su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Tre Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+      <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Caricamento feed...</span>
+    </div>
+    <div class="feed-grid">
+      <select id="feed-select-1" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-2" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-3" class="feed-select" onchange="updateOutput()"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
+    </div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>4. Anteprima Reale dello Speciale Stabilicum (Desktop &amp; Smartphone)</span>
+    </div>
+    <div class="preview-frame" id="post-preview"></div>
+  </div>
+</div>
+
+<script>
+const COVER_IMG = "https://static.brunorachiele.it/stabilicum.png";
+
+const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
+
+const PARTIES = [
+  { key: "Fratelli d'Italia", short: "FdI", coal: "CDX", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png" },
+  { key: "Partito Democratico", short: "PD", coal: "CSX", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png" },
+  { key: "Movimento 5 Stelle", short: "M5S", coal: "CSX", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png" },
+  { key: "Forza Italia", short: "FI", coal: "CDX", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png" },
+  { key: "Lega", short: "Lega", coal: "CDX", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", coal: "CSX", color: "#059669", softBg: "#ecfdf5", logo: "avs.png" },
+  { key: "Azione", short: "Azione", coal: "ALT", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png" },
+  { key: "Italia Viva", short: "IV", coal: "CSX", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png" },
+  { key: "+Europa", short: "+Eu", coal: "CSX", color: "#d97706", softBg: "#fffbeb", logo: "europa.png" },
+  { key: "Noi Moderati", short: "NM", coal: "CDX", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png" },
+  { key: "Futuro Nazionale", short: "FN", coal: "ALT", color: "#334155", softBg: "#f8fafc", logo: "fn.png" },
+  { key: "Sud Chiama Nord", short: "SCN", coal: "ALT", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png" }
+];
+
+let allRows = [];
+let blogFeedPosts = [];
+
+function fmt(v, sign = false) {
+  if (v === null || v === undefined || isNaN(v)) return "n.d.";
+  const s = v.toFixed(2).replace(".", ",") + "%";
+  if (!sign) return s;
+  return (v > 0 ? "+" : "") + s;
+}
+
+function fmtDiffPill(v) {
+  if (v === null || v === undefined || isNaN(v)) {
+    return '<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-weight:700; padding:3px 8px; border-radius:6px; font-size:12px;">n.d.</span>';
+  }
+  const isUp = v > 0.005;
+  const isDown = v < -0.005;
+  const color = isUp ? "#15803d" : (isDown ? "#b91c1c" : "#475569");
+  const bg = isUp ? "#dcfce7" : (isDown ? "#fee2e2" : "#f1f5f9");
+  const arrow = isUp ? "▲ " : (isDown ? "▼ " : "• ");
+  return `<span style="display:inline-block; background:${bg}; color:${color}; font-weight:800; padding:3px 8px; border-radius:6px; font-size:12px; letter-spacing:-0.2px;">${arrow}${fmt(v, true)}</span>`;
+}
+
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+  if (allRows.length) updateOutput();
+};
+
+function getRelatedHTML(headingText) {
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  if (!selectedLinks.length) return "";
+  return `
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      ${headingText}
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>`;
+}
+
+function getYearComparisonRows(yrStr) {
+  const prevYr = String(parseInt(yrStr, 10) - 1);
+  const currYearRows = allRows.filter(r => r.data.startsWith(yrStr + "-"));
+  const prevYearRows = allRows.filter(r => r.data.startsWith(prevYr + "-"));
+  const endRow = currYearRows[currYearRows.length - 1];
+  const baseRow = prevYearRows.length ? prevYearRows[prevYearRows.length - 1] : currYearRows[0];
+  const baseLabel = prevYearRows.length ? `Chiusura ${prevYr}` : `Apertura ${yrStr}`;
+  return { currYearRows, endRow, baseRow, baseLabel, prevYr };
+}
+
+function parseVal(row, key) {
+  if (!row || row[key] === undefined || row[key] === null || row[key] === "") return null;
+  const v = parseFloat(String(row[key]).replace(",", "."));
+  return isNaN(v) ? null : v;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function copyPostHTML() {
+  const textarea = document.getElementById("html-output");
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+async function init() {
+  const statusBar = document.getElementById("csv-status-bar");
+  statusBar.textContent = "Scaricamento aggiornato dal CSV su GitHub...";
+  try {
+    const res = await fetch(CSV_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const text = await res.text();
+    const lines = text.trim().split(/\r?\n/);
+    const headers = lines[0].split(",").map(h => h.trim());
+
+    allRows = lines.slice(1).map(l => {
+      const cols = l.split(",");
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+      return obj;
+    }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+      .sort((a, b) => a.data.localeCompare(b.data));
+
+    const yearsSet = new Set();
+    allRows.forEach(r => {
+      const y = r.data.slice(0, 4);
+      if (/^\d{4}$/.test(y) && parseInt(y, 10) >= 2021) yearsSet.add(y);
+    });
+    const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
+    const select = document.getElementById("year-select");
+    select.innerHTML = "";
+    sortedYears.forEach((y, idx) => {
+      const prevY = parseInt(y, 10) - 1;
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = `Bilancio ${y} (Dic ${prevY} → Dic ${y})` + (idx === 0 ? " • Corrente" : "");
+      select.appendChild(opt);
+    });
+
+    const lastRow = allRows[allRows.length - 1];
+    statusBar.textContent = `CSV connesso (${allRows.length} settimane • ultima rilevazione: ${lastRow ? lastRow.data_it : ""})`;
+    select.onchange = updateOutput;
+    updateOutput();
+  } catch (e) {
+    statusBar.textContent = "Errore nel caricamento del CSV. Premi Aggiorna CSV.";
+    console.error(e);
+  }
+  loadBlogFeed();
+}
+
+
+function dhondtSeats(items, totalSeats) {
+  const seats = {};
+  items.forEach(it => seats[it.id] = 0);
+  if (!items.length || totalSeats <= 0) return seats;
+  for (let s = 0; s < totalSeats; s++) {
+    let bestId = null, bestQ = -1;
+    items.forEach(it => {
+      const q = it.votes / (seats[it.id] + 1);
+      if (q > bestQ) { bestQ = q; bestId = it.id; }
+    });
+    if (bestId !== null) seats[bestId]++;
+  }
+  return seats;
+}
+
+function simulateStabilicum(row) {
+  // 392 seggi Italia (esclusi 8 Esteri) con sbarramento 3% e premio di maggioranza 70 seggi oltre il 40%
+  const TOTAL_IT = 392;
+  const active = PARTIES.map(p => ({ ...p, votes: parseVal(row, p.key) || 0 })).filter(p => p.votes > 0);
+  const cdxList = active.filter(p => p.coal === "CDX");
+  const csxList = active.filter(p => p.coal === "CSX");
+  const altList = active.filter(p => p.coal === "ALT");
+
+  const cdxSum = cdxList.reduce((a, b) => a + b.votes, 0);
+  const csxSum = csxList.reduce((a, b) => a + b.votes, 0);
+
+  // Liste ammesse al riparto (>= 3%)
+  const qualified = active.filter(p => p.votes >= 3.0);
+
+  let winnerCoal = null;
+  if (cdxSum >= 40 && cdxSum >= csxSum) winnerCoal = "CDX";
+  else if (csxSum >= 40 && csxSum > cdxSum) winnerCoal = "CSX";
+
+  const seatMap = {};
+  PARTIES.forEach(p => seatMap[p.key] = 0);
+
+  if (winnerCoal) {
+    // Premio di maggioranza: 70 seggi alla coalizione vincente (minimo garantito 230 seggi su 392)
+    const winParties = qualified.filter(p => p.coal === winnerCoal);
+    const oppParties = qualified.filter(p => p.coal !== winnerCoal);
+    const propSeats = dhondtSeats(qualified.map(p => ({ id: p.key, votes: p.votes })), TOTAL_IT - 70);
+    const bonusSeats = dhondtSeats(winParties.map(p => ({ id: p.key, votes: p.votes })), 70);
+    qualified.forEach(p => {
+      seatMap[p.key] = (propSeats[p.key] || 0) + (bonusSeats[p.key] || 0);
+    });
+  } else {
+    const propSeats = dhondtSeats(qualified.map(p => ({ id: p.key, votes: p.votes })), TOTAL_IT);
+    qualified.forEach(p => { seatMap[p.key] = propSeats[p.key] || 0; });
+  }
+
+  const cdxSeats = cdxList.reduce((a, p) => a + (seatMap[p.key] || 0), 0);
+  const csxSeats = csxList.reduce((a, p) => a + (seatMap[p.key] || 0), 0);
+  const altSeats = altList.reduce((a, p) => a + (seatMap[p.key] || 0), 0);
+
+  return { seatMap, cdxSeats, csxSeats, altSeats, cdxSum, csxSum, winnerCoal };
+}
+
+function generatePostPackage(yrStr) {
+  const { endRow, baseRow, prevYr } = getYearComparisonRows(yrStr);
+  const simEnd = simulateStabilicum(endRow);
+  const simBase = simulateStabilicum(baseRow);
+
+  document.getElementById("horizon-badge").textContent = `Seggi Camera Dic ${prevYr} → Dic ${yrStr}`;
+
+  const diffCdx = simEnd.cdxSeats - simBase.cdxSeats;
+  const diffCsx = simEnd.csxSeats - simBase.csxSeats;
+  const leadCoal = simEnd.cdxSeats >= simEnd.csxSeats ? "Centrodestra" : "Centrosinistra";
+  const leadSeats = Math.max(simEnd.cdxSeats, simEnd.csxSeats);
+
+  const titleStr = `Speciale Stabilicum ${yrStr}: al ${leadCoal} ${leadSeats} seggi alla Camera a fine anno. Il saldo rispetto al ${prevYr} - Bruno Rachiele`;
+
+  const introText = `Applicando la simulazione <strong>Stabilicum</strong> ai dati consolidati di fine anno (<strong>${endRow.data_it}</strong>), il <strong>${leadCoal}</strong> chiude il <strong>${yrStr}</strong> a quota <strong>${leadSeats} seggi</strong> su 392 collegi nazionali (maggioranza assoluta a 201 su 400). Rispetto alla chiusura del <strong>${prevYr}</strong> (${baseRow.data_it}), il Centrodestra varia di <strong>${diffCdx >= 0 ? "+" + diffCdx : diffCdx} seggi</strong> mentre il Centrosinistra registra <strong>${diffCsx >= 0 ? "+" + diffCsx : diffCsx} seggi</strong>.`;
+
+  const activeParties = PARTIES.map(p => ({
+    ...p,
+    votesEnd: parseVal(endRow, p.key) || 0,
+    seatsEnd: simEnd.seatMap[p.key] || 0,
+    seatsBase: simBase.seatMap[p.key] || 0,
+    seatDiff: (simEnd.seatMap[p.key] || 0) - (simBase.seatMap[p.key] || 0)
+  })).filter(p => p.votesEnd > 0).sort((a, b) => b.seatsEnd - a.seatsEnd || b.votesEnd - a.votesEnd);
+
+  const partyRowsHTML = activeParties.map(p => {
+    const diffStr = p.seatDiff > 0 ? `+${p.seatDiff}` : `${p.seatDiff}`;
+    const pillBg = p.seatDiff > 0 ? "#dcfce7" : (p.seatDiff < 0 ? "#fee2e2" : "#f1f5f9");
+    const pillCol = p.seatDiff > 0 ? "#15803d" : (p.seatDiff < 0 ? "#b91c1c" : "#475569");
+    const note = p.votesEnd < 3.0 ? '<span style="font-size:10px; color:#b91c1c; font-weight:700;">Sotto 3%</span>' : `${fmt(p.votesEnd)}`;
+    return `
+      <tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:10px 6px; font-weight:800; color:#0f172a; text-align:left;">
+          <img src="${LOGO_BASE}${p.logo}" alt="${p.short}" width="18" height="18" style="width:18px; height:18px; border-radius:50%; object-fit:contain; vertical-align:middle; margin-right:6px;" onerror="this.style.display='none'" />${p.key}
+        </td>
+        <td style="padding:10px 6px; text-align:right; color:#475569;">${note}</td>
+        <td style="padding:10px 6px; text-align:right; color:#64748b;">${p.seatsBase}</td>
+        <td style="padding:10px 6px; text-align:right; font-weight:900; font-size:15px; color:${p.color};">${p.seatsEnd}</td>
+        <td style="padding:10px 6px; text-align:right;">
+          <span style="display:inline-block; background:${pillBg}; color:${pillCol}; font-weight:800; padding:2px 7px; border-radius:6px; font-size:11.5px;">${diffStr}</span>
+        </td>
+      </tr>`;
+  }).join("");
+
+  const html = `<!-- INIZIO SPECIALE FINE ANNO STABILICUM ${yrStr} - BRUNORACHIELE.IT -->
+<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="Simulazione seggi Stabilicum fine anno ${yrStr} - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
   </figure>
 
-  <!-- Introduzione Editoriale -->
-  <div style="box-sizing:border-box; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-bottom:20px;">
-    ${introParagraphs}
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#fcd34d; margin-bottom:6px;">
+      Speciale Fine Anno ${yrStr} &bull; Proiezione Camera dei Deputati (Stabilicum)
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">${introText}</p>
   </div>
 
-  <!-- Scenari -->
-  ${scenariosHTML}
+  <!-- Riepilogo Coalizioni -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:20px;">
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-top:4px solid #0369a1; border-radius:12px; padding:14px; text-align:center;">
+      <div style="font-size:11px; font-weight:800; color:#0369a1; text-transform:uppercase;">Centrodestra (${fmt(simEnd.cdxSum)})</div>
+      <div style="font-size:28px; font-weight:900; color:#0f172a; margin:4px 0;">${simEnd.cdxSeats} <span style="font-size:13px; font-weight:700; color:#64748b;">seggi</span></div>
+      <div style="font-size:12px; font-weight:700; color:#334155;">vs Dic ${prevYr}: ${diffCdx >= 0 ? "+" + diffCdx : diffCdx}</div>
+    </div>
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-top:4px solid #dc2626; border-radius:12px; padding:14px; text-align:center;">
+      <div style="font-size:11px; font-weight:800; color:#dc2626; text-transform:uppercase;">Centrosinistra (${fmt(simEnd.csxSum)})</div>
+      <div style="font-size:28px; font-weight:900; color:#0f172a; margin:4px 0;">${simEnd.csxSeats} <span style="font-size:13px; font-weight:700; color:#64748b;">seggi</span></div>
+      <div style="font-size:12px; font-weight:700; color:#334155;">vs Dic ${prevYr}: ${diffCsx >= 0 ? "+" + diffCsx : diffCsx}</div>
+    </div>
+    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-top:4px solid #4f46e5; border-radius:12px; padding:14px; text-align:center;">
+      <div style="font-size:11px; font-weight:800; color:#4f46e5; text-transform:uppercase;">Terzo Polo / Altri</div>
+      <div style="font-size:28px; font-weight:900; color:#0f172a; margin:4px 0;">${simEnd.altSeats} <span style="font-size:13px; font-weight:700; color:#64748b;">seggi</span></div>
+      <div style="font-size:12px; font-weight:700; color:#334155;">Soglia accesso: 3,0%</div>
+    </div>
+  </div>
 
-  <!-- Nota Metodologica -->
+  <h2 style="font-size:18px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 12px 0;">
+    Ripartizione Seggi per Partito (Chiusura ${yrStr} vs ${prevYr})
+  </h2>
+  <div style="box-sizing:border-box; width:100%; overflow-x:auto; margin-bottom:22px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">
+    <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+      <thead>
+        <tr style="background:#f1f5f9; color:#334155; font-size:11px; text-transform:uppercase;">
+          <th style="padding:10px 6px; text-align:left;">Partito</th>
+          <th style="padding:10px 6px; text-align:right;">Voti Dic ${yrStr}</th>
+          <th style="padding:10px 6px; text-align:right;">Seggi ${prevYr}</th>
+          <th style="padding:10px 6px; text-align:right;">Seggi ${yrStr}</th>
+          <th style="padding:10px 6px; text-align:right;">Saldo 12m</th>
+        </tr>
+      </thead>
+      <tbody>${partyRowsHTML}</tbody>
+    </table>
+  </div>
+
   <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
-    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica e fonte dati</h3>
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Criteri della simulazione Stabilicum</h3>
     <p style="margin:0;">
-      Simulazione elaborata da <strong>Bruno Rachiele</strong> su <a href="https://www.brunorachiele.it/" target="_blank" rel="noopener" style="color:#0b3d91; font-weight:700; text-decoration:underline;">brunorachiele.it</a> in applicazione delle soglie previste dalla proposta di legge elettorale <em>Stabilicum</em> (400 seggi alla Camera, maggioranza assoluta a 201 seggi, premio di maggioranza a 220 seggi al raggiungimento del 42%). I valori percentuali derivano dall'archivio storico della <a href="https://www.brunorachiele.it/search/label/Sondaggi%20Politici" target="_blank" rel="noopener" style="color:#0b3d91; font-weight:700; text-decoration:underline;">Supermedia dei sondaggi politici</a> (${dateLabel}).
+      La simulazione ripartisce i <strong>392 seggi</strong> nazionali della Camera dei Deputati (esclusi gli 8 seggi della circoscrizione Estero) con metodo proporzionale D'Hondt tra le liste che superano la soglia del <strong>3%</strong> e attribuzione del premio di maggioranza di <strong>70 seggi</strong> alla coalizione prima classificata che supera il 40% dei consensi.
     </p>
   </section>
-
-  ${relatedHTML}
-
+  ${getRelatedHTML("Speciale Fine Anno " + yrStr + " &bull; Leggi anche:")}
 </div>
-<!-- FINE SPECIALE FINE ANNO STABILICUM (${yrShort}) - BRUNORACHIELE.IT -->`;
+<!-- FINE SPECIALE FINE ANNO STABILICUM ${yrStr} -->`;
 
-      document.getElementById("output-title").value = titleStr;
-      document.getElementById("captureArea").innerHTML = fullHTML;
-      document.getElementById("output-code").value = fullHTML;
-    }
+  return { title: titleStr, html };
+}
 
-    function copyTitle() {
-      const inp = document.getElementById("output-title");
-      inp.select();
-      navigator.clipboard.writeText(inp.value);
-      const t = document.getElementById("title-toast");
-      t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3000);
-    }
+function updateOutput() {
+  if (!allRows.length) return;
+  const yrStr = document.getElementById("year-select").value;
+  const { title, html } = generatePostPackage(yrStr);
+  document.getElementById("post-title-output").value = title;
+  document.getElementById("html-output").value = html;
+  document.getElementById("post-preview").innerHTML = html;
+}
 
-    function copyGeneratedCode() {
-      const ta = document.getElementById("output-code");
-      ta.select();
-      navigator.clipboard.writeText(ta.value);
-      const t = document.getElementById("code-toast");
-      t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3000);
-    }
-
-    function reloadAllData() {
-      loadCsvArchive();
-      loadBlogFeed();
-    }
-
-    reloadAllData();
-  </script>
+init();
+</script>
 </body>
 </html>
