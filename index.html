@@ -69,21 +69,25 @@
         .error-msg { color: #ef4444; font-size: 12px; text-align: center; margin-top: 12px; font-weight: 600; display: none; }
 
         /* --- DASHBOARD PROGETTI --- */
-        .dashboard { display: none; max-width: 880px; }
+        .dashboard { display: none; max-width: 900px; }
         .section-label {
             font-size: 11px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.7px;
             color: #0b3d91;
-            margin: 18px 0 10px 0;
+            margin: 22px 0 10px 0;
             padding-bottom: 6px;
             border-bottom: 1px solid #e2e8f0;
+        }
+        .section-label.speciale {
+            color: #92400e;
+            border-bottom-color: #fde68a;
         }
 
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
             gap: 12px;
         }
         .project-card {
@@ -104,6 +108,15 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(11, 61, 145, 0.08);
         }
+        .project-card.speciale-card {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+        .project-card.speciale-card:hover {
+            border-color: #d97706;
+            background: #fef3c7;
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.12);
+        }
         .card-left { display: flex; align-items: center; gap: 12px; }
         .day-badge {
             font-size: 10px;
@@ -116,9 +129,15 @@
             display: inline-block;
             margin-bottom: 3px;
         }
+        .day-badge.gold {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
         .card-title { font-weight: 800; font-size: 14px; color: #0f172a; line-height: 1.25; }
         .card-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; }
         .arrow { font-size: 16px; color: #0b3d91; font-weight: 800; }
+        .speciale-card .arrow { color: #b45309; }
 
         /* --- LINK RAPIDI DATI & SITO --- */
         .quick-links {
@@ -282,6 +301,71 @@
 
         </div>
 
+        <div class="section-label speciale">✨ Speciale Fine Anno (Bilancio Annuale &amp; Proiezioni)</div>
+        <div class="project-grid">
+
+            <a href="grafiche/fine-anno-supermedia.html" class="project-card speciale-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🏆</span>
+                    <div>
+                        <span class="day-badge gold">Bilancio Annuale</span>
+                        <div class="card-title">Supermedia dell'Anno</div>
+                        <div class="card-desc">Chiusura anno, max/min e podi</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/fine-anno-leader.html" class="project-card speciale-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🎖️</span>
+                    <div>
+                        <span class="day-badge gold">Bilancio Leader</span>
+                        <div class="card-title">Gradimento Leader dell'Anno</div>
+                        <div class="card-desc">Saldo annuale fiducia nei leader</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/fine-anno-stabilicum.html" class="project-card speciale-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🏛️</span>
+                    <div>
+                        <span class="day-badge gold">Parlamento Chiusura</span>
+                        <div class="card-title">Stabilicum di Fine Anno</div>
+                        <div class="card-desc">Seggi e premio a chiusura anno</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/fine-anno-flussi.html" class="project-card speciale-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🔀</span>
+                    <div>
+                        <span class="day-badge gold">Travasi Annuali</span>
+                        <div class="card-title">Flussi Elettorali dell'Anno</div>
+                        <div class="card-desc">Spostamenti di voto in 12 mesi</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+            <a href="grafiche/fine-anno-lungo-termine.html" class="project-card speciale-card">
+                <div class="card-left">
+                    <span style="font-size:22px;">🔭</span>
+                    <div>
+                        <span class="day-badge gold">Verso il Nuovo Anno</span>
+                        <div class="card-title">Lungo Termine &amp; Proiezioni</div>
+                        <div class="card-desc">Saldo 12m e scenari primavera/estate</div>
+                    </div>
+                </div>
+                <span class="arrow">&rarr;</span>
+            </a>
+
+        </div>
+
         <div class="section-label">Database, Fogli di Calcolo &amp; Fonti Ufficiali</div>
         <div class="quick-links">
             <a href="https://docs.google.com/spreadsheets/d/1emELLSxHF3ynkXwh0-sKEwKfXk_HQUHCyK0FR6yztNw/edit" target="_blank" rel="noopener" class="quick-link">
@@ -289,6 +373,9 @@
             </a>
             <a href="https://archiviosupermedie.brunorachiele.it/" target="_blank" rel="noopener" class="quick-link">
                 <span>🗄️</span> Archivio Supermedie CSV
+            </a>
+            <a href="https://ads.brunorachiele.it/" target="_blank" rel="noopener" class="quick-link">
+                <span>📢</span> Pannello Ads
             </a>
             <a href="https://www.sondaggipoliticoelettorali.it/" target="_blank" rel="noopener" class="quick-link">
                 <span>🗳️</span> Sondaggi AGCOM / Gov
