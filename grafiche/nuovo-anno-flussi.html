@@ -275,8 +275,7 @@ function generatePostPackage(yrStr) {
       <div style="width:${pctB}%; background:${d.b.color}; height:100%;"></div>
     </div>
   </article>`;
-  }).join("
-");
+  }).join("\n");
 
   const html = `<!-- INIZIO SPECIALE PRIMO DELL'ANNO DUELLI ${yrStr} - BRUNORACHIELE.IT -->
 <div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
@@ -415,7 +414,6 @@ function getOpeningYearContext(yrStr) {
   const prevYr = String(parseInt(yrStr, 10) - 1);
   const currYearRows = allRows.filter(r => r.data.startsWith(yrStr + "-"));
   const prevYearRows = allRows.filter(r => r.data.startsWith(prevYr + "-"));
-  // Se l'anno nuovo ha gia' rilevazioni usa la prima di gennaio; altrimenti usa l'ultima chiusura disponibile come griglia di partenza del nuovo anno
   const startRow = currYearRows.length ? currYearRows[0] : allRows[allRows.length - 1];
   const prevStartRow = prevYearRows.length ? prevYearRows[0] : null;
   const isProjectedStart = currYearRows.length === 0;
@@ -476,7 +474,6 @@ async function init() {
       opt.textContent = `Apertura ${y}` + (hasRows ? " • Rilevazione Gennaio" : " • Griglia di Partenza (da chiusura " + (parseInt(y,10)-1) + ")");
       select.appendChild(opt);
     });
-    // Seleziona di default il nuovo anno (es. 2027 se l'ultima rilevazione e' 2026)
     const maxDataYear = allRows[allRows.length - 1].data.slice(0, 4);
     const defaultTargetYear = String(parseInt(maxDataYear, 10) + 1);
     if (sortedYears.includes(defaultTargetYear)) {
