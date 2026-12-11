@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Generatore Automatico: Discorso di Fine Anno Mattarella | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b3d91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .editor-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #2563eb; color: #fff; }
+    .btn-title:hover { background: #1d4ed8; }
+    .btn-clear { background: #dc2626; color: #fff; }
+    .btn-clear:hover { background: #b91c1c; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label.field-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    input.field-input, select.field-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    textarea#speech-input {
+      width: 100%;
+      height: 220px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 14px;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+    textarea#speech-input:focus {
+      outline: none;
+      border-color: #0b3d91;
+      background: #ffffff;
+    }
+    .title-box-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input#post-title-output {
+      flex: 1;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .feed-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    select.feed-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    textarea#html-output {
+      width: 100%;
+      height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .preview-frame { max-width: 760px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="editor-bar">
+    <div>
+      <h1>Speciale Quirinale &bull; Discorso di Fine Anno di Sergio Mattarella</h1>
+      <p id="status-bar">Incolla il testo integrale del Quirinale: il sistema estrae tutto in automatico.</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-clear" onclick="clearAll()">Svuota Testo</button>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Incolla qui il Testo Integrale del Discorso (dal sito Quirinale / Ansa)</span>
+      <span id="word-badge" style="background:#dbeafe; color:#1e40af; padding:3px 9px; border-radius:999px; font-size:11px;">0 parole &bull; ~0 min</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label class="field-lbl">Anno del Discorso</label>
+        <select id="speech-year" class="field-input" onchange="processSpeech()">
+          <option value="2026" selected>31 Dicembre 2026 (12&deg; messaggio Mattarella)</option>
+          <option value="2027">31 Dicembre 2027 (13&deg; messaggio Mattarella)</option>
+          <option value="2025">31 Dicembre 2025 (11&deg; messaggio Mattarella)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-lbl">URL Immagine Copertina (opzionale)</label>
+        <input type="text" id="cover-url" class="field-input" value="https://static.brunorachiele.it/mattarella_fineanno.png" oninput="processSpeech()" />
+      </div>
+      <div>
+        <label class="field-lbl">Link Video YouTube Quirinale (opzionale, incolla URL)</label>
+        <input type="text" id="youtube-url" class="field-input" placeholder="Es. https://www.youtube.com/watch?v=..." oninput="processSpeech()" />
+      </div>
+    </div>
+    <textarea id="speech-input" placeholder="Incolla qui tutto il testo del discorso del Presidente Sergio Mattarella appena pubblicato dal Quirinale..." oninput="processSpeech()"></textarea>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Titolo SEO &amp; Google Discover Generato in Automatico</span>
+      <span id="themes-badge" style="background:#fef3c7; color:#92400e; padding:3px 9px; border-radius:999px; font-size:11px;">In attesa di testo</span>
+    </div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato! Incollalo nel campo "Titolo" su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Tre Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+      <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Caricamento feed...</span>
+    </div>
+    <div class="feed-grid">
+      <select id="feed-select-1" class="feed-select" onchange="processSpeech()"></select>
+      <select id="feed-select-2" class="feed-select" onchange="processSpeech()"></select>
+      <select id="feed-select-3" class="feed-select" onchange="processSpeech()"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>4. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
+    </div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>5. Anteprima Reale dell'Articolo (Desktop &amp; Smartphone)</span>
+    </div>
+    <div class="preview-frame" id="post-preview"></div>
+  </div>
+</div>
+
+<script>
+let blogFeedPosts = [];
+
+const KEYWORD_GROUPS = [
+  { label: "Giovani & Futuro", regex: /\b(giovan[ei]|ragazz[ei]|student[ei]|futuro|generazion[ei]|scuol[ae]|universit[àa])\b/gi, icon: "🎓", color: "#0369a1" },
+  { label: "Lavoro & Economia", regex: /\b(lavor[oi]|occupazion[ae]|impres[ae]|economi[ae]|salari|precari[a-z]*|povert[àa]|famigli[ae])\b/gi, icon: "💼", color: "#15803d" },
+  { label: "Pace & Guerra", regex: /\b(pac[ei]|guerr[ae]|conflitt[oi]|ucraina|medioriente|gaza|armi|vittim[ae]|dialogo)\b/gi, icon: "🕊️", color: "#0284c7" },
+  { label: "Europa & Mondo", regex: /\b(europ[ae][a-z]*|unione europea|mondo|internazional[ei]|solidariet[àa]|cooperazion[ei])\b/gi, icon: "🇪🇺", color: "#1d4ed8" },
+  { label: "Costituzione & Democrazia", regex: /\b(costituzion[ei]|democrazi[ae]|repubblica|libert[àa]|diritt[oi]|istituzion[ei]|voto|partecipazion[ei])\b/gi, icon: "🇮🇹", color: "#b91c1c" },
+  { label: "Sanità & Diritti Sociali", regex: /\b(sanit[àa]|salute|cur[ae]|ospedal[ei]|anzian[ei]|disabil[a-z]*|social[ei])\b/gi, icon: "🏥", color: "#059669" },
+  { label: "Donne & Violenza", regex: /\b(donn[ae]|femminicid[io]|violenz[ae]|parit[àa]|rispetto)\b/gi, icon: "🤝", color: "#db2777" },
+  { label: "Ambiente & Clima", regex: /\b(ambient[ei]|clim[a-z]*|natura|energia|transizion[ei]|pianeta|terremoto|alluvion[ei])\b/gi, icon: "🌍", color: "#16a34a" }
+];
+
+const SINGLE_WORDS_TRACK = [
+  { word: "Giovani", regex: /\bgiovan[ei]\b/gi },
+  { word: "Pace", regex: /\bpac[ei]\b/gi },
+  { word: "Lavoro", regex: /\blavor[oi]\b/gi },
+  { word: "Europa", regex: /\beurop[ae][a-z]*\b/gi },
+  { word: "Costituzione", regex: /\bcostituzion[ei]\b/gi },
+  { word: "Democrazia", regex: /\bdemocrazi[ae]\b/gi },
+  { word: "Futuro", regex: /\bfuturo\b/gi },
+  { word: "Speranza / Fiducia", regex: /\b(speranz[ae]|fiduci[ae])\b/gi }
+];
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const m = url.trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = "Feed pronto (" + blogFeedPosts.length + " post)";
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById("feed-select-" + slot);
+    sel.innerHTML = '<option value="">-- Scegli articolo ' + slot + ' --</option>';
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = "[" + post.pubDate + "] " + post.title;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+  processSpeech();
+};
+
+function getRelatedHTML(headingText) {
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById("feed-select-" + slot);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  if (!selectedLinks.length) return "";
+  return '<div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:22px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">' +
+    '<div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">' + headingText + '</div>' +
+    selectedLinks.map(l =>
+      '<a href="' + l.url + '" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">' +
+      '<span style="color:#0b3d91; font-weight:900;">&rarr;</span><span>' + l.title + '</span></a>'
+    ).join("") +
+  '</div>';
+}
+
+function clearAll() {
+  document.getElementById("speech-input").value = "";
+  document.getElementById("youtube-url").value = "";
+  processSpeech();
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function copyPostHTML() {
+  const textarea = document.getElementById("html-output");
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function analyzeSpeech(rawText) {
+  // Pulizia righe vuote e intestazioni superflue tipo "Palazzo del Quirinale, 31/12/2026"
+  const rawParagraphs = rawText
+    .split(/\r?\n+/)
+    .map(p => p.trim())
+    .filter(p => p.length > 0);
+
+  const paragraphs = rawParagraphs.filter((p, idx) => {
+    if (idx === 0 && /^palazzo del quirinale/i.test(p) && p.length < 80) return false;
+    return true;
+  });
+
+  const cleanFull = paragraphs.join(" ");
+  const words = cleanFull.match(/[a-zA-ZÀ-ÿ0-9’']+/g) || [];
+  const wordCount = words.length;
+  // Velocità media oratoria di Mattarella: ~115 parole al minuto
+  const estMinutes = Math.max(1, Math.round(wordCount / 115));
+
+  // 1. Calcolo temi principali
+  const rankedThemes = KEYWORD_GROUPS.map(g => {
+    const matches = cleanFull.match(g.regex);
+    return { ...g, count: matches ? matches.length : 0 };
+  }).filter(t => t.count > 0).sort((a, b) => b.count - a.count);
+
+  const topThemes = rankedThemes.slice(0, 3);
+
+  // 2. Conteggio parole simbolo
+  const wordStats = SINGLE_WORDS_TRACK.map(item => {
+    const matches = cleanFull.match(item.regex);
+    return { word: item.word, count: matches ? matches.length : 0 };
+  }).sort((a, b) => b.count - a.count).slice(0, 6);
+
+  // 3. Estrazione automatica dei 5 passaggi chiave (frasi più dense di parole chiave, distribuite lungo il discorso)
+  const sentences = cleanFull
+    .split(/(?<=[.!?])\s+/)
+    .map(s => s.trim())
+    .filter(s => s.length >= 65 && s.length <= 260 && !/^care concittadine|^cari concittadini|^buonasera/i.test(s));
+
+  const scoredSentences = sentences.map((s, idx) => {
+    let score = 0;
+    KEYWORD_GROUPS.forEach(g => {
+      const m = s.match(g.regex);
+      if (m) score += m.length * 3;
+    });
+    // Bonus per frasi assertive con "dobbiamo", "non possiamo", "è necessario", "la Repubblica", "l'Italia"
+    if (/\b(dobbiamo|non possiamo|è necessario|repubblica|italia|futuro|costituzione|pace)\b/i.test(s)) score += 2;
+    return { text: s, idx, score };
+  });
+
+  // Dividiamo il discorso in 5 fasce temporali per prendere 1 passaggio chiave per ogni parte del discorso
+  const keyPassages = [];
+  if (scoredSentences.length > 0) {
+    const bucketSize = Math.max(1, Math.ceil(scoredSentences.length / 5));
+    for (let b = 0; b < 5; b++) {
+      const slice = scoredSentences.slice(b * bucketSize, (b + 1) * bucketSize);
+      if (slice.length > 0) {
+        slice.sort((a, b2) => b2.score - a.score);
+        keyPassages.push(slice[0].text);
+      }
+    }
+  }
+
+  // 4. Estrazione 3 citazioni d'effetto (brevi e incisive, 50-165 caratteri)
+  const quoteCandidates = scoredSentences
+    .filter(s => s.text.length >= 55 && s.text.length <= 165 && !keyPassages.includes(s.text))
+    .sort((a, b) => b.score - a.score);
+
+  const topQuotes = quoteCandidates.slice(0, 3).map(q => q.text);
+  // Se mancano citazioni separate, peschiamo dalle frasi migliori
+  if (topQuotes.length < 3) {
+    scoredSentences
+      .filter(s => s.text.length <= 185 && !topQuotes.includes(s.text))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3 - topQuotes.length)
+      .forEach(q => topQuotes.push(q.text));
+  }
+
+  return {
+    paragraphs,
+    wordCount,
+    estMinutes,
+    topThemes,
+    wordStats,
+    keyPassages,
+    topQuotes
+  };
+}
+
+function processSpeech() {
+  const rawText = document.getElementById("speech-input").value.trim();
+  const year = document.getElementById("speech-year").value;
+  const coverUrl = document.getElementById("cover-url").value.trim();
+  const ytUrl = document.getElementById("youtube-url").value.trim();
+  const ytId = extractYouTubeId(ytUrl);
+
+  if (!rawText) {
+    document.getElementById("word-badge").textContent = "0 parole • ~0 min";
+    document.getElementById("themes-badge").textContent = "In attesa di testo";
+    document.getElementById("post-title-output").value = "Discorso di fine anno di Sergio Mattarella (31 dicembre " + year + "): testo integrale, video e passaggi chiave - Bruno Rachiele";
+    document.getElementById("html-output").value = "";
+    document.getElementById("post-preview").innerHTML = '<div style="padding:28px; text-align:center; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px;">Incolla il testo del discorso nel riquadro sopra per generare istantaneamente articolo, riassunto, statistiche sulle parole e codice HTML per Blogger.</div>';
+    return;
+  }
+
+  const data = analyzeSpeech(rawText);
+  document.getElementById("word-badge").textContent = data.wordCount.toLocaleString("it-IT") + " parole • ~" + data.estMinutes + " min";
+
+  const themeNames = data.topThemes.map(t => t.label.split("&")[0].trim());
+  const themeSummary = themeNames.length ? themeNames.join(", ") : "Italia, futuro e coesione";
+  document.getElementById("themes-badge").textContent = "Temi top: " + themeSummary;
+
+  const titleStr = "Discorso di fine anno di Sergio Mattarella (31 dicembre " + year + "): testo integrale, video e i passaggi chiave su " + themeSummary.toLowerCase() + " - Bruno Rachiele";
+  document.getElementById("post-title-output").value = titleStr;
+
+  // Costruzione blocco copertina o video YouTube
+  let mediaBlock = "";
+  if (ytId) {
+    mediaBlock = '<div style="box-sizing:border-box; position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:14px; margin:0 0 18px 0; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.08); background:#0f172a;">' +
+      '<iframe src="https://www.youtube.com/embed/' + ytId + '" title="Discorso di fine anno Sergio Mattarella ' + year + '" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+    '</div>';
+  } else if (coverUrl) {
+    mediaBlock = '<figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">' +
+      '<img src="' + escapeHtml(coverUrl) + '" alt="Discorso di fine anno Sergio Mattarella 31 dicembre ' + year + ' - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" onerror="this.parentElement.style.display='none'" />' +
+    '</figure>';
+  }
+
+  // Box "In 60 Secondi" con i 5 passaggi chiave estratti in automatico
+  const bulletItemsHTML = data.keyPassages.map(p =>
+    '<li style="margin-bottom:8px; padding-left:4px; color:#f8fafc; font-size:14px; line-height:1.5;">' + escapeHtml(p) + '</li>'
+  ).join("");
+
+  const summaryBoxHTML = '<div style="box-sizing:border-box; background:linear-gradient(135deg, #0b3d91 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px 20px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">' +
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">' +
+      '<span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#fcd34d;">Quirinale &bull; Il Discorso in 60 Secondi</span>' +
+      '<span style="font-size:11px; font-weight:700; background:rgba(255,255,255,0.14); color:#ffffff; padding:3px 9px; border-radius:999px;">' + data.wordCount.toLocaleString("it-IT") + ' parole &bull; ~' + data.estMinutes + ' min</span>' +
+    '</div>' +
+    '<ul style="margin:0; padding-left:18px;">' + bulletItemsHTML + '</ul>' +
+  '</div>';
+
+  // Box Data-Journalism: I Numeri e le Parole Chiave
+  const themeChipsHTML = data.topThemes.map(t =>
+    '<div style="box-sizing:border-box; flex:1 1 180px; background:#f8fafc; border:1px solid #e2e8f0; border-top:3px solid ' + t.color + '; border-radius:10px; padding:10px 12px;">' +
+      '<div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase;">' + t.icon + ' Tema Chiave</div>' +
+      '<div style="font-size:14.5px; font-weight:800; color:#0f172a; margin-top:2px;">' + t.label + '</div>' +
+      '<div style="font-size:12px; font-weight:700; color:' + t.color + '; margin-top:2px;">' + t.count + ' richiami nel testo</div>' +
+    '</div>'
+  ).join("");
+
+  const maxWordCount = Math.max(1, ...data.wordStats.map(w => w.count));
+  const wordBarsHTML = data.wordStats.map(w => {
+    const pct = Math.round((w.count / maxWordCount) * 100);
+    return '<div style="display:flex; align-items:center; gap:10px; margin-bottom:7px;">' +
+      '<div style="width:135px; font-size:12.5px; font-weight:700; color:#1e293b; flex-shrink:0;">' + w.word + '</div>' +
+      '<div style="flex:1; background:#e2e8f0; height:9px; border-radius:999px; overflow:hidden;">' +
+        '<div style="width:' + pct + '%; background:#0b3d91; height:100%; border-radius:999px;"></div>' +
+      '</div>' +
+      '<div style="width:32px; text-align:right; font-size:12.5px; font-weight:800; color:#0b3d91;">' + w.count + '</div>' +
+    '</div>';
+  }).join("");
+
+  const statsBoxHTML = '<section aria-label="Analisi parole chiave" style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-bottom:20px; box-shadow:0 2px 10px rgba(15,23,42,0.04);">' +
+    '<h2 style="margin:0 0 12px 0; font-size:16px; font-weight:800; color:#0b3d91;">I Numeri e le Parole del Messaggio di Fine Anno ' + year + '</h2>' +
+    '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">' + themeChipsHTML + '</div>' +
+    '<div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:#475569; letter-spacing:0.4px; margin-bottom:8px;">Frequenza delle parole simbolo</div>' +
+    wordBarsHTML +
+  '</section>';
+
+  // 3 Citazioni in evidenza
+  const quotesHTML = data.topQuotes.length
+    ? '<div style="margin-bottom:20px;">' +
+        '<h2 style="font-size:16px; font-weight:800; color:#0b3d91; margin:0 0 10px 0;">Le Frasi Simbolo del Presidente</h2>' +
+        data.topQuotes.map(q =>
+          '<blockquote style="box-sizing:border-box; margin:0 0 10px 0; padding:12px 16px; background:#f8fafc; border-left:4px solid #d97706; border-radius:0 10px 10px 0; font-style:italic; font-size:14.5px; color:#0f172a; line-height:1.5;">&ldquo;' + escapeHtml(q) + '&rdquo;</blockquote>'
+        ).join("") +
+      '</div>'
+    : "";
+
+  // Testo integrale formattato con evidenziazione delle citazioni principali
+  const fullTextHTML = data.paragraphs.map((p, idx) => {
+    const isSalutation = idx === 0 && p.length < 70;
+    const isClosing = idx === data.paragraphs.length - 1 && p.length < 90;
+    const style = (isSalutation || isClosing)
+      ? "margin:0 0 14px 0; font-size:15.5px; font-weight:700; color:#0f172a; line-height:1.7;"
+      : "margin:0 0 14px 0; font-size:15.5px; color:#1e293b; line-height:1.72;";
+    return '<p style="' + style + '">' + escapeHtml(p) + '</p>';
+  }).join("");
+
+  const fullArticleBoxHTML = '<article style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px; margin-bottom:20px; box-shadow:0 2px 10px rgba(15,23,42,0.03);">' +
+    '<div style="border-bottom:2px solid #dbeafe; padding-bottom:8px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
+      '<h2 style="margin:0; font-size:18px; font-weight:800; color:#0b3d91;">Testo Integrale del Discorso di Fine Anno ' + year + '</h2>' +
+      '<span style="font-size:12px; font-weight:700; color:#64748b;">Palazzo del Quirinale &bull; 31/12/' + year + '</span>' +
+    '</div>' +
+    fullTextHTML +
+  '</article>';
+
+  const html = '<!-- INIZIO DISCORSO MATTARELLA FINE ANNO ' + year + ' - BRUNORACHIELE.IT -->
+' +
+    '<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.6;">' +
+      mediaBlock +
+      summaryBoxHTML +
+      statsBoxHTML +
+      quotesHTML +
+      fullArticleBoxHTML +
+      '<section aria-label="Nota editoriale" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b3d91; border-radius:12px; padding:14px 18px; font-size:13px; color:#334155;">' +
+        '<strong>Fonte:</strong> Presidenza della Repubblica (Quirinale.it) &bull; Elaborazione testuale e analisi delle parole chiave a cura di <strong>brunorachiele.it</strong>.' +
+      '</section>' +
+      getRelatedHTML("Speciale Fine Anno " + year + " &bull; Leggi anche:") +
+    '</div>
+' +
+    '<!-- FINE DISCORSO MATTARELLA FINE ANNO ' + year + ' -->';
+
+  document.getElementById("html-output").value = html;
+  document.getElementById("post-preview").innerHTML = html;
+}
+
+loadBlogFeed();
+processSpeech();
+</script>
+</body>
+</html>
