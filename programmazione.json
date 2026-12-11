@@ -3,28 +3,108 @@
   "messaggioStato": "Programmazione settimanale regolare: tutte le rubriche e i sondaggi sono attivi.",
   "avvisi": [
     {
-      "id": 1,
-      "dal": "2026-12-24",
-      "al": "2026-12-25",
+      "id": 1796342900001,
+      "dal": "2026-12-22",
+      "al": "2026-12-22",
       "tipo": "speciale",
-      "titolo": "Festività Natalizie ",
-      "descrizione": "Durante le festività natalizie gli istituti demoscopici sospendono le rilevazioni pertanto si comunica che i sondaggi previsti per il 24 e 25 dicembre potrebbero essere anticipati o posticipati. Proseguono regolarmente ogni mattina le Prime Pagine e la Rassegna Stampa."
+      "titolo": "Speciale Fine Anno • La Macchina del Tempo (2022–2026)",
+      "descrizione": "Primo appuntamento con lo Speciale Fine Anno: viaggio negli ultimi 5 anni di rilevazioni politiche, con il podio di chiusura dal 2022 al 2026 e l'andamento storico di tutti i partiti."
     },
     {
-      "id": 1796342795231,
-      "dal": "2027-08-01",
-      "al": "2027-08-31",
-      "tipo": "pausa_sondaggi",
-      "titolo": "Pausa Sondaggi Politici",
-      "descrizione": "In questo periodo i sondaggi non verranno pubblicati in quanto gli istituti demoscopici non forniscono rilevazioni. Proseguono regolarmente ogni mattina le Prime Pagine dei giornali e la Rassegna Stampa."
+      "id": 1796342900002,
+      "dal": "2026-12-23",
+      "al": "2026-12-23",
+      "tipo": "speciale",
+      "titolo": "Speciale Fine Anno • Stabilicum: Scenario Conclusivo 2026",
+      "descrizione": "Simulazione di fine anno sulla ripartizione dei 392 seggi nazionali della Camera alla chiusura del 2026, con confronto rispetto al 2025 e verifica della soglia per il premio di maggioranza."
+    },
+    {
+      "id": 1796342900003,
+      "dal": "2026-12-24",
+      "al": "2026-12-24",
+      "tipo": "speciale",
+      "titolo": "Speciale Fine Anno • I Flussi Elettorali del 2026",
+      "descrizione": "Bilancio annuale dei movimenti di voto: chi ha guadagnato e chi ha perso consensi negli ultimi 12 mesi e le principali direttrici di travaso tra i partiti. Proseguono regolarmente Prime Pagine e Rassegna Stampa."
+    },
+    {
+      "id": 1796342900004,
+      "dal": "2026-12-25",
+      "al": "2026-12-25",
+      "tipo": "speciale",
+      "titolo": "Speciale Fine Anno • Lungo Termine: Bilancio e Proiezioni 2027",
+      "descrizione": "Analisi strutturale di chiusura anno con i saldi a 3, 6 e 12 mesi e le prime proiezioni verso la primavera e l'estate 2027. Proseguono regolarmente Prime Pagine e Rassegna Stampa."
+    },
+    {
+      "id": 1796342900005,
+      "dal": "2026-12-26",
+      "al": "2026-12-26",
+      "tipo": "speciale",
+      "titolo": "Speciale Fine Anno • La Supermedia dell'Anno 2026",
+      "descrizione": "L'ultima Supermedia del 2026: medie annuali, picchi massimi e minimi toccati dai partiti nel corso dell'anno e saldo complessivo delle coalizioni."
+    },
+    {
+      "id": 1796342900006,
+      "dal": "2026-12-31",
+      "al": "2026-12-31",
+      "tipo": "speciale",
+      "titolo": "Speciale Quirinale • Discorso di Fine Anno di Sergio Mattarella",
+      "descrizione": "Copertura dedicata al messaggio di fine anno del Presidente della Repubblica Sergio Mattarella: diretta video, sintesi in 60 secondi, analisi delle parole chiave e testo integrale."
+    },
+    {
+      "id": 1796342900007,
+      "dal": "2027-01-05",
+      "al": "2027-01-05",
+      "tipo": "speciale",
+      "titolo": "Speciale Primo dell'Anno • La Macchina del Tempo (Apertura 2023–2027)",
+      "descrizione": "Al via la settimana dei nuovi sondaggi del 2027: confronto storico sul podio dei partiti all'inizio di ciascuno degli ultimi 5 anni."
+    },
+    {
+      "id": 1796342900008,
+      "dal": "2027-01-06",
+      "al": "2027-01-06",
+      "tipo": "speciale",
+      "titolo": "Speciale Primo dell'Anno • Stabilicum alla Ripartenza 2027",
+      "descrizione": "La griglia dei 392 seggi nazionali della Camera all'apertura del nuovo anno: simulazione delle coalizioni e distanza esatta dalla soglia del 40%."
+    },
+    {
+      "id": 1796342900009,
+      "dal": "2027-01-07",
+      "al": "2027-01-07",
+      "tipo": "speciale",
+      "titolo": "Speciale Primo dell'Anno • I 3 Duelli Chiave del 2027",
+      "descrizione": "Analisi dei principali testa a testa politici alla ripartenza dell'anno: Fratelli d'Italia vs Partito Democratico, Forza Italia vs Lega e Movimento 5 Stelle vs Alleanza Verdi e Sinistra."
+    },
+    {
+      "id": 1796342900010,
+      "dal": "2027-01-08",
+      "al": "2027-01-08",
+      "tipo": "speciale",
+      "titolo": "Speciale Primo dell'Anno • Lungo Termine: Proiezioni Estate e Fine 2027",
+      "descrizione": "Dove potrebbero trovarsi i partiti a giugno e a dicembre 2027 secondo i modelli di proiezione basati sull'andamento delle ultime 26 settimane."
+    },
+    {
+      "id": 1796342900011,
+      "dal": "2027-01-09",
+      "al": "2027-01-09",
+      "tipo": "speciale",
+      "titolo": "Speciale Primo dell'Anno • La Supermedia di Apertura 2027",
+      "descrizione": "La prima Supermedia del 2027: consensi di partenza di tutti i partiti, equilibri tra Centrodestra e Centrosinistra e record del 2026 da superare."
     },
     {
       "id": 1796342846148,
       "dal": "2027-04-15",
       "al": "2027-06-15",
       "tipo": "speciale",
-      "titolo": "Sondaggi Politici",
-      "descrizione": "In questo periodo verranno pubblicati regolarmente i sondaggi in quanto non interferiscono con le elezioni comunali o regionali e seguiranno inoltre pagine dedicate alla diretta del voto delle città o delle regioni interessate dalle urne. "
+      "titolo": "Speciale Elezioni 2027 • Dirette Voto e Stop Sondaggi (-15 Giorni)",
+      "descrizione": "In occasione della tornata elettorale 2027 (finestra 15 aprile – 15 giugno), saranno attive pagine speciali dedicate alla diretta dello spoglio per città e regioni al voto. Si avvisa che, non appena verrà ufficializzata la data esatta delle elezioni, nei 15 giorni precedenti il voto la pubblicazione dei sondaggi verrà bloccata ai sensi di legge."
+    },
+    {
+      "id": 1796342795231,
+      "dal": "2027-08-01",
+      "al": "2027-08-31",
+      "tipo": "pausa_sondaggi",
+      "titolo": "Blocco Estivo Sondaggi Politici • Agosto 2027",
+      "descrizione": "Dal 1° al 31 agosto 2027 i sondaggi politici sono sospesi in quanto gli istituti demoscopici interrompono le rilevazioni durante la pausa estiva. Proseguono regolarmente ogni mattina le Prime Pagine dei giornali e la Rassegna Stampa."
     }
   ]
 }
