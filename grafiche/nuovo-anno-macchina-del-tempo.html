@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Speciale Nuovo Anno: La Macchina del Tempo | brunorachiele.it</title>
+  <title>Speciale Primo dell'Anno: La Macchina del Tempo | brunorachiele.it</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -136,17 +136,17 @@
       margin-top: 10px;
     }
     .preview-frame { max-width: 760px; margin: 0 auto; }
-</style>
+  </style>
 </head>
 <body>
 <div class="container">
   <div class="editor-bar">
     <div>
-      <h1>Speciale Primo dell'Anno • La Macchina del Tempo (Apertura 5 Anni)</h1>
+      <h1>Speciale Primo dell'Anno &bull; La Macchina del Tempo (Inizio Anno)</h1>
       <p id="csv-status-bar">Sincronizzazione archivio CSV in corso...</p>
     </div>
     <div class="btn-group">
-      <select id="year-select" class="date-picker" title="Scegli anno di partenza"></select>
+      <select id="year-select" class="date-picker" title="Scegli anno di apertura"></select>
       <button class="btn btn-refresh" onclick="init()">&#x21bb; Aggiorna CSV</button>
       <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
     </div>
@@ -155,7 +155,7 @@
   <div class="panel">
     <div class="panel-title">
       <span>1. Titolo SEO &amp; Google Discover Pronto per Blogger</span>
-      <span id="horizon-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Martedì • Apertura 5 Anni</span>
+      <span id="horizon-badge" style="background:#d1fae5; color:#065f46; padding:3px 9px; border-radius:999px; font-size:11px;"></span>
     </div>
     <div class="title-box-wrap">
       <input type="text" id="post-title-output" readonly />
@@ -186,46 +186,160 @@
 
   <div class="panel">
     <div class="panel-title">
-      <span>4. Anteprima Reale del Post (Desktop &amp; Smartphone)</span>
+      <span>4. Anteprima Reale dello Speciale Primo dell'Anno (Desktop &amp; Smartphone)</span>
     </div>
     <div class="preview-frame" id="post-preview"></div>
   </div>
 </div>
 
 <script>
+const COVER_IMG = "https://static.brunorachiele.it/macchinadeltempo.png";
+
+function generatePostPackage(yrStr) {
+  const targetYr = parseInt(yrStr, 10);
+  const years = [targetYr, targetYr - 1, targetYr - 2, targetYr - 3, targetYr - 4];
+  document.getElementById("horizon-badge").textContent = `Apertura ${years[4]}–${years[0]} (Ultimi 5 Anni)`;
+
+  const yearSnapshots = years.map(y => {
+    const yStr = String(y);
+    const yRows = allRows.filter(r => r.data.startsWith(yStr + "-"));
+    const row = yRows.length ? yRows[0] : (y === targetYr ? allRows[allRows.length - 1] : null);
+    const isFallback = !yRows.length && y === targetYr;
+    if (!row) return null;
+    const ranked = PARTIES.map(p => ({ ...p, val: parseVal(row, p.key) }))
+      .filter(p => p.val !== null)
+      .sort((a, b) => b.val - a.val);
+    return { year: yStr, row, ranked, isFallback };
+  }).filter(Boolean);
+
+  const curr = yearSnapshots[0];
+  const oldest = yearSnapshots[yearSnapshots.length - 1];
+  const p1 = curr.ranked[0];
+  const p2 = curr.ranked[1];
+
+  const titleStr = `Sondaggi politici all'apertura del ${yrStr}: com'erano i partiti a inizio anno negli ultimi 5 anni (${oldest.year}-${curr.year}) - Bruno Rachiele`;
+
+  const introText = `Come partivano i partiti all'alba degli ultimi cinque anni? Confrontando la griglia di partenza del <strong>${curr.year}</strong> (${curr.isFallback ? "base chiusura " + curr.row.data_it : "rilevazione del " + curr.row.data_it}) con le prime rilevazioni di gennaio dal <strong>${oldest.year}</strong> ad oggi, <strong>${p1.key}</strong> apre al <strong>${fmt(p1.val)}</strong> davanti al <strong>${p2.key}</strong> al <strong>${fmt(p2.val)}</strong>.`;
+
+  const medals = ["&#129351; 1&deg;", "&#129352; 2&deg;", "&#129353; 3&deg;"];
+  const podiumCards = yearSnapshots.map(snap => {
+    const top3 = snap.ranked.slice(0, 3);
+    return `
+  <article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${snap.year === yrStr ? "#059669" : "#0b3d91"}; border-radius:14px; padding:15px 16px; margin-bottom:14px; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;">
+      <span style="font-size:17px; font-weight:900; color:#0f172a;">Apertura ${snap.year}</span>
+      <span style="font-size:11.5px; font-weight:700; color:#64748b;">${snap.isFallback ? "Griglia partenza (" + snap.row.data_it + ")" : "1&ordf; rilevazione: " + snap.row.data_it}</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
+      ${top3.map((p, idx) => `
+      <div style="background:${p.softBg}; border:1px solid #e2e8f0; border-radius:10px; padding:10px 8px; text-align:center;">
+        <div style="font-size:11px; font-weight:800; color:#475569; margin-bottom:4px;">${medals[idx]}</div>
+        <img src="${LOGO_BASE}${p.logo}" alt="${p.short}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px; margin:0 auto 4px;" onerror="this.style.display='none'" />
+        <div style="font-size:12.5px; font-weight:800; color:#0f172a;">${p.short}</div>
+        <div style="font-size:17px; font-weight:900; color:${p.color}; margin-top:2px;">${fmt(p.val)}</div>
+      </div>`).join("")}
+    </div>
+  </article>`;
+  }).join("
+");
+
+  const tableRows = curr.ranked.slice(3).map(p => {
+    const cells = yearSnapshots.map(snap => {
+      const found = snap.ranked.find(x => x.key === p.key);
+      return `<td style="padding:8px 6px; text-align:right; font-weight:${snap.year === yrStr ? "800" : "600"}; color:${snap.year === yrStr ? p.color : "#334155"};">${found ? fmt(found.val) : "n.d."}</td>`;
+    }).join("");
+    return `<tr style="border-bottom:1px solid #e2e8f0;">
+      <td style="padding:8px 6px; font-weight:800; color:#0f172a; text-align:left;">
+        <img src="${LOGO_BASE}${p.logo}" alt="${p.short}" width="16" height="16" style="width:16px; height:16px; border-radius:50%; object-fit:contain; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />${p.short}
+      </td>
+      ${cells}
+    </tr>`;
+  }).join("");
+
+  const html = `<!-- INIZIO SPECIALE PRIMO DELL'ANNO MACCHINA DEL TEMPO ${yrStr} - BRUNORACHIELE.IT -->
+<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="La Macchina del Tempo sondaggi inizio anno ${yrStr} - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #064e3b 0%, #0b3d91 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(11,61,145,0.16);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#6ee7b7; margin-bottom:6px;">
+      Speciale Primo dell'Anno ${yrStr} &bull; La Macchina del Tempo (${oldest.year}&ndash;${curr.year})
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">${introText}</p>
+  </div>
+
+  <h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">
+    Il Podio di Inizio Anno negli Ultimi 5 Anni
+  </h2>
+  ${podiumCards}
+
+  <h2 style="font-size:18px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:24px 0 12px 0;">
+    Dal 4&deg; Posto in Poi: Tutti gli Altri Partiti (${curr.year}&ndash;${oldest.year})
+  </h2>
+  <div style="box-sizing:border-box; width:100%; overflow-x:auto; margin-bottom:22px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">
+    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+      <thead>
+        <tr style="background:#f1f5f9; color:#334155; font-size:11px; text-transform:uppercase;">
+          <th style="padding:10px 6px; text-align:left;">Partito</th>
+          ${yearSnapshots.map(s => `<th style="padding:10px 6px; text-align:right;">Gen ${s.year}</th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div>
+
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #059669; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica</h3>
+    <p style="margin:0;">
+      L'analisi confronta la prima Supermedia consolidata di gennaio di ciascuno degli ultimi cinque anni dell'archivio storico <strong>brunorachiele.it</strong> (utilizzando l'ultima rilevazione consolidata come griglia di partenza prima della prima uscita settimanale del nuovo anno).
+    </p>
+  </section>
+  ${getRelatedHTML("Speciale Primo dell'Anno " + yrStr + " &bull; Leggi anche:")}
+</div>
+<!-- FINE SPECIALE PRIMO DELL'ANNO MACCHINA DEL TEMPO ${yrStr} -->`;
+
+  return { title: titleStr, html };
+}
 
 const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
 const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
 
 const PARTIES = [
-  { key: "Fratelli d'Italia", short: "FdI", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png", area: "CDX" },
-  { key: "Partito Democratico", short: "PD", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png", area: "CSX" },
-  { key: "Movimento 5 Stelle", short: "M5S", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png", area: "CSX" },
-  { key: "Forza Italia", short: "FI", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png", area: "CDX" },
-  { key: "Lega", short: "Lega", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png", area: "CDX" },
-  { key: "Alleanza Verdi-Sinistra", short: "AVS", color: "#059669", softBg: "#ecfdf5", logo: "avs.png", area: "CSX" },
-  { key: "Azione", short: "Azione", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png", area: "TP" },
-  { key: "Italia Viva", short: "IV", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png", area: "TP" },
-  { key: "+Europa", short: "+Eu", color: "#d97706", softBg: "#fffbeb", logo: "europa.png", area: "TP" },
-  { key: "Noi Moderati", short: "NM", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png", area: "CDX" },
-  { key: "Futuro Nazionale", short: "FN", color: "#334155", softBg: "#f8fafc", logo: "fn.png", area: "ALT" },
-  { key: "Sud Chiama Nord", short: "SCN", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png", area: "ALT" }
+  { key: "Fratelli d'Italia", short: "FdI", coal: "CDX", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png" },
+  { key: "Partito Democratico", short: "PD", coal: "CSX", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png" },
+  { key: "Movimento 5 Stelle", short: "M5S", coal: "CSX", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png" },
+  { key: "Forza Italia", short: "FI", coal: "CDX", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png" },
+  { key: "Lega", short: "Lega", coal: "CDX", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", coal: "CSX", color: "#059669", softBg: "#ecfdf5", logo: "avs.png" },
+  { key: "Azione", short: "Azione", coal: "ALT", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png" },
+  { key: "Italia Viva", short: "IV", coal: "CSX", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png" },
+  { key: "+Europa", short: "+Eu", coal: "CSX", color: "#d97706", softBg: "#fffbeb", logo: "europa.png" },
+  { key: "Noi Moderati", short: "NM", coal: "CDX", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png" },
+  { key: "Futuro Nazionale", short: "FN", coal: "ALT", color: "#334155", softBg: "#f8fafc", logo: "fn.png" },
+  { key: "Sud Chiama Nord", short: "SCN", coal: "ALT", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png" }
 ];
 
 let allRows = [];
 let blogFeedPosts = [];
 
 function fmt(v, sign = false) {
-  if (v === null || v === undefined || isNaN(v)) return "—";
+  if (v === null || v === undefined || isNaN(v)) return "n.d.";
   const s = v.toFixed(2).replace(".", ",") + "%";
   if (!sign) return s;
   return (v > 0 ? "+" : "") + s;
 }
 
-function parseVal(row, key) {
-  if (!row || row[key] === undefined || row[key] === null || row[key] === "") return null;
-  const v = parseFloat(String(row[key]).replace(",", "."));
-  return isNaN(v) ? null : v;
+function fmtDiffPill(v) {
+  if (v === null || v === undefined || isNaN(v)) {
+    return '<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-weight:700; padding:3px 8px; border-radius:6px; font-size:12px;">n.d.</span>';
+  }
+  const isUp = v > 0.005;
+  const isDown = v < -0.005;
+  const color = isUp ? "#15803d" : (isDown ? "#b91c1c" : "#475569");
+  const bg = isUp ? "#dcfce7" : (isDown ? "#fee2e2" : "#f1f5f9");
+  const arrow = isUp ? "&#9650; " : (isDown ? "&#9660; " : "&bull; ");
+  return `<span style="display:inline-block; background:${bg}; color:${color}; font-weight:800; padding:3px 8px; border-radius:6px; font-size:12px; letter-spacing:-0.2px;">${arrow}${fmt(v, true)}</span>`;
 }
 
 function loadBlogFeed() {
@@ -248,14 +362,14 @@ window.handleBloggerFeed = function(data) {
     return { title, url, pubDate };
   }).filter(p => p.url);
 
-  badge.textContent = "Feed pronto (" + blogFeedPosts.length + " post)";
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
   [1, 2, 3].forEach((slot, idx) => {
-    const sel = document.getElementById("feed-select-" + slot);
-    sel.innerHTML = '<option value="">-- Scegli articolo ' + slot + ' --</option>';
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
     blogFeedPosts.forEach((post, pIdx) => {
       const opt = document.createElement("option");
       opt.value = pIdx;
-      opt.textContent = "[" + post.pubDate + "] " + post.title;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
       sel.appendChild(opt);
     });
     if (blogFeedPosts[idx]) sel.value = idx;
@@ -265,19 +379,40 @@ window.handleBloggerFeed = function(data) {
 
 function getRelatedHTML(headingText) {
   const selectedLinks = [1, 2, 3].map(slot => {
-    const sel = document.getElementById("feed-select-" + slot);
+    const sel = document.getElementById(`feed-select-${slot}`);
     const pIdx = sel ? sel.value : "";
     return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
   }).filter(Boolean);
 
   if (!selectedLinks.length) return "";
-  return '<div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">' +
-    '<div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">' + headingText + '</div>' +
-    selectedLinks.map(l =>
-      '<a href="' + l.url + '" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">' +
-      '<span style="color:#0b3d91; font-weight:900;">&rarr;</span><span>' + l.title + '</span></a>'
-    ).join("") +
-  '</div>';
+  return `
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3d91; letter-spacing:0.6px; margin-bottom:8px;">
+      ${headingText}
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#0b3d91; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>`;
+}
+
+function parseVal(row, key) {
+  if (!row || row[key] === undefined || row[key] === null || row[key] === "") return null;
+  const v = parseFloat(String(row[key]).replace(",", "."));
+  return isNaN(v) ? null : v;
+}
+
+function getOpeningYearContext(yrStr) {
+  const prevYr = String(parseInt(yrStr, 10) - 1);
+  const currYearRows = allRows.filter(r => r.data.startsWith(yrStr + "-"));
+  const prevYearRows = allRows.filter(r => r.data.startsWith(prevYr + "-"));
+  // Se l'anno nuovo ha gia' rilevazioni usa la prima di gennaio; altrimenti usa l'ultima chiusura disponibile come griglia di partenza del nuovo anno
+  const startRow = currYearRows.length ? currYearRows[0] : allRows[allRows.length - 1];
+  const prevStartRow = prevYearRows.length ? prevYearRows[0] : null;
+  const isProjectedStart = currYearRows.length === 0;
+  return { currYearRows, prevYearRows, startRow, prevStartRow, prevYr, isProjectedStart };
 }
 
 function copyPostTitle() {
@@ -317,28 +452,32 @@ async function init() {
 
     const yearsSet = new Set();
     allRows.forEach(r => {
-      const y = r.data.slice(0, 4);
-      if (/^\d{4}$/.test(y) && parseInt(y, 10) >= 2024) yearsSet.add(y);
+      const y = parseInt(r.data.slice(0, 4), 10);
+      if (!isNaN(y) && y >= 2021) {
+        yearsSet.add(String(y));
+        yearsSet.add(String(y + 1));
+      }
     });
-    // Aggiungiamo anche l'anno successivo all'ultima rilevazione (es. 2027 a fine 2026) come "Apertura Nuovo Anno"
-    const maxY = Math.max(...Array.from(yearsSet).map(Number));
-    yearsSet.add(String(maxY + 1));
-
     const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
     const select = document.getElementById("year-select");
     select.innerHTML = "";
     sortedYears.forEach((y, idx) => {
       const hasRows = allRows.some(r => r.data.startsWith(y + "-"));
       const opt = document.createElement("option");
       opt.value = y;
-      opt.textContent = "Apertura Anno " + y + (hasRows ? " (1ª Rilevazione)" : " (Griglia di Partenza)");
+      opt.textContent = `Apertura ${y}` + (hasRows ? " • Rilevazione Gennaio" : " • Griglia di Partenza (da chiusura " + (parseInt(y,10)-1) + ")");
       select.appendChild(opt);
     });
-    // Se l'anno più recente ha già dati gennaio, selezioniamo quello, altrimenti il nuovo anno di partenza
-    select.value = sortedYears[0];
+    // Seleziona di default il nuovo anno (es. 2027 se l'ultima rilevazione e' 2026)
+    const maxDataYear = allRows[allRows.length - 1].data.slice(0, 4);
+    const defaultTargetYear = String(parseInt(maxDataYear, 10) + 1);
+    if (sortedYears.includes(defaultTargetYear)) {
+      select.value = defaultTargetYear;
+    }
 
     const lastRow = allRows[allRows.length - 1];
-    statusBar.textContent = "CSV connesso (" + allRows.length + " settimane • ultima rilevazione: " + (lastRow ? lastRow.data_it : "") + ")";
+    statusBar.textContent = `CSV connesso (${allRows.length} settimane • ultima rilevazione: ${lastRow ? lastRow.data_it : ""})`;
     select.onchange = updateOutput;
     updateOutput();
   } catch (e) {
@@ -348,133 +487,13 @@ async function init() {
   loadBlogFeed();
 }
 
-// Restituisce la prima rilevazione di gennaio dell'anno scelto; se l'anno non ha ancora rilevazioni, usa l'ultima disponibile come griglia di partenza
-function getOpeningRow(yrStr) {
-  const yRows = allRows.filter(r => r.data.startsWith(yrStr + "-"));
-  if (yRows.length > 0) return { row: yRows[0], isProjectedStart: false };
-  return { row: allRows[allRows.length - 1], isProjectedStart: true };
-}
-
-
-const COVER_IMG = "https://static.brunorachiele.it/macchinadeltempo.png";
-
-function generatePostPackage(yrStr) {
-  const endYr = parseInt(yrStr, 10);
-  const yearsList = [endYr - 4, endYr - 3, endYr - 2, endYr - 1, endYr].map(String);
-  const startYrStr = yearsList[0];
-
-  document.getElementById("horizon-badge").textContent = "Apertura Ultimi 5 Anni (" + startYrStr + " – " + yrStr + ")";
-
-  const yearSnapshots = yearsList.map(yr => {
-    const info = getOpeningRow(yr);
-    const r = info.row;
-    const ranked = r
-      ? PARTIES.map(p => ({ ...p, val: parseVal(r, p.key) }))
-          .filter(p => p.val !== null && p.val > 0)
-          .sort((a, b) => b.val - a.val)
-      : [];
-    return { yr, dateIt: r ? r.data_it : "n.d.", isProjectedStart: info.isProjectedStart, ranked };
-  }).filter(s => s.ranked.length > 0);
-
-  const snapshotsDesc = [...yearSnapshots].reverse();
-  const latestSnap = snapshotsDesc[0];
-  const oldestSnap = yearSnapshots[0];
-  const top1 = latestSnap.ranked[0];
-
-  const titleStr = "La Macchina del Tempo (" + startYrStr + "–" + yrStr + "): come partivano i sondaggi all'inizio degli ultimi 5 anni. " + top1.short + " al " + fmt(top1.val) + " - Bruno Rachiele";
-  const introText = "Com'erano i rapporti di forza all'inizio di ogni anno della legislatura? Con <strong>La Macchina del Tempo di brunorachiele.it</strong> riavvolgiamo il nastro all'apertura di ciascun anno dal <strong>" + startYrStr + "</strong> al <strong>" + yrStr + "</strong>: ecco il <strong>podio dei tre partiti più votati</strong> alla griglia di partenza di ogni anno e la tabella completa con tutti i restanti partiti.";
-
-  const podiumsHTML = snapshotsDesc.map((snap, idx) => {
-    const p1 = snap.ranked[0], p2 = snap.ranked[1], p3 = snap.ranked[2];
-    const isCurrent = idx === 0;
-    const borderTopColor = isCurrent ? "#059669" : "#0b3d91";
-    const badgeBg = isCurrent ? "#d1fae5" : "#dbeafe";
-    const badgeCol = isCurrent ? "#065f46" : "#1e40af";
-
-    const buildStep = (party, rankNum, medal, boxBg, borderCol, big) => {
-      if (!party) return "";
-      const pad = big ? "14px 10px" : "11px 8px";
-      const imgSize = big ? 44 : 36;
-      return '<div style="box-sizing:border-box; background:' + boxBg + '; border:1px solid ' + borderCol + '; border-radius:12px; padding:' + pad + '; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">' +
-        '<div style="font-size:11px; font-weight:900; color:#475569; text-transform:uppercase; margin-bottom:6px;">' + medal + ' ' + rankNum + '&deg; Posto</div>' +
-        '<img src="' + LOGO_BASE + party.logo + '" alt="' + party.key + '" width="' + imgSize + '" height="' + imgSize + '" style="width:' + imgSize + 'px; height:' + imgSize + 'px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; margin-bottom:6px;" onerror="this.style.display=\'none\'" />' +
-        '<div style="font-size:' + (big ? "15px" : "13.5px") + '; font-weight:800; color:#0f172a; line-height:1.2; margin-bottom:4px;">' + party.key + '</div>' +
-        '<div style="font-size:' + (big ? "23px" : "19px") + '; font-weight:900; color:' + party.color + '; line-height:1;">' + fmt(party.val) + '</div>' +
-      '</div>';
-    };
-
-    return '<article style="box-sizing:border-box; width:100%; background:#ffffff; border:1px solid #e2e8f0; border-top:4px solid ' + borderTopColor + '; border-radius:14px; padding:16px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">' +
-      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
-        '<div>' +
-          '<span style="display:inline-block; background:' + badgeBg + '; color:' + badgeCol + '; font-size:11px; font-weight:800; text-transform:uppercase; padding:3px 9px; border-radius:999px;">Apertura ' + snap.yr + (isCurrent ? ' &bull; Griglia di Partenza' : '') + '</span>' +
-          '<h3 style="margin:5px 0 0 0; font-size:17px; font-weight:800; color:#0f172a;">Podio Inizio Anno ' + snap.yr + '</h3>' +
-        '</div>' +
-        '<div style="font-size:12px; font-weight:700; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:5px 10px; border-radius:8px;">Base dati: <strong>' + snap.dateIt + '</strong></div>' +
-      '</div>' +
-      '<div style="box-sizing:border-box; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; align-items:stretch;">' +
-        buildStep(p1, 1, "🥇", "#fffbeb", "#fcd34d", true) +
-        buildStep(p2, 2, "🥈", "#f8fafc", "#cbd5e1", false) +
-        buildStep(p3, 3, "🥉", "#fff7ed", "#fed7aa", false) +
-      '</div>' +
-    '</article>';
-  }).join("\n");
-
-  const podiumKeys = new Set([latestSnap.ranked[0]?.key, latestSnap.ranked[1]?.key, latestSnap.ranked[2]?.key].filter(Boolean));
-  const remaining = PARTIES.filter(p => !podiumKeys.has(p.key)).map(p => {
-    const vals = yearSnapshots.map(s => ({ yr: s.yr, val: s.ranked.find(x => x.key === p.key)?.val ?? null }));
-    const lastV = vals[vals.length - 1]?.val ?? -1;
-    const firstV = vals[0]?.val ?? null;
-    const d5 = (lastV >= 0 && firstV !== null) ? (lastV - firstV) : null;
-    return { ...p, vals, lastV, d5 };
-  }).filter(p => p.vals.some(v => v.val !== null)).sort((a, b) => b.lastV - a.lastV);
-
-  const thYears = yearSnapshots.map(s => '<th style="padding:10px 5px; text-align:right;">Gen ' + s.yr.slice(2) + '</th>').join("");
-  const rowsHTML = remaining.map((p, idx) => {
-    const cols = p.vals.map((item, yIdx) => {
-      const isLast = yIdx === p.vals.length - 1;
-      return '<td style="padding:9px 5px; text-align:right; ' + (isLast ? 'font-weight:900; color:' + p.color + ';' : 'color:#475569;') + '">' + fmt(item.val) + '</td>';
-    }).join("");
-    const d5Col = p.d5 === null ? "#64748b" : (p.d5 > 0.005 ? "#15803d" : (p.d5 < -0.005 ? "#b91c1c" : "#475569"));
-    return '<tr style="border-bottom:1px solid #e2e8f0;">' +
-      '<td style="padding:9px 6px; font-weight:800; color:#0f172a; white-space:nowrap;">' +
-        '<span style="display:inline-block; width:18px; font-size:11px; color:#64748b;">' + (idx + 4) + '&deg;</span>' +
-        '<img src="' + LOGO_BASE + p.logo + '" alt="' + p.short + '" width="16" height="16" style="width:16px; height:16px; border-radius:50%; vertical-align:middle; margin-right:5px;" onerror="this.style.display=\'none\'" />' + p.short +
-      '</td>' + cols +
-      '<td style="padding:9px 6px; text-align:right; font-weight:800; color:' + d5Col + ';">' + fmt(p.d5, true) + '</td>' +
-    '</tr>';
-  }).join("");
-
-  const html = '<!-- INIZIO NUOVO ANNO MACCHINA DEL TEMPO (' + yrStr + ') -->\n' +
-    '<div style="box-sizing:border-box; width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">' +
-      '<figure style="margin:0 0 18px 0; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0;"><img src="' + COVER_IMG + '" alt="La Macchina del Tempo apertura ' + yrStr + '" style="display:block; width:100%; height:auto;" /></figure>' +
-      '<div style="background:linear-gradient(135deg, #064e3b 0%, #0b3d91 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px;">' +
-        '<div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#6ee7b7; margin-bottom:6px;">Speciale Primo dell'Anno &bull; La Macchina del Tempo (' + startYrStr + ' &ndash; ' + yrStr + ')</div>' +
-        '<p style="margin:0; font-size:15px; color:#f8fafc;">' + introText + '</p>' +
-      '</div>' +
-      '<h2 style="font-size:19px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:0 0 14px 0;">Il Podio alla Partenza di Ogni Anno (' + startYrStr + '&ndash;' + yrStr + ')</h2>' +
-      podiumsHTML +
-      '<h2 style="font-size:18px; font-weight:800; color:#0b3d91; border-bottom:2px solid #dbeafe; padding-bottom:6px; margin:24px 0 12px 0;">Dal 4&deg; Posto in Poi: I Restanti Partiti all'Apertura dei 5 Anni</h2>' +
-      '<div style="width:100%; overflow-x:auto; margin-bottom:22px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff;">' +
-        '<table style="width:100%; border-collapse:collapse; font-size:12px;">' +
-          '<thead><tr style="background:#f1f5f9; color:#334155; font-size:11px; text-transform:uppercase;"><th style="padding:10px 6px; text-align:left;">Partito</th>' + thYears + '<th style="padding:10px 6px; text-align:right;">Saldo 5a</th></tr></thead>' +
-          '<tbody>' + rowsHTML + '</tbody>' +
-        '</table>' +
-      '</div>' +
-      '<section style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #059669; border-radius:12px; padding:16px 18px; font-size:13px; color:#334155;">' +
-        '<h3 style="margin:0 0 6px 0; font-size:15px; font-weight:800; color:#0f172a;">Nota metodologica</h3>' +
-        '<p style="margin:0;">Confronto storico della <strong>Supermedia brunorachiele.it</strong> calcolato sulla prima rilevazione consolidata di ciascun anno dal <strong>' + startYrStr + '</strong> (' + oldestSnap.dateIt + ') al <strong>' + yrStr + '</strong> (' + latestSnap.dateIt + ').</p>' +
-      '</section>' +
-      getRelatedHTML("Speciale Nuovo Anno " + yrStr + " &bull; Leggi anche:") +
-    '</div>';
-  return { title: titleStr, html: html };
-}
-
 function updateOutput() {
   if (!allRows.length) return;
-  const res = generatePostPackage(document.getElementById("year-select").value);
-  document.getElementById("post-title-output").value = res.title;
-  document.getElementById("html-output").value = res.html;
-  document.getElementById("post-preview").innerHTML = res.html;
+  const yrStr = document.getElementById("year-select").value;
+  const { title, html } = generatePostPackage(yrStr);
+  document.getElementById("post-title-output").value = title;
+  document.getElementById("html-output").value = html;
+  document.getElementById("post-preview").innerHTML = html;
 }
 
 init();
