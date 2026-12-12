@@ -817,8 +817,28 @@ ${coverHtml}
       navigator.clipboard.writeText(codeArea.value);
       alert("Codice HTML copiato negli appunti!");
     }
+async function loadEuJson() {
+      try {
+        const res = await fetch("./ue.json?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.eu26_644) {
+          euGroups.forEach(g => {
+            if (typeof data.eu26_644[g.id] === "number") {
+              g.eu26Seats = data.eu26_644[g.id];
+            }
+          });
+          renderQuickEuInputs();
+          renderEditors();
+          updateAll();
+        }
+      } catch (e) {
+        console.warn("Uso valori UE predefiniti:", e);
+      }
+    }
 
     function reloadAllData() {
+      loadEuJson();
       loadCsvArchive();
       loadBlogFeed();
     }
