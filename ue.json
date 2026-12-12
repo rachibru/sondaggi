@@ -1,15 +1,26 @@
 {
-  "updated_at": "2026-12-12 19:30 UTC",
-  "source": "Europe Elects / PolitPro",
+  "updated_at": "2026-12-12 18:35 UTC",
+  "source": "PolitPro / Europe Elects",
+  "total_720": {
+    "PPE": 14,
+    "SD": 0,
+    "PFE": 14,
+    "ECR": 14,
+    "RENEW": 444,
+    "VERDI": 14,
+    "LEFT": 83,
+    "ESN": 135,
+    "NI": 2
+  },
   "eu26_644": {
-    "PPE": 175,
-    "SD": 115,
-    "PFE": 94,
-    "ECR": 58,
-    "RENEW": 72,
-    "VERDI": 44,
-    "LEFT": 44,
-    "ESN": 30,
-    "NI": 12
+    "PPE": 5,
+    "SD": 0,
+    "PFE": 6,
+    "ECR": 0,
+    "RENEW": 444,
+    "VERDI": 8,
+    "LEFT": 75,
+    "ESN": 135,
+    "NI": 2
   }
 }
