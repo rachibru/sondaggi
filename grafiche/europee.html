@@ -41,6 +41,7 @@
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 mb-5 flex flex-wrap justify-between items-center gap-3">
       <div class="flex flex-wrap items-center gap-4 text-xs">
         <span id="csv-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Sincronizzazione Supermedia...</span>
+        <span id="ue-status" class="text-slate-400 font-semibold"><i class="fa-solid fa-circle-dot mr-1"></i> Dati UE pronti</span>
         <span id="feed-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura feed blog...</span>
       </div>
       <div class="flex bg-slate-950 p-1 rounded-lg text-xs border border-slate-800">
@@ -180,26 +181,26 @@
     const FALLBACK_CSV = `data,data_it,Fratelli d'Italia,Partito Democratico,Movimento 5 Stelle,Forza Italia,Lega,Alleanza Verdi-Sinistra,Futuro Nazionale,Azione,Italia Viva,+Europa,Noi Moderati
 2026-12-12,12/12/2026,29.60,22.40,11.80,9.10,8.40,6.30,2.10,3.10,2.40,1.90,1.10`;
 
-    // Ordine ideologico sinistra -> destra per disegnare l'emiciclo parlamentare reale
+    // Denominazioni ufficiali esatte del Parlamento Europeo (ordinate da sinistra a destra per l'emiciclo)
     let euGroups = [
-      { id: "LEFT", name: "La Sinistra (The Left)", short: "Sinistra", color: "#991b1b", seats2024: 46, eu26Seats: 44, order: 1 },
-      { id: "VERDI", name: "Verdi / Alleanza Libera", short: "Verdi/ALE", color: "#16a34a", seats2024: 53, eu26Seats: 44, order: 2 },
-      { id: "SD", name: "Socialisti e Democratici", short: "S&D", color: "#dc2626", seats2024: 136, eu26Seats: 115, order: 3 },
-      { id: "RENEW", name: "Renew Europe", short: "Renew", color: "#eab308", seats2024: 77, eu26Seats: 72, order: 4 },
-      { id: "PPE", name: "Partito Popolare Europeo", short: "PPE", color: "#0284c7", seats2024: 188, eu26Seats: 175, order: 5 },
-      { id: "ECR", name: "Conservatori e Riformisti", short: "ECR", color: "#0f4c81", seats2024: 78, eu26Seats: 58, order: 6 },
+      { id: "LEFT", name: "La Sinistra al Parlamento europeo (GUE/NGL)", short: "La Sinistra", color: "#991b1b", seats2024: 46, eu26Seats: 44, order: 1 },
+      { id: "VERDI", name: "Verdi/Alleanza Libera Europea", short: "Verdi/ALE", color: "#16a34a", seats2024: 53, eu26Seats: 44, order: 2 },
+      { id: "SD", name: "Alleanza Progressista di Socialisti e Democratici", short: "S&D", color: "#dc2626", seats2024: 136, eu26Seats: 115, order: 3 },
+      { id: "RENEW", name: "Renew Europe Group", short: "Renew Europe", color: "#eab308", seats2024: 77, eu26Seats: 72, order: 4 },
+      { id: "PPE", name: "Partito Popolare Europeo (Democratici Cristiani)", short: "PPE", color: "#0284c7", seats2024: 188, eu26Seats: 175, order: 5 },
+      { id: "ECR", name: "Conservatori e Riformisti Europei", short: "ECR", color: "#0f4c81", seats2024: 78, eu26Seats: 58, order: 6 },
       { id: "PFE", name: "Patrioti per l'Europa", short: "PfE", color: "#1e3a8a", seats2024: 84, eu26Seats: 94, order: 7 },
       { id: "ESN", name: "Europa delle Nazioni Sovrane", short: "ESN", color: "#334155", seats2024: 25, eu26Seats: 30, order: 8 },
-      { id: "NI", name: "Non Iscritti / Altri", short: "NI / Altri", color: "#94a3b8", seats2024: 33, eu26Seats: 12, order: 9 }
+      { id: "NI", name: "Non iscritti", short: "Non iscritti", color: "#94a3b8", seats2024: 33, eu26Seats: 12, order: 9 }
     ];
 
     const ITALY_PARTIES_CONFIG = [
       { csvKey: "Fratelli d'Italia", display: "Fratelli d'Italia", short: "FdI", euGroup: "ECR", color: "#0b3c5d", logo: "fdi.png", seats2024: 24 },
       { csvKey: "Partito Democratico", display: "Partito Democratico", short: "PD", euGroup: "SD", color: "#dc2626", logo: "pd.png", seats2024: 21 },
       { csvKey: "Movimento 5 Stelle", display: "Movimento 5 Stelle", short: "M5S", euGroup: "LEFT", color: "#d97706", logo: "m5s.png", seats2024: 8 },
-      { csvKey: "Forza Italia", display: "Forza Italia - NM", short: "FI", euGroup: "PPE", color: "#0284c7", logo: "fi.png", seats2024: 9 },
+      { csvKey: "Forza Italia", display: "Forza Italia - Noi Moderati", short: "FI", euGroup: "PPE", color: "#0284c7", logo: "fi.png", seats2024: 9 },
       { csvKey: "Lega", display: "Lega", short: "Lega", euGroup: "PFE", color: "#15803d", logo: "lega.png", seats2024: 8 },
-      { csvKey: "Alleanza Verdi-Sinistra", display: "Alleanza Verdi-Sinistra", short: "AVS", euGroup: "VERDI", color: "#059669", logo: "avs.png", seats2024: 6 },
+      { csvKey: "Alleanza Verdi-Sinistra", display: "Alleanza Verdi e Sinistra", short: "AVS", euGroup: "VERDI", color: "#059669", logo: "avs.png", seats2024: 6 },
       { csvKey: "Futuro Nazionale", display: "Futuro Nazionale", short: "FN", euGroup: "ESN", color: "#1e293b", logo: "fn.png", seats2024: 0 },
       { csvKey: "Azione", display: "Azione", short: "Azione", euGroup: "RENEW", color: "#6d28d9", logo: "azione.png", seats2024: 0 },
       { csvKey: "Italia Viva", display: "Italia Viva", short: "IV", euGroup: "RENEW", color: "#db2777", logo: "iv.png", seats2024: 0 },
@@ -259,9 +260,8 @@
       }
     }
 
-    // Funzione intelligente: permette di incollare i 9 totali UE da Europe Elects (720 seggi) e sottrae da solo i 76 italiani
     function pasteTotalEu720() {
-      const input = prompt("Incolla i 9 totali UE (720 seggi) separati da virgola nell'ordine:\nPPE, S&D, PfE, ECR, Renew, Verdi, Sinistra, ESN, NI\n(Es: 185, 135, 102, 81, 75, 50, 52, 32, 8)");
+      const input = prompt("Incolla i 9 totali UE (720 seggi) separati da virgola nell'ordine:\nPPE, S&D, PfE, ECR, Renew Europe, Verdi/ALE, La Sinistra, ESN, Non iscritti\n(Es: 185, 135, 102, 81, 75, 50, 52, 32, 8)");
       if (!input) return;
       const nums = input.split(/[,;\s]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
       if (nums.length < 9) {
@@ -518,11 +518,10 @@
       updateAll();
     }
 
-    // Genera l'emiciclo parlamentare SVG realistico a mezzaluna (720 seggi)
     function buildHemicycleSvg(orderedGroups, totalSeats) {
       const cx = 260, cy = 245;
       const radii = [105, 121, 137, 153, 169, 185, 201, 217];
-      const seatsPerRow = [54, 64, 74, 84, 94, 104, 118, 128]; // Somma = 720
+      const seatsPerRow = [54, 64, 74, 84, 94, 104, 118, 128];
       let dots = [];
 
       for (let r = 0; r < radii.length; r++) {
@@ -536,7 +535,6 @@
         }
       }
 
-      // Ordina i seggi da sinistra (angle PI) a destra (angle 0)
       dots.sort((a, b) => b.angle - a.angle);
 
       let seatColors = [];
@@ -577,7 +575,6 @@
         return { ...g, itSeats, totalSeats, diff2024 };
       });
 
-      // Ordinato per emiciclo (sinistra -> destra) e per classifica (seggi decrescenti)
       const hemicycleOrdered = [...computedAll].sort((a, b) => a.order - b.order);
       const rankedGroups = [...computedAll].sort((a, b) => b.totalSeats - a.totalSeats);
 
@@ -603,14 +600,12 @@
 
       const hemicycleSvg = buildHemicycleSvg(hemicycleOrdered, sumTotal720);
 
-      // Legenda rapida sotto l'emiciclo
       const legendHtml = hemicycleOrdered.map(g => `
         <span style="display:inline-flex; align-items:center; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:999px; padding:3px 9px; font-size:11px; font-weight:800; color:#0f172a;">
           <span style="width:9px; height:9px; border-radius:50%; background:${g.color};"></span>
           ${g.short} <span style="color:${g.color};">${g.totalSeats}</span>
         </span>`).join("");
 
-      // Card Gruppi Europei
       const euCardsHtml = rankedGroups.map(g => {
         let diffBg = '#f1f5f9', diffColor = '#475569', diffTxt = '= 0 vs 2024';
         if (g.diff2024 > 0) {
@@ -642,7 +637,6 @@
     </div>`;
       }).join("");
 
-      // Box Delegazione Italiana (76 Seggi)
       const italyActive = italyDelegation.filter(p => p.seats > 0 || p.pct >= 2.5);
       const italyRowsHtml = italyActive.map(p => {
         const diffIt = p.seats - p.seats2024;
@@ -779,7 +773,7 @@ ${coverHtml}
   <div style="box-sizing:border-box; background:#f8fafc; border-left:4px solid #003399; padding:16px; border-radius:0 12px 12px 0; margin:20px 0; font-size:14px; color:#334155; line-height:1.6;">
     <p style="margin:0 0 8px 0; font-weight:800; color:#0f172a;">Sintesi degli equilibri europei (${dateVal}):</p>
     <p style="margin:0 0 8px 0;">
-      In base alla proiezione elaborata da <strong>brunorachiele.it</strong>, il <strong>${topEu1.name} (${topEu1.short})</strong> guida l'Eurocamera con <strong>${topEu1.totalSeats} seggi</strong>, seguito dai <strong>${topEu2.name} (${topEu2.short})</strong> a <strong>${topEu2.totalSeats}</strong> e da <strong>${topEu3.name} (${topEu3.short})</strong> a quota <strong>${topEu3.totalSeats} seggi</strong>. In Italia, <strong>${topIt1.nome}</strong> porterebbe a Bruxelles <strong>${topIt1.seats} eurodeputati</strong> con il ${topIt1.pct.toFixed(2).replace('.', ',')}% della Supermedia.
+      In base alla proiezione elaborata da <strong>brunorachiele.it</strong>, il gruppo <strong>${topEu1.name} (${topEu1.short})</strong> guida l'Eurocamera con <strong>${topEu1.totalSeats} seggi</strong>, seguito da <strong>${topEu2.name} (${topEu2.short})</strong> a <strong>${topEu2.totalSeats}</strong> e da <strong>${topEu3.name} (${topEu3.short})</strong> a quota <strong>${topEu3.totalSeats} seggi</strong>. In Italia, <strong>${topIt1.nome}</strong> porterebbe a Bruxelles <strong>${topIt1.seats} eurodeputati</strong> con il ${topIt1.pct.toFixed(2).replace('.', ',')}% della Supermedia.
     </p>
     <p style="margin:0;">${euNote}</p>
   </div>
@@ -817,7 +811,9 @@ ${coverHtml}
       navigator.clipboard.writeText(codeArea.value);
       alert("Codice HTML copiato negli appunti!");
     }
-async function loadEuJson() {
+
+    async function loadEuJson() {
+      const ueStatus = document.getElementById("ue-status");
       try {
         const res = await fetch("./ue.json?t=" + Date.now());
         if (!res.ok) return;
@@ -828,6 +824,10 @@ async function loadEuJson() {
               g.eu26Seats = data.eu26_644[g.id];
             }
           });
+          if (ueStatus) {
+            ueStatus.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Dati UE (${data.updated_at || 'aggiornati'})`;
+            ueStatus.className = "text-emerald-400 font-semibold";
+          }
           renderQuickEuInputs();
           renderEditors();
           updateAll();
