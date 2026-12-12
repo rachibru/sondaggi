@@ -140,18 +140,18 @@
         <hr class="border-slate-700">
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">Link 1 (Titolo / URL)</label>
-          <input type="text" id="link1-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link1-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <input type="text" id="link1-title" value="Supermedia sondaggi politici: tutti gli ultimi dati" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link1-url" value="https://www.brunorachiele.it/search/label/Supermedia" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
         </div>
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">Link 2 (Titolo / URL)</label>
-          <input type="text" id="link2-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link2-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <input type="text" id="link2-title" value="Archivio Storico Sondaggi Politici (2022-2026)" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link2-url" value="https://archiviosupermedie.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
         </div>
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">Link 3 (Titolo / URL)</label>
-          <input type="text" id="link3-title" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link3-url" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <input type="text" id="link3-title" value="Speciale Elezioni Politiche 2027: proiezioni e scenari" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link3-url" value="https://www.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
         </div>
       </div>
 
@@ -166,7 +166,7 @@
 
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
           <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
-            <h2 class="text-base font-bold text-emerald-400">Delegazione Italiana (76 Seggi calcolati con soglia 4%)</h2>
+            <h2 class="text-base font-bold text-emerald-400">Delegazione Italiana (76 Seggi — Percentuali modificabili)</h2>
             <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="italy-seats-count">76 seggi</span>
           </div>
           <div id="italy-delegation-list" class="space-y-2"></div>
@@ -180,7 +180,10 @@
     const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
     const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
 
-    // Configurazione Gruppi Parlamento Europeo (Totale 720 seggi; 2024 = composizione iniziale VIII/X legislatura)
+    // Fallback CSV di sicurezza se il browser blocca CORS o se si lavora offline
+    const FALLBACK_CSV = `data,data_it,Fratelli d'Italia,Partito Democratico,Movimento 5 Stelle,Forza Italia,Lega,Alleanza Verdi-Sinistra,Futuro Nazionale,Azione,Italia Viva,+Europa,Noi Moderati
+2026-12-12,12/12/2026,29.60,22.40,11.80,9.10,8.40,6.30,2.10,3.10,2.40,1.90,1.10`;
+
     let euGroups = [
       { id: "PPE", name: "Partito Popolare Europeo", short: "PPE", color: "#0284c7", seats2024: 188, eu26Seats: 175 },
       { id: "SD", name: "Socialisti e Democratici", short: "S&D", color: "#dc2626", seats2024: 136, eu26Seats: 115 },
@@ -193,7 +196,6 @@
       { id: "NI", name: "Non Iscritti / Altri", short: "NI / Altri", color: "#64748b", seats2024: 33, eu26Seats: 12 }
     ];
 
-    // Mappatura partiti italiani dal CSV ai Gruppi Europei (con seggi reali vinti nel 2024 per confronto)
     const ITALY_PARTIES_CONFIG = [
       { csvKey: "Fratelli d'Italia", display: "Fratelli d'Italia", short: "FdI", euGroup: "ECR", color: "#0b3c5d", logo: "fdi.png", seats2024: 24 },
       { csvKey: "Partito Democratico", display: "Partito Democratico", short: "PD", euGroup: "SD", color: "#dc2626", logo: "pd.png", seats2024: 21 },
@@ -237,7 +239,6 @@
       }
     }
 
-    // Calcolo dei 76 seggi italiani con legge elettorale europea (soglia 4% + quozienti naturali Hare-Niemeyer)
     function allocateItalianEuSeats(parties) {
       const TOTAL_ITALY_SEATS = 76;
       const eligible = parties.filter(p => p.pct >= 4.0);
@@ -265,43 +266,78 @@
       }
     }
 
+    // Fetch con fallback automatico anti-CORS (diretto -> allorigins -> codetabs)
+    async function fetchCsvWithFallback() {
+      const target = CSV_URL + "?t=" + Date.now();
+      const endpoints = [
+        { url: target, mode: "direct" },
+        { url: "https://api.allorigins.win/get?url=" + encodeURIComponent(target), mode: "allorigins" },
+        { url: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target), mode: "direct" }
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(ep.url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+
+          if (ep.mode === "allorigins") {
+            const json = await res.json();
+            if (json && json.contents && json.contents.includes("Fratelli")) return { text: json.contents, source: "proxy" };
+          } else {
+            const txt = await res.text();
+            if (txt && txt.includes("Fratelli")) return { text: txt, source: ep.url === target ? "direct" : "proxy" };
+          }
+        } catch (err) {
+          // Passa al livello successivo
+        }
+      }
+      return { text: FALLBACK_CSV, source: "fallback" };
+    }
+
+    function parseCsvText(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const sep = lines[0].includes(";") ? ";" : ",";
+      const headers = lines[0].split(sep).map(h => h.trim().replace(/^"|"$/g, ""));
+
+      return lines.slice(1).map(l => {
+        const cols = l.split(sep);
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (cols[i] || "").trim().replace(/^"|"$/g, ""));
+        return obj;
+      }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+        .sort((a, b) => a.data.localeCompare(b.data));
+    }
+
     async function loadCsvArchive() {
       const statusEl = document.getElementById("csv-status");
       statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura CSV in corso...`;
       statusEl.className = "text-amber-400 font-semibold";
 
-      try {
-        const res = await fetch(CSV_URL + "?t=" + Date.now());
-        const text = await res.text();
-        const lines = text.trim().split(/\r?\n/);
-        const headers = lines[0].split(",").map(h => h.trim());
+      const result = await fetchCsvWithFallback();
+      csvRows = parseCsvText(result.text);
 
-        csvRows = lines.slice(1).map(l => {
-          const cols = l.split(",");
-          const obj = {};
-          headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
-          return obj;
-        }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
-          .sort((a, b) => a.data.localeCompare(b.data));
+      const select = document.getElementById("week-select");
+      select.innerHTML = "";
+      csvRows.slice(-20).reverse().forEach((r, revIdx) => {
+        const realIndex = csvRows.length - 1 - revIdx;
+        const opt = document.createElement("option");
+        opt.value = realIndex;
+        opt.textContent = `Supermedia del ${r.data_it}` + (revIdx === 0 ? " (Ultima)" : "");
+        select.appendChild(opt);
+      });
 
-        const select = document.getElementById("week-select");
-        select.innerHTML = "";
-        csvRows.slice(-20).reverse().forEach((r, revIdx) => {
-          const realIndex = csvRows.length - 1 - revIdx;
-          const opt = document.createElement("option");
-          opt.value = realIndex;
-          opt.textContent = `Supermedia del ${r.data_it}` + (revIdx === 0 ? " (Ultima)" : "");
-          select.appendChild(opt);
-        });
-
-        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Supermedia Italia sincronizzata (${csvRows.length} rilevazioni)`;
+      if (result.source === "fallback") {
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Modalità locale attiva (modifica % in Dati UE/Italia)`;
+        statusEl.className = "text-amber-300 font-semibold";
+      } else {
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Supermedia Italia sincronizzata (${csvRows.length} settimane)`;
         statusEl.className = "text-emerald-400 font-semibold";
-
-        loadSelectedWeek();
-      } catch (e) {
-        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Errore caricamento CSV`;
-        statusEl.className = "text-red-400 font-semibold";
       }
+
+      loadSelectedWeek();
     }
 
     function loadSelectedWeek() {
@@ -309,10 +345,10 @@
       if (isNaN(idx) || !csvRows[idx]) return;
 
       const curr = csvRows[idx];
-      const [dd, mm, yyyy] = curr.data_it.split("/");
-      const nomeMese = MESI_MAP[mm] || "";
+      const [dd, mm, yyyy] = (curr.data_it || "12/12/2026").split("/");
+      const nomeMese = MESI_MAP[mm] || "Dicembre";
       document.getElementById("input-date").value = `${nomeMese} ${yyyy}`;
-      document.getElementById("input-date-short").value = curr.data_it;
+      document.getElementById("input-date-short").value = curr.data_it || "12/12/2026";
 
       italyDelegation = [];
       ITALY_PARTIES_CONFIG.forEach(cfg => {
@@ -388,10 +424,14 @@
       itList.innerHTML = italyDelegation.map((p, idx) => `
         <div class="bg-slate-900 p-2 rounded-lg border border-slate-700 grid grid-cols-12 gap-2 items-center text-xs">
           <div class="col-span-5 flex items-center gap-2">
-            <img src="${p.img}" class="w-5 h-5 rounded-full bg-white object-contain p-0.5">
+            <img src="${p.img}" class="w-5 h-5 rounded-full bg-white object-contain p-0.5" onerror="this.style.display='none'">
             <span class="font-bold text-white truncate">${p.nome}</span>
           </div>
-          <div class="col-span-2 text-center text-blue-400 font-bold">${p.pct.toFixed(2).replace('.', ',')}%</div>
+          <div class="col-span-2">
+            <input type="number" step="0.1" value="${p.pct}"
+              oninput="italyDelegation[${idx}].pct=parseFloat(this.value)||0; allocateItalianEuSeats(italyDelegation); renderEditors(); updateAll();"
+              class="w-full bg-slate-800 text-blue-400 font-bold text-center rounded border border-slate-600 py-0.5">
+          </div>
           <div class="col-span-3">
             <select onchange="italyDelegation[${idx}].euGroup=this.value; renderEditors(); updateAll();" class="w-full bg-slate-800 text-slate-200 rounded border border-slate-600 px-1.5 py-0.5 text-[11px]">
               ${euGroups.map(g => `<option value="${g.id}" ${p.euGroup === g.id ? 'selected' : ''}>${g.short}</option>`).join("")}
@@ -413,6 +453,10 @@
       const script = document.createElement("script");
       script.id = "blogger-feed-script";
       script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+      script.onerror = function() {
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Link standard attivi`;
+        statusEl.className = "text-slate-400 font-semibold";
+      };
       document.body.appendChild(script);
     }
 
@@ -468,7 +512,6 @@
       const coverUrl = document.getElementById('input-cover-url').value.trim();
       const euNote = document.getElementById('input-eu-note').value.trim();
 
-      // Calcolo seggi totali per gruppo europeo (26 Paesi + Italia da CSV)
       const computedGroups = euGroups.map(g => {
         const itSeats = italyDelegation.filter(p => p.euGroup === g.id).reduce((sum, p) => sum + p.seats, 0);
         const totalSeats = g.eu26Seats + itSeats;
@@ -491,19 +534,16 @@
         ? "text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold"
         : "text-[11px] bg-amber-600 text-white px-2.5 py-0.5 rounded-full font-bold";
 
-      // Calcolo maggioranze chiave (Maggioranza Ursula: PPE + S&D + Renew | Destre: PPE + ECR + PfE + ESN)
       const getSeats = id => (computedGroups.find(g => g.id === id) || { totalSeats: 0 }).totalSeats;
       const majUrsula = getSeats("PPE") + getSeats("SD") + getSeats("RENEW");
       const majUrsulaVerdi = majUrsula + getSeats("VERDI");
       const majDestra = getSeats("PPE") + getSeats("ECR") + getSeats("PFE") + getSeats("ESN");
 
-      // Barra impilata 720 seggi
       const stackedBarHtml = computedGroups.map(g => {
         const wPct = ((g.totalSeats / 720) * 100).toFixed(2);
         return `<div title="${g.short}: ${g.totalSeats} seggi" style="width:${wPct}%; height:100%; background:${g.color}; border-right:1px solid rgba(255,255,255,0.35);"></div>`;
       }).join("");
 
-      // Card Gruppi Europei
       const euCardsHtml = computedGroups.map(g => {
         let diffBg = '#f1f5f9', diffColor = '#475569', diffTxt = '= 0 vs 2024';
         if (g.diff2024 > 0) {
@@ -535,7 +575,6 @@
     </div>`;
       }).join("");
 
-      // Box Delegazione Italiana (76 seggi da Supermedia)
       const italyActive = italyDelegation.filter(p => p.seats > 0 || p.pct >= 3.0);
       const italyRowsHtml = italyActive.map(p => {
         const diffIt = p.seats - p.seats2024;
