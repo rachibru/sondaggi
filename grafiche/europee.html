@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Generatore Sondaggi Europei 720 Seggi (Integrato con Supermedia CSV) - Bruno Rachiele</title>
+  <title>Generatore Sondaggi Europei Pro (Emiciclo SVG + Supermedia CSV) - Bruno Rachiele</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -12,162 +12,159 @@
     body { font-family: 'Inter', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen pb-12">
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-12">
 
   <!-- HEADER -->
-  <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row justify-between items-center gap-3">
       <div class="flex items-center gap-3">
-        <div class="bg-indigo-600 p-2.5 rounded-xl text-white">
-          <i class="fa-solid fa-earth-europe text-xl"></i>
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-2.5 rounded-xl text-white shadow-lg">
+          <i class="fa-solid fa-landmark-dome text-xl"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-tight">Generatore Sondaggi Europei (720 Seggi UE + Supermedia Italia)</h1>
-          <p class="text-xs text-slate-400">Calcolo automatico 76 seggi italiani dal CSV &bull; Proiezione Eurocamera &bull; Feed Blogger</p>
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">EuroBarometro 720 &bull; Emiciclo &amp; Supermedia Automatica</h1>
+          <p class="text-xs text-slate-400">Emiciclo SVG 720 seggi &bull; Calcolo automatico 76 seggi Italia &bull; Pronto per Blogger</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <select id="week-select" onchange="loadSelectedWeek()" class="bg-slate-950 text-white border border-slate-600 rounded-lg px-3 py-2 text-xs font-bold"></select>
-        <button onclick="reloadAllData()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-lg text-xs font-bold" title="Ricarica CSV e Feed">
-          <i class="fa-solid fa-rotate"></i> Aggiorna
+        <select id="week-select" onchange="loadSelectedWeek()" class="bg-slate-950 text-white border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold"></select>
+        <button onclick="reloadAllData()" class="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
+          <i class="fa-solid fa-rotate mr-1"></i> Sincronizza
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 mt-6">
+  <main class="max-w-7xl mx-auto px-4 mt-5">
 
     <!-- BARRA STATO -->
-    <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 mb-6 flex flex-wrap justify-between items-center gap-3">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 mb-5 flex flex-wrap justify-between items-center gap-3">
       <div class="flex flex-wrap items-center gap-4 text-xs">
-        <span id="csv-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Connessione all'archivio CSV...</span>
-        <span id="feed-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Caricamento feed blog...</span>
+        <span id="csv-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Sincronizzazione Supermedia...</span>
+        <span id="feed-status" class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura feed blog...</span>
       </div>
-      <div class="flex bg-slate-900 p-1 rounded-lg text-xs">
-        <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-3 py-1.5 rounded-md font-bold text-white bg-indigo-600 shadow">
-          <i class="fa-solid fa-eye mr-1"></i> Anteprima &amp; Codice HTML
+      <div class="flex bg-slate-950 p-1 rounded-lg text-xs border border-slate-800">
+        <button id="tab-btn-preview" onclick="switchTab('preview')" class="px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Anteprima Grafica &amp; HTML
         </button>
-        <button id="tab-btn-editor" onclick="switchTab('editor')" class="px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white">
-          <i class="fa-solid fa-sliders mr-1"></i> Dati UE, Italia &amp; Link
+        <button id="tab-btn-editor" onclick="switchTab('editor')" class="px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white">
+          <i class="fa-solid fa-sliders mr-1"></i> Aggiorna Dati UE &amp; Testi
         </button>
       </div>
     </div>
 
-    <!-- VISTA PRINCIPALE: ANTEPRIMA + CODICE + TITOLO -->
+    <!-- VISTA PRINCIPALE -->
     <div id="view-preview" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- ANTEPRIMA REALE -->
-      <div class="lg:col-span-7 space-y-4">
-        <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-700 flex justify-between items-center">
-          <h2 class="font-bold text-white text-sm">Anteprima Post Blogger (Mobile-First)</h2>
-          <span id="total-seats-badge" class="text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold">Totale: 720 / 720 seggi</span>
+      <div class="lg:col-span-7 space-y-3">
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 flex justify-between items-center">
+          <h2 class="font-bold text-white text-sm flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Anteprima Post Blogger (Mobile &amp; Desktop)
+          </h2>
+          <span id="total-seats-badge" class="text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold">720 / 720 seggi</span>
         </div>
-        <div id="captureArea" class="bg-white text-slate-800 p-5 rounded-xl shadow-2xl max-w-[800px] mx-auto"></div>
+        <div id="captureArea" class="bg-white text-slate-800 p-4 sm:p-6 rounded-2xl shadow-2xl max-w-[800px] mx-auto"></div>
       </div>
 
-      <!-- COLONNA DESTRA: CONTROLLI RAPIDI UE, TITOLO, FEED E HTML -->
+      <!-- COLONNA DESTRA -->
       <div class="lg:col-span-5 space-y-4">
 
-        <!-- INSERIMENTO RAPIDO SEGGI RESTANTI 26 PAESI UE -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2.5">
+        <!-- TITOLO SEO -->
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-indigo-400 text-xs uppercase">1. Seggi Altri 26 Paesi UE (Totale 644 seggi)</h2>
-            <span id="eu26-counter" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-300">644 / 644</span>
+            <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">1. Titolo SEO Pronto</h2>
+            <button onclick="copyTitle()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-copy"></i> Copia Titolo
+            </button>
+          </div>
+          <input type="text" id="output-title" readonly class="w-full bg-slate-950 text-white font-semibold text-xs p-2.5 rounded-lg border border-slate-800 focus:outline-none">
+        </div>
+
+        <!-- AGGIORNAMENTO RAPIDO 26 PAESI UE -->
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">2. Proiezione 26 Paesi UE (644 Seggi)</h2>
+            <span id="eu26-counter" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">644 / 644</span>
           </div>
           <p class="text-[11px] text-slate-400 leading-snug">
-            Inserisci i seggi degli altri 26 Paesi (da <em>Europe Elects</em> o <em>PolitPro</em> sottraendo l'Italia): i <strong>76 seggi italiani</strong> vengono sommati in automatico dalla tua Supermedia CSV!
+            I <strong>76 seggi italiani</strong> sono già calcolati in automatico dal tuo CSV. Qui puoi ritoccare i seggi degli altri 26 Paesi (oppure <button onclick="pasteTotalEu720()" class="text-blue-400 underline font-bold hover:text-blue-300">incollare il totale 720 di Europe Elects</button> e il tool sottrae da solo l'Italia):
           </p>
           <div id="quick-eu-inputs" class="grid grid-cols-3 gap-2 pt-1"></div>
         </div>
 
-        <!-- BOX TITOLO SEO -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-          <div class="flex justify-between items-center">
-            <h2 class="font-bold text-indigo-400 text-xs uppercase">2. Titolo SEO Pronto per Blogger</h2>
-            <button onclick="copyTitle()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-copy"></i> Copia Titolo
-            </button>
-          </div>
-          <input type="text" id="output-title" readonly class="w-full bg-slate-950 text-white font-semibold text-xs p-2.5 rounded-lg border border-slate-700 focus:outline-none">
+        <!-- ARTICOLI CONSIGLIATI -->
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">3. Articoli Consigliati (Dal Feed)</h2>
+          <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-slate-200"></select>
+          <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-slate-200"></select>
+          <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-slate-200"></select>
         </div>
 
-        <!-- SELEZIONE RAPIDA 3 ARTICOLI DAL FEED -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2.5">
-          <h2 class="font-bold text-indigo-400 text-xs uppercase">3. Articoli Consigliati (Dal Feed del Blog)</h2>
-          <select id="feed-select-1" onchange="applyFeedSelection(1)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-          <select id="feed-select-2" onchange="applyFeedSelection(2)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-          <select id="feed-select-3" onchange="applyFeedSelection(3)" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-600 rounded text-xs text-slate-200"></select>
-        </div>
-
-        <!-- BOX CODICE HTML -->
-        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+        <!-- CODICE HTML -->
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-emerald-400 text-xs uppercase">4. Codice HTML Finale (Vista HTML Blogger)</h2>
-            <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-copy"></i> Copia Codice HTML
+            <h2 class="font-bold text-emerald-400 text-xs uppercase tracking-wider">4. Codice HTML Finale per Blogger</h2>
+            <button onclick="copyGeneratedCode()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-copy"></i> Copia HTML
             </button>
           </div>
           <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
-            <textarea id="output-code" readonly rows="16" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+            <textarea id="output-code" readonly rows="14" class="w-full bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
           </div>
         </div>
 
       </div>
     </div>
 
-    <!-- VISTA SECONDARIA: PERSONALIZZAZIONE COMPLETA -->
+    <!-- VISTA SECONDARIA -->
     <div id="view-editor" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-5 bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
-        <h2 class="text-base font-bold text-indigo-400 border-b border-slate-700 pb-2">Date, Copertina &amp; Analisi Mensile</h2>
+      <div class="lg:col-span-5 bg-slate-900 p-5 rounded-xl border border-slate-800 space-y-3">
+        <h2 class="text-base font-bold text-blue-400 border-b border-slate-800 pb-2">Impostazioni Editoriali &amp; Commento</h2>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Mese / Data Estesa</label>
-            <input type="text" id="input-date" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+            <label class="block text-[11px] text-slate-400 mb-1">Mese / Anno</label>
+            <input type="text" id="input-date" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white">
           </div>
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Data Titolo (GG/MM/AAAA)</label>
-            <input type="text" id="input-date-short" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">
+            <label class="block text-[11px] text-slate-400 mb-1">Data Riferimento</label>
+            <input type="text" id="input-date-short" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white">
           </div>
         </div>
         <div>
-          <label class="block text-[11px] text-slate-400 mb-1">URL Immagine Copertina (su static.brunorachiele.it)</label>
-          <input type="text" id="input-cover-url" value="https://static.brunorachiele.it/sondaggi_europei_2027.png" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-300">
+          <label class="block text-[11px] text-slate-400 mb-1">URL Immagine Copertina (lascia vuoto per nasconderla)</label>
+          <input type="text" id="input-cover-url" value="https://static.brunorachiele.it/sondaggi_europei_2027.png" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-slate-300">
         </div>
         <div>
-          <label class="block text-[11px] text-slate-400 mb-1">Nota sui movimenti chiave in Europa (Francia, Germania, Spagna...)</label>
-          <textarea id="input-eu-note" rows="3" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white">In Europa pesa l'avanzata delle forze conservatrici e sovraniste nei principali Paesi continentali, mentre la maggioranza popolare-socialista resta sopra la soglia critica dei 361 seggi anche grazie al contributo della delegazione italiana.</textarea>
+          <label class="block text-[11px] text-slate-400 mb-1">Analisi politica mensile</label>
+          <textarea id="input-eu-note" rows="3" oninput="updateAll()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white">In Europa pesa la crescita delle destre conservatrici e sovraniste nei principali Paesi continentali, mentre la coalizione popolare-socialista-liberale resta sopra la soglia dei 361 seggi anche grazie al peso della delegazione italiana.</textarea>
         </div>
-        <hr class="border-slate-700">
+        <hr class="border-slate-800">
         <div>
-          <label class="block text-[11px] text-slate-400 mb-1">Link 1 (Titolo / URL)</label>
-          <input type="text" id="link1-title" value="Supermedia sondaggi politici: tutti gli ultimi dati" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link1-url" value="https://www.brunorachiele.it/search/label/Supermedia" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-        </div>
-        <div>
-          <label class="block text-[11px] text-slate-400 mb-1">Link 2 (Titolo / URL)</label>
-          <input type="text" id="link2-title" value="Archivio Storico Sondaggi Politici (2022-2026)" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link2-url" value="https://archiviosupermedie.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
-        </div>
-        <div>
-          <label class="block text-[11px] text-slate-400 mb-1">Link 3 (Titolo / URL)</label>
-          <input type="text" id="link3-title" value="Speciale Elezioni Politiche 2027: proiezioni e scenari" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white mb-1">
-          <input type="text" id="link3-url" value="https://www.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-slate-400">
+          <label class="block text-[11px] text-slate-400 mb-1">Link Consigliati (1, 2, 3)</label>
+          <input type="text" id="link1-title" value="Supermedia sondaggi politici: tutti gli ultimi dati" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link1-url" value="https://www.brunorachiele.it/search/label/Supermedia" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-slate-400 mb-2">
+          <input type="text" id="link2-title" value="Archivio Storico Sondaggi Politici (2022-2026)" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link2-url" value="https://archiviosupermedie.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-slate-400 mb-2">
+          <input type="text" id="link3-title" value="Speciale Elezioni Politiche 2027: scenari e proiezioni" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs text-white mb-1">
+          <input type="text" id="link3-url" value="https://www.brunorachiele.it/" oninput="updateAll()" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-slate-400">
         </div>
       </div>
 
       <div class="lg:col-span-7 space-y-4">
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
-          <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
-            <h2 class="text-base font-bold text-indigo-400">Gruppi Eurocamera (26 Paesi UE + Riferimento Elezioni 2024)</h2>
-            <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium">9 Gruppi PE</span>
+        <div class="bg-slate-900 p-5 rounded-xl border border-slate-800">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+            <h2 class="text-base font-bold text-blue-400">Dettaglio Gruppi Europei (26 Paesi + Italia + 2024)</h2>
+            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-medium">9 Gruppi PE</span>
           </div>
           <div id="eu-groups-editor-list" class="space-y-2"></div>
         </div>
 
-        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
-          <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
-            <h2 class="text-base font-bold text-emerald-400">Delegazione Italiana (76 Seggi — Percentuali modificabili)</h2>
-            <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="italy-seats-count">76 seggi</span>
+        <div class="bg-slate-900 p-5 rounded-xl border border-slate-800">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+            <h2 class="text-base font-bold text-emerald-400">Delegazione Italiana (76 Seggi)</h2>
+            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-medium" id="italy-seats-count">76 seggi</span>
           </div>
           <div id="italy-delegation-list" class="space-y-2"></div>
         </div>
@@ -180,20 +177,20 @@
     const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
     const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
 
-    // Fallback CSV di sicurezza se il browser blocca CORS o se si lavora offline
     const FALLBACK_CSV = `data,data_it,Fratelli d'Italia,Partito Democratico,Movimento 5 Stelle,Forza Italia,Lega,Alleanza Verdi-Sinistra,Futuro Nazionale,Azione,Italia Viva,+Europa,Noi Moderati
 2026-12-12,12/12/2026,29.60,22.40,11.80,9.10,8.40,6.30,2.10,3.10,2.40,1.90,1.10`;
 
+    // Ordine ideologico sinistra -> destra per disegnare l'emiciclo parlamentare reale
     let euGroups = [
-      { id: "PPE", name: "Partito Popolare Europeo", short: "PPE", color: "#0284c7", seats2024: 188, eu26Seats: 175 },
-      { id: "SD", name: "Socialisti e Democratici", short: "S&D", color: "#dc2626", seats2024: 136, eu26Seats: 115 },
-      { id: "PFE", name: "Patrioti per l'Europa", short: "PfE", color: "#1e3a8a", seats2024: 84, eu26Seats: 94 },
-      { id: "ECR", name: "Conservatori e Riformisti", short: "ECR", color: "#0f4c81", seats2024: 78, eu26Seats: 58 },
-      { id: "RENEW", name: "Renew Europe", short: "Renew", color: "#eab308", seats2024: 77, eu26Seats: 72 },
-      { id: "VERDI", name: "Verdi / Alleanza Libera", short: "Verdi/ALE", color: "#16a34a", seats2024: 53, eu26Seats: 44 },
-      { id: "LEFT", name: "La Sinistra (The Left)", short: "Sinistra", color: "#991b1b", seats2024: 46, eu26Seats: 44 },
-      { id: "ESN", name: "Europa delle Nazioni Sovrane", short: "ESN", color: "#334155", seats2024: 25, eu26Seats: 30 },
-      { id: "NI", name: "Non Iscritti / Altri", short: "NI / Altri", color: "#64748b", seats2024: 33, eu26Seats: 12 }
+      { id: "LEFT", name: "La Sinistra (The Left)", short: "Sinistra", color: "#991b1b", seats2024: 46, eu26Seats: 44, order: 1 },
+      { id: "VERDI", name: "Verdi / Alleanza Libera", short: "Verdi/ALE", color: "#16a34a", seats2024: 53, eu26Seats: 44, order: 2 },
+      { id: "SD", name: "Socialisti e Democratici", short: "S&D", color: "#dc2626", seats2024: 136, eu26Seats: 115, order: 3 },
+      { id: "RENEW", name: "Renew Europe", short: "Renew", color: "#eab308", seats2024: 77, eu26Seats: 72, order: 4 },
+      { id: "PPE", name: "Partito Popolare Europeo", short: "PPE", color: "#0284c7", seats2024: 188, eu26Seats: 175, order: 5 },
+      { id: "ECR", name: "Conservatori e Riformisti", short: "ECR", color: "#0f4c81", seats2024: 78, eu26Seats: 58, order: 6 },
+      { id: "PFE", name: "Patrioti per l'Europa", short: "PfE", color: "#1e3a8a", seats2024: 84, eu26Seats: 94, order: 7 },
+      { id: "ESN", name: "Europa delle Nazioni Sovrane", short: "ESN", color: "#334155", seats2024: 25, eu26Seats: 30, order: 8 },
+      { id: "NI", name: "Non Iscritti / Altri", short: "NI / Altri", color: "#94a3b8", seats2024: 33, eu26Seats: 12, order: 9 }
     ];
 
     const ITALY_PARTIES_CONFIG = [
@@ -226,13 +223,13 @@
       const viewPreview = document.getElementById('view-preview');
 
       if (tab === 'editor') {
-        btnEditor.className = "px-3 py-1.5 rounded-md font-bold text-white bg-indigo-600 shadow";
-        btnPreview.className = "px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
+        btnEditor.className = "px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
+        btnPreview.className = "px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
         viewEditor.classList.remove('hidden');
         viewPreview.classList.add('hidden');
       } else {
-        btnPreview.className = "px-3 py-1.5 rounded-md font-bold text-white bg-indigo-600 shadow";
-        btnEditor.className = "px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
+        btnPreview.className = "px-3.5 py-1.5 rounded-md font-bold text-white bg-blue-600 shadow";
+        btnEditor.className = "px-3.5 py-1.5 rounded-md font-bold text-slate-400 hover:text-white";
         viewPreview.classList.remove('hidden');
         viewEditor.classList.add('hidden');
         updateAll();
@@ -244,11 +241,7 @@
       const eligible = parties.filter(p => p.pct >= 4.0);
       const sumEligiblePct = eligible.reduce((acc, p) => acc + p.pct, 0);
 
-      parties.forEach(p => {
-        p.seats = 0;
-        p.remainder = 0;
-      });
-
+      parties.forEach(p => { p.seats = 0; p.remainder = 0; });
       if (sumEligiblePct <= 0) return;
 
       let assigned = 0;
@@ -266,7 +259,28 @@
       }
     }
 
-    // Fetch con fallback automatico anti-CORS (diretto -> allorigins -> codetabs)
+    // Funzione intelligente: permette di incollare i 9 totali UE da Europe Elects (720 seggi) e sottrae da solo i 76 italiani
+    function pasteTotalEu720() {
+      const input = prompt("Incolla i 9 totali UE (720 seggi) separati da virgola nell'ordine:\nPPE, S&D, PfE, ECR, Renew, Verdi, Sinistra, ESN, NI\n(Es: 185, 135, 102, 81, 75, 50, 52, 32, 8)");
+      if (!input) return;
+      const nums = input.split(/[,;\s]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
+      if (nums.length < 9) {
+        alert("Inserisci tutti e 9 i valori separati da virgola.");
+        return;
+      }
+      const orderIds = ["PPE", "SD", "PFE", "ECR", "RENEW", "VERDI", "LEFT", "ESN", "NI"];
+      orderIds.forEach((id, i) => {
+        const g = euGroups.find(x => x.id === id);
+        if (g) {
+          const itSeats = italyDelegation.filter(p => p.euGroup === id).reduce((s, p) => s + p.seats, 0);
+          g.eu26Seats = Math.max(0, nums[i] - itSeats);
+        }
+      });
+      renderQuickEuInputs();
+      renderEditors();
+      updateAll();
+    }
+
     async function fetchCsvWithFallback() {
       const target = CSV_URL + "?t=" + Date.now();
       const endpoints = [
@@ -290,9 +304,7 @@
             const txt = await res.text();
             if (txt && txt.includes("Fratelli")) return { text: txt, source: ep.url === target ? "direct" : "proxy" };
           }
-        } catch (err) {
-          // Passa al livello successivo
-        }
+        } catch (err) {}
       }
       return { text: FALLBACK_CSV, source: "fallback" };
     }
@@ -313,7 +325,7 @@
 
     async function loadCsvArchive() {
       const statusEl = document.getElementById("csv-status");
-      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura CSV in corso...`;
+      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Sincronizzazione CSV...`;
       statusEl.className = "text-amber-400 font-semibold";
 
       const result = await fetchCsvWithFallback();
@@ -330,7 +342,7 @@
       });
 
       if (result.source === "fallback") {
-        statusEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Modalità locale attiva (modifica % in Dati UE/Italia)`;
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Dati base pronti (modifica % in Aggiorna Dati UE)`;
         statusEl.className = "text-amber-300 font-semibold";
       } else {
         statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Supermedia Italia sincronizzata (${csvRows.length} settimane)`;
@@ -378,17 +390,21 @@
 
     function renderQuickEuInputs() {
       const container = document.getElementById("quick-eu-inputs");
-      container.innerHTML = euGroups.map((g, idx) => `
-        <div class="bg-slate-900 border border-slate-700 rounded-lg p-1.5 flex items-center justify-between gap-1.5">
+      const displayOrder = ["PPE", "SD", "PFE", "ECR", "RENEW", "VERDI", "LEFT", "ESN", "NI"];
+      container.innerHTML = displayOrder.map(id => {
+        const idx = euGroups.findIndex(g => g.id === id);
+        const g = euGroups[idx];
+        return `
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-1.5 flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${g.color}"></span>
             <span class="text-[11px] font-extrabold text-slate-200 truncate">${g.short}</span>
           </div>
           <input type="number" min="0" max="644" value="${g.eu26Seats}"
             oninput="euGroups[${idx}].eu26Seats = parseInt(this.value)||0; renderEditors(); updateAll();"
-            class="w-12 bg-slate-950 border border-slate-600 rounded px-1 py-0.5 text-center text-xs font-bold text-white">
-        </div>
-      `).join("");
+            class="w-12 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-center text-xs font-bold text-white">
+        </div>`;
+      }).join("");
     }
 
     function renderEditors() {
@@ -397,24 +413,23 @@
         const itSeats = italyDelegation.filter(p => p.euGroup === g.id).reduce((s, p) => s + p.seats, 0);
         const tot = g.eu26Seats + itSeats;
         return `
-          <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-700 grid grid-cols-12 gap-2 items-center text-xs">
+          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center text-xs">
             <div class="col-span-5 flex items-center gap-2">
               <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:${g.color}"></span>
               <span class="font-bold text-white truncate">${g.short} - ${g.name}</span>
             </div>
             <div class="col-span-2 text-center">
               <span class="text-[10px] text-slate-400 block">2024</span>
-              <input type="number" value="${g.seats2024}" oninput="euGroups[${idx}].seats2024=parseInt(this.value)||0; updateAll();" class="w-full bg-slate-800 text-slate-300 text-center rounded border border-slate-600 py-0.5">
+              <input type="number" value="${g.seats2024}" oninput="euGroups[${idx}].seats2024=parseInt(this.value)||0; updateAll();" class="w-full bg-slate-900 text-slate-300 text-center rounded border border-slate-700 py-0.5">
             </div>
             <div class="col-span-2 text-center">
               <span class="text-[10px] text-slate-400 block">26 Paesi</span>
-              <input type="number" value="${g.eu26Seats}" oninput="euGroups[${idx}].eu26Seats=parseInt(this.value)||0; renderQuickEuInputs(); updateAll();" class="w-full bg-slate-800 text-indigo-300 font-bold text-center rounded border border-slate-600 py-0.5">
+              <input type="number" value="${g.eu26Seats}" oninput="euGroups[${idx}].eu26Seats=parseInt(this.value)||0; renderQuickEuInputs(); updateAll();" class="w-full bg-slate-900 text-blue-300 font-bold text-center rounded border border-slate-700 py-0.5">
             </div>
             <div class="col-span-3 text-right font-extrabold text-emerald-400">
               +${itSeats} IT = <span class="text-white">${tot}</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
 
       const itList = document.getElementById("italy-delegation-list");
@@ -422,7 +437,7 @@
       document.getElementById("italy-seats-count").innerText = `${totIt} / 76 seggi`;
 
       itList.innerHTML = italyDelegation.map((p, idx) => `
-        <div class="bg-slate-900 p-2 rounded-lg border border-slate-700 grid grid-cols-12 gap-2 items-center text-xs">
+        <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center text-xs">
           <div class="col-span-5 flex items-center gap-2">
             <img src="${p.img}" class="w-5 h-5 rounded-full bg-white object-contain p-0.5" onerror="this.style.display='none'">
             <span class="font-bold text-white truncate">${p.nome}</span>
@@ -430,16 +445,15 @@
           <div class="col-span-2">
             <input type="number" step="0.1" value="${p.pct}"
               oninput="italyDelegation[${idx}].pct=parseFloat(this.value)||0; allocateItalianEuSeats(italyDelegation); renderEditors(); updateAll();"
-              class="w-full bg-slate-800 text-blue-400 font-bold text-center rounded border border-slate-600 py-0.5">
+              class="w-full bg-slate-900 text-blue-400 font-bold text-center rounded border border-slate-700 py-0.5">
           </div>
           <div class="col-span-3">
-            <select onchange="italyDelegation[${idx}].euGroup=this.value; renderEditors(); updateAll();" class="w-full bg-slate-800 text-slate-200 rounded border border-slate-600 px-1.5 py-0.5 text-[11px]">
+            <select onchange="italyDelegation[${idx}].euGroup=this.value; renderEditors(); updateAll();" class="w-full bg-slate-900 text-slate-200 rounded border border-slate-700 px-1.5 py-0.5 text-[11px]">
               ${euGroups.map(g => `<option value="${g.id}" ${p.euGroup === g.id ? 'selected' : ''}>${g.short}</option>`).join("")}
             </select>
           </div>
           <div class="col-span-2 text-right font-black text-emerald-400">${p.seats} seggi</div>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
     function loadBlogFeed() {
@@ -504,6 +518,50 @@
       updateAll();
     }
 
+    // Genera l'emiciclo parlamentare SVG realistico a mezzaluna (720 seggi)
+    function buildHemicycleSvg(orderedGroups, totalSeats) {
+      const cx = 260, cy = 245;
+      const radii = [105, 121, 137, 153, 169, 185, 201, 217];
+      const seatsPerRow = [54, 64, 74, 84, 94, 104, 118, 128]; // Somma = 720
+      let dots = [];
+
+      for (let r = 0; r < radii.length; r++) {
+        const radius = radii[r];
+        const count = seatsPerRow[r];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.PI - (i / (count - 1)) * Math.PI;
+          const x = cx + radius * Math.cos(angle);
+          const y = cy - radius * Math.sin(angle);
+          dots.push({ x, y, angle });
+        }
+      }
+
+      // Ordina i seggi da sinistra (angle PI) a destra (angle 0)
+      dots.sort((a, b) => b.angle - a.angle);
+
+      let seatColors = [];
+      orderedGroups.forEach(g => {
+        for (let s = 0; s < g.totalSeats; s++) {
+          seatColors.push({ color: g.color, label: g.short });
+        }
+      });
+
+      const circlesSvg = dots.map((pt, idx) => {
+        const info = seatColors[idx] || { color: "#e2e8f0", label: "" };
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.3" fill="${info.color}" />`;
+      }).join("");
+
+      return `
+      <svg viewBox="0 0 520 265" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;" role="img" aria-label="Emiciclo Parlamento Europeo 720 seggi">
+        ${circlesSvg}
+        <line x1="260" y1="18" x2="260" y2="145" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.55" />
+        <rect x="218" y="12" width="84" height="18" rx="9" fill="#0f172a" />
+        <text x="260" y="24" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="sans-serif">SOGLIA 361</text>
+        <text x="260" y="218" text-anchor="middle" fill="#0f172a" font-size="34" font-weight="900" font-family="sans-serif">${totalSeats}</text>
+        <text x="260" y="236" text-anchor="middle" fill="#64748b" font-size="11" font-weight="800" letter-spacing="1.2" font-family="sans-serif">SEGGI EUROCAMERA</text>
+      </svg>`;
+    }
+
     function updateAll() {
       if (!italyDelegation.length) return;
 
@@ -512,99 +570,118 @@
       const coverUrl = document.getElementById('input-cover-url').value.trim();
       const euNote = document.getElementById('input-eu-note').value.trim();
 
-      const computedGroups = euGroups.map(g => {
+      const computedAll = euGroups.map(g => {
         const itSeats = italyDelegation.filter(p => p.euGroup === g.id).reduce((sum, p) => sum + p.seats, 0);
         const totalSeats = g.eu26Seats + itSeats;
         const diff2024 = totalSeats - g.seats2024;
         return { ...g, itSeats, totalSeats, diff2024 };
-      }).sort((a, b) => b.totalSeats - a.totalSeats);
+      });
+
+      // Ordinato per emiciclo (sinistra -> destra) e per classifica (seggi decrescenti)
+      const hemicycleOrdered = [...computedAll].sort((a, b) => a.order - b.order);
+      const rankedGroups = [...computedAll].sort((a, b) => b.totalSeats - a.totalSeats);
 
       const sumEu26 = euGroups.reduce((s, g) => s + g.eu26Seats, 0);
-      const sumTotal720 = computedGroups.reduce((s, g) => s + g.totalSeats, 0);
+      const sumTotal720 = rankedGroups.reduce((s, g) => s + g.totalSeats, 0);
 
       const eu26Counter = document.getElementById("eu26-counter");
       eu26Counter.innerText = `${sumEu26} / 644`;
       eu26Counter.className = sumEu26 === 644
-        ? "text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300"
-        : "text-[11px] font-bold px-2 py-0.5 rounded bg-amber-900/60 text-amber-300";
+        ? "text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800"
+        : "text-[11px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800";
 
       const totBadge = document.getElementById("total-seats-badge");
-      totBadge.innerText = `Totale Eurocamera: ${sumTotal720} / 720 seggi`;
+      totBadge.innerText = `${sumTotal720} / 720 seggi`;
       totBadge.className = sumTotal720 === 720
         ? "text-[11px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-bold"
         : "text-[11px] bg-amber-600 text-white px-2.5 py-0.5 rounded-full font-bold";
 
-      const getSeats = id => (computedGroups.find(g => g.id === id) || { totalSeats: 0 }).totalSeats;
+      const getSeats = id => (rankedGroups.find(g => g.id === id) || { totalSeats: 0 }).totalSeats;
       const majUrsula = getSeats("PPE") + getSeats("SD") + getSeats("RENEW");
       const majUrsulaVerdi = majUrsula + getSeats("VERDI");
       const majDestra = getSeats("PPE") + getSeats("ECR") + getSeats("PFE") + getSeats("ESN");
 
-      const stackedBarHtml = computedGroups.map(g => {
-        const wPct = ((g.totalSeats / 720) * 100).toFixed(2);
-        return `<div title="${g.short}: ${g.totalSeats} seggi" style="width:${wPct}%; height:100%; background:${g.color}; border-right:1px solid rgba(255,255,255,0.35);"></div>`;
-      }).join("");
+      const hemicycleSvg = buildHemicycleSvg(hemicycleOrdered, sumTotal720);
 
-      const euCardsHtml = computedGroups.map(g => {
+      // Legenda rapida sotto l'emiciclo
+      const legendHtml = hemicycleOrdered.map(g => `
+        <span style="display:inline-flex; align-items:center; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:999px; padding:3px 9px; font-size:11px; font-weight:800; color:#0f172a;">
+          <span style="width:9px; height:9px; border-radius:50%; background:${g.color};"></span>
+          ${g.short} <span style="color:${g.color};">${g.totalSeats}</span>
+        </span>`).join("");
+
+      // Card Gruppi Europei
+      const euCardsHtml = rankedGroups.map(g => {
         let diffBg = '#f1f5f9', diffColor = '#475569', diffTxt = '= 0 vs 2024';
         if (g.diff2024 > 0) {
-          diffBg = '#dcfce7'; diffColor = '#15803d'; diffTxt = `▲ +${g.diff2024} vs 2024`;
+          diffBg = '#dcfce7'; diffColor = '#15803d'; diffTxt = `▲ +${g.diff2024}`;
         } else if (g.diff2024 < 0) {
-          diffBg = '#fee2e2'; diffColor = '#b91c1c'; diffTxt = `▼ ${g.diff2024} vs 2024`;
+          diffBg = '#fee2e2'; diffColor = '#b91c1c'; diffTxt = `▼ ${g.diff2024}`;
         }
         const barW = Math.min((g.totalSeats / 210) * 100, 100).toFixed(1);
 
         return `
-    <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-left:5px solid ${g.color}; border-radius:12px; padding:12px 14px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <div style="min-width:0;">
-          <span style="display:inline-block; background:${g.color}; color:#ffffff; font-size:10px; font-weight:900; padding:2px 7px; border-radius:6px; letter-spacing:0.4px; margin-bottom:3px;">${g.short}</span>
-          <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.2;">${g.name}</div>
+    <div style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-top:4px solid ${g.color}; border-radius:12px; padding:12px 13px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+        <div>
+          <span style="display:inline-block; background:${g.color}; color:#ffffff; font-size:10px; font-weight:900; padding:2px 7px; border-radius:5px; letter-spacing:0.4px;">${g.short}</span>
+          <div style="font-size:12.5px; font-weight:800; color:#0f172a; line-height:1.2; margin-top:4px;">${g.name}</div>
         </div>
         <div style="text-align:right; flex-shrink:0;">
           <div style="font-size:24px; font-weight:900; color:${g.color}; line-height:1;">${g.totalSeats}</div>
-          <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">seggi</div>
+          <div style="font-size:9.5px; font-weight:800; color:#94a3b8; text-transform:uppercase;">seggi</div>
         </div>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:6px;">
-        <span style="font-size:11px; color:#475569; font-weight:600;">Quota Italia: <strong style="color:#0f172a;">${g.itSeats}</strong></span>
-        <span style="background:${diffBg}; color:${diffColor}; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap;">${diffTxt}</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:9px; gap:4px;">
+        <span style="background:#eff6ff; color:#1e40af; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px;">🇮🇹 ${g.itSeats} seggi</span>
+        <span style="background:${diffBg}; color:${diffColor}; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px;">${diffTxt}</span>
       </div>
-      <div style="width:100%; height:6px; background:#f1f5f9; border-radius:999px; margin-top:6px; overflow:hidden;">
+      <div style="width:100%; height:5px; background:#f1f5f9; border-radius:999px; margin-top:7px; overflow:hidden;">
         <div style="width:${barW}%; height:100%; background:${g.color}; border-radius:999px;"></div>
       </div>
     </div>`;
       }).join("");
 
-      const italyActive = italyDelegation.filter(p => p.seats > 0 || p.pct >= 3.0);
+      // Box Delegazione Italiana (76 Seggi)
+      const italyActive = italyDelegation.filter(p => p.seats > 0 || p.pct >= 2.5);
       const italyRowsHtml = italyActive.map(p => {
         const diffIt = p.seats - p.seats2024;
-        const diffStr = diffIt > 0 ? `+${diffIt}` : `${diffIt}`;
+        const diffStr = diffIt > 0 ? `+${diffIt} vs 2024` : (diffIt < 0 ? `${diffIt} vs 2024` : `= vs 2024`);
         const diffCol = diffIt > 0 ? '#15803d' : (diffIt < 0 ? '#b91c1c' : '#64748b');
         const grpObj = euGroups.find(g => g.id === p.euGroup) || { short: p.euGroup, color: '#334155' };
+        const isAboveThreshold = p.pct >= 4.0;
 
         return `
-      <div style="display:flex; align-items:center; justify-content:space-between; padding:9px 10px; border-bottom:1px solid #f1f5f9; gap:8px;">
-        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-          <img src="${p.img}" alt="${p.nome}" width="32" height="32" style="width:32px; height:32px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:1px; flex-shrink:0;" onerror="this.style.display='none'" />
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 8px; border-bottom:1px solid #f1f5f9; gap:8px; opacity:${isAboveThreshold ? '1' : '0.68'};">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <img src="${p.img}" alt="${p.nome}" width="36" height="36" style="width:36px; height:36px; border-radius:50%; object-fit:contain; background:#ffffff; border:1px solid #e2e8f0; padding:2px; flex-shrink:0;" onerror="this.style.display='none'" />
           <div style="min-width:0;">
-            <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.2;">${p.nome}</div>
-            <div style="font-size:11px; color:#64748b; font-weight:600;">Supermedia: <strong style="color:#0f172a;">${p.pct.toFixed(2).replace('.', ',')}%</strong> &bull; Gruppo: <span style="color:${grpObj.color}; font-weight:800;">${grpObj.short}</span></div>
+            <div style="font-size:13.5px; font-weight:800; color:#0f172a; line-height:1.2;">${p.nome}</div>
+            <div style="font-size:11px; color:#64748b; font-weight:600; margin-top:2px;">
+              Supermedia: <strong style="color:#0f172a;">${p.pct.toFixed(2).replace('.', ',')}%</strong>
+              &bull; <span style="background:${grpObj.color}; color:#ffffff; font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px;">${grpObj.short}</span>
+            </div>
           </div>
         </div>
         <div style="text-align:right; flex-shrink:0;">
-          <div style="font-size:16px; font-weight:900; color:#0f172a; line-height:1.1;">${p.seats} <span style="font-size:11px; font-weight:700; color:#64748b;">seggi</span></div>
-          <div style="font-size:10px; font-weight:800; color:${diffCol};">${diffStr} vs 2024</div>
+          <div style="font-size:17px; font-weight:900; color:${isAboveThreshold ? '#0f172a' : '#94a3b8'}; line-height:1.1;">${p.seats} <span style="font-size:11px; font-weight:700; color:#64748b;">seggi</span></div>
+          <div style="font-size:10px; font-weight:800; color:${diffCol};">${isAboveThreshold ? diffStr : 'Sotto soglia 4%'}</div>
         </div>
       </div>`;
       }).join("");
 
-      const topEu1 = computedGroups[0];
-      const topEu2 = computedGroups[1];
-      const topEu3 = computedGroups[2];
+      const topEu1 = rankedGroups[0];
+      const topEu2 = rankedGroups[1];
+      const topEu3 = rankedGroups[2];
       const topIt1 = italyDelegation[0];
 
       const seoTitle = `Sondaggi Europei oggi (${dateVal}): ${topEu1.short} a ${topEu1.totalSeats} seggi, ${topEu2.short} a ${topEu2.totalSeats}. Ecco il peso dell'Italia - Bruno Rachiele`;
       document.getElementById('output-title').value = seoTitle;
+
+      const coverHtml = coverUrl ? `
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
+    <img src="${coverUrl}" alt="Sondaggi Europei ${dateVal} - Proiezione 720 Seggi Parlamento Europeo - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" onerror="this.parentElement.style.display='none'" />
+  </figure>` : "";
 
       const links = [
         { t: document.getElementById('link1-title').value, u: document.getElementById('link1-url').value },
@@ -614,11 +691,11 @@
 
       const relatedItemsHtml = links.map(l => `
       <a href="${l.u}" style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px dashed #e2e8f0; color:#0f172a; text-decoration:none; font-weight:700; font-size:14px; line-height:1.35;">
-        <span style="color:#1e3a8a; font-weight:900;">&rarr;</span>
+        <span style="color:#003399; font-weight:900;">&rarr;</span>
         <span>${l.t}</span>
       </a>`).join("");
 
-      const finalPostHtml = `<!-- INIZIO SONDAGGI EUROPEI 720 SEGGI - BRUNORACHIELE.IT (${dateShort}) -->
+      const finalPostHtml = `<!-- INIZIO EUROBAROMETRO 720 SEGGI - BRUNORACHIELE.IT (${dateShort}) -->
 <style>
   .br-eu-grid {
     display: grid;
@@ -635,43 +712,46 @@
 
 <div style="box-sizing:border-box; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
 
-  <!-- Box Introduttivo Istituzionale UE -->
-  <div style="box-sizing:border-box; background:linear-gradient(135deg, #003399 0%, #1e3a8a 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(0,51,153,0.18);">
-    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#facc15; margin-bottom:6px;">
-      EuroBarometro Politico &bull; Aggiornamento ${dateVal}
+  <!-- Testata Istituzionale UE -->
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #002677 0%, #003399 60%, #1e40af 100%); color:#ffffff; border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 22px rgba(0,51,153,0.18);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+      <span style="font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.8px; color:#facc15;">🇪🇺 EuroBarometro Politico &bull; ${dateVal}</span>
+      <span style="background:rgba(255,255,255,0.15); color:#ffffff; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px;">Proiezione 720 Seggi</span>
     </div>
     <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">
-      Come sarebbe composto oggi il <strong>Parlamento europeo (720 seggi)</strong> se si votasse nei 27 Paesi dell'Unione? La proiezione di <strong>brunorachiele.it</strong> integra le medie dei sondaggi continentali con l'ultima <strong>Supermedia italiana del ${dateShort}</strong>.
+      Come sarebbe composto oggi l'emiciclo di <strong>Strasburgo e Bruxelles</strong> se si votasse nei 27 Paesi dell'Unione? L'elaborazione di <strong>brunorachiele.it</strong> incrocia le medie dei sondaggi europei con la <strong>Supermedia italiana del ${dateShort}</strong>.
     </p>
   </div>
-
-  <!-- Immagine di Copertina Ufficiale -->
-  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.06); background:#ffffff;">
-    <img src="${coverUrl}" alt="Sondaggi Europei ${dateVal} - Proiezione 720 Seggi Parlamento Europeo - brunorachiele.it" width="1200" height="675" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
-  </figure>
-
-  <!-- Barra Emiciclo 720 Seggi + Soglia Maggioranza 361 -->
-  <div style="box-sizing:border-box; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:16px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span style="font-size:12px; font-weight:800; color:#0f172a; text-transform:uppercase;">Ripartizione 720 Seggi Eurocamera</span>
-      <span style="font-size:11px; font-weight:800; color:#003399;">Maggioranza assoluta: 361 seggi</span>
+${coverHtml}
+  <!-- Box Emiciclo Parlamentare SVG + Maggioranze -->
+  <div style="box-sizing:border-box; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #cbd5e1; border-radius:16px; padding:18px 14px; margin-bottom:18px; box-shadow:0 4px 16px rgba(15,23,42,0.05);">
+    <div style="text-align:center; margin-bottom:6px;">
+      <div style="font-size:11px; font-weight:800; color:#003399; text-transform:uppercase; letter-spacing:0.6px;">Proiezione Aula Parlamento Europeo</div>
+      <div style="font-size:17px; font-weight:900; color:#0f172a;">Ripartizione dei 720 Seggi (Maggioranza: 361)</div>
     </div>
-    <div style="position:relative; width:100%; height:22px; background:#e2e8f0; border-radius:8px; overflow:hidden; display:flex;">
-      ${stackedBarHtml}
-      <div title="Soglia 361 seggi" style="position:absolute; left:50.14%; top:0; bottom:0; width:2px; background:#0f172a; z-index:5;"></div>
+
+    ${hemicycleSvg}
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:12px 0 16px 0;">
+      ${legendHtml}
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:12px; text-align:center;">
-      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:8px 4px;">
+
+    <!-- Tre Scenari di Maggioranza -->
+    <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; border-top:1px solid #e2e8f0; padding-top:14px; text-align:center;">
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 5px;">
         <div style="font-size:10px; font-weight:800; color:#475569; text-transform:uppercase;">PPE + S&amp;D + Renew</div>
-        <div style="font-size:16px; font-weight:900; color:${majUrsula >= 361 ? '#15803d' : '#b91c1c'}; margin-top:1px;">${majUrsula} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:17px; font-weight:900; color:${majUrsula >= 361 ? '#15803d' : '#b91c1c'}; margin-top:2px;">${majUrsula} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:9.5px; font-weight:800; color:${majUrsula >= 361 ? '#15803d' : '#b91c1c'};">${majUrsula >= 361 ? '✓ Maggioranza' : '✕ Sotto 361'}</div>
       </div>
-      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:8px 4px;">
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 5px;">
         <div style="font-size:10px; font-weight:800; color:#475569; text-transform:uppercase;">+ Verdi/ALE</div>
-        <div style="font-size:16px; font-weight:900; color:${majUrsulaVerdi >= 361 ? '#15803d' : '#b91c1c'}; margin-top:1px;">${majUrsulaVerdi} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:17px; font-weight:900; color:${majUrsulaVerdi >= 361 ? '#15803d' : '#b91c1c'}; margin-top:2px;">${majUrsulaVerdi} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:9.5px; font-weight:800; color:${majUrsulaVerdi >= 361 ? '#15803d' : '#b91c1c'};">${majUrsulaVerdi >= 361 ? '✓ Maggioranza' : '✕ Sotto 361'}</div>
       </div>
-      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:8px 4px;">
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 5px;">
         <div style="font-size:10px; font-weight:800; color:#475569; text-transform:uppercase;">PPE + ECR + PfE + ESN</div>
-        <div style="font-size:16px; font-weight:900; color:#0f172a; margin-top:1px;">${majDestra} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:17px; font-weight:900; color:${majDestra >= 361 ? '#15803d' : '#0f172a'}; margin-top:2px;">${majDestra} <span style="font-size:10px; font-weight:700;">seggi</span></div>
+        <div style="font-size:9.5px; font-weight:800; color:${majDestra >= 361 ? '#15803d' : '#64748b'};">${majDestra >= 361 ? '✓ Maggioranza' : '✕ Sotto 361'}</div>
       </div>
     </div>
   </div>
@@ -682,13 +762,13 @@
   </div>
 
   <!-- Box Delegazione Italiana (76 Seggi) -->
-  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #cbd5e1; border-top:4px solid #003399; border-radius:12px; padding:16px; margin:20px 0; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+  <div style="box-sizing:border-box; background:#ffffff; border:1px solid #cbd5e1; border-top:4px solid #003399; border-radius:14px; padding:16px; margin:20px 0; box-shadow:0 4px 12px rgba(15,23,42,0.04);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
       <div>
-        <div style="font-size:11px; font-weight:800; color:#003399; text-transform:uppercase; letter-spacing:0.5px;">Focus Italia &bull; Legge Elettorale Europea (Soglia 4%)</div>
-        <div style="font-size:16px; font-weight:900; color:#0f172a;">Il Peso dell'Italia a Bruxelles (76 Seggi)</div>
+        <div style="font-size:11px; font-weight:800; color:#003399; text-transform:uppercase; letter-spacing:0.5px;">🇮🇹 Delegazione Italiana &bull; Soglia 4%</div>
+        <div style="font-size:16px; font-weight:900; color:#0f172a;">I 76 Seggi dell'Italia a Bruxelles</div>
       </div>
-      <span style="background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">Da Supermedia ${dateShort}</span>
+      <span style="background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">Supermedia ${dateShort}</span>
     </div>
     <div>
       ${italyRowsHtml}
@@ -697,16 +777,16 @@
 
   <!-- Sintesi Testuale SEO -->
   <div style="box-sizing:border-box; background:#f8fafc; border-left:4px solid #003399; padding:16px; border-radius:0 12px 12px 0; margin:20px 0; font-size:14px; color:#334155; line-height:1.6;">
-    <p style="margin:0 0 8px 0; font-weight:800; color:#0f172a;">Analisi degli equilibri europei (${dateVal}):</p>
+    <p style="margin:0 0 8px 0; font-weight:800; color:#0f172a;">Sintesi degli equilibri europei (${dateVal}):</p>
     <p style="margin:0 0 8px 0;">
-      Nella proiezione aggiornata del Parlamento europeo, il <strong>${topEu1.name} (${topEu1.short})</strong> si conferma primo gruppo con <strong>${topEu1.totalSeats} seggi</strong>, davanti ai <strong>${topEu2.name} (${topEu2.short})</strong> a quota <strong>${topEu2.totalSeats}</strong> e a <strong>${topEu3.name} (${topEu3.short})</strong> con <strong>${topEu3.totalSeats} seggi</strong>. Sul fronte italiano, <strong>${topIt1.nome}</strong> porterebbe a Strasburgo <strong>${topIt1.seats} eurodeputati</strong> grazie al ${topIt1.pct.toFixed(2).replace('.', ',')}% registrato nella Supermedia.
+      In base alla proiezione elaborata da <strong>brunorachiele.it</strong>, il <strong>${topEu1.name} (${topEu1.short})</strong> guida l'Eurocamera con <strong>${topEu1.totalSeats} seggi</strong>, seguito dai <strong>${topEu2.name} (${topEu2.short})</strong> a <strong>${topEu2.totalSeats}</strong> e da <strong>${topEu3.name} (${topEu3.short})</strong> a quota <strong>${topEu3.totalSeats} seggi</strong>. In Italia, <strong>${topIt1.nome}</strong> porterebbe a Bruxelles <strong>${topIt1.seats} eurodeputati</strong> con il ${topIt1.pct.toFixed(2).replace('.', ',')}% della Supermedia.
     </p>
     <p style="margin:0;">${euNote}</p>
   </div>
 
-  <!-- Nota Metodologica e Fonti -->
+  <!-- Nota Metodologica -->
   <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:12px; padding:15px 16px; margin:20px 0; font-size:13px; color:#334155; line-height:1.55;">
-    <strong>Nota metodologica e fonti:</strong> La ripartizione dei <strong>720 seggi</strong> del Parlamento europeo è elaborata da <strong>brunorachiele.it</strong> incrociando le proiezioni continentali aggregate per i 26 Paesi membri (fonti <em>Europe Elects</em> / <em>PolitPro</em>) con la simulazione dei <strong>76 seggi italiani</strong> calcolata sull'ultima Supermedia nazionale (soglia di sbarramento al 4% e metodo dei quozienti interi).
+    <strong>Nota metodologica e fonti:</strong> La proiezione dei <strong>720 seggi</strong> del Parlamento europeo è elaborata da <strong>brunorachiele.it</strong> combinando le medie aggregate dei 26 Paesi UE (fonti <em>Europe Elects</em> / <em>PolitPro</em>) con il calcolo dei <strong>76 seggi italiani</strong> basato sull'ultima Supermedia nazionale (sbarramento al 4% e metodo dei quozienti naturali).
   </section>
 
   <!-- 3 Articoli Consigliati -->
@@ -718,7 +798,7 @@
   </div>
 
 </div>
-<!-- FINE SONDAGGI EUROPEI 720 SEGGI - BRUNORACHIELE.IT -->`;
+<!-- FINE EUROBAROMETRO 720 SEGGI - BRUNORACHIELE.IT -->`;
 
       document.getElementById('captureArea').innerHTML = finalPostHtml;
       document.getElementById('output-code').value = finalPostHtml;
