@@ -1,0 +1,28 @@
+      drawOutlinedTitle(ctx, title1, leftX, 248, size1, themeColor);
+      drawOutlinedTitle(ctx, title2, leftX, 342, size2, themeColor);
+
+      drawSubtitleBadge(ctx, leftX, 412, subtitle, themeColor, showFlag, stripes);
+
+      // 7. Loghi partiti in basso
+      if (showLogos) {
+        drawPartyLogosRow(ctx, leftX, 535);
+      }
+    }
+
+    function downloadCover() {
+      const canvas = document.getElementById("coverCanvas");
+      const filename = (document.getElementById("inp-filename").value.trim() || "copertina_brunorachiele.png");
+      try {
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (err) {
+        alert("Nota: per esportare il PNG assicurati che le immagini in /sfondi/ e /loghipartiti/ siano caricate sullo stesso dominio static.brunorachiele.it con CORS abilitato.");
+      }
+    }
+
+    preloadAssets();
+  </script>
+</body>
+</html>
