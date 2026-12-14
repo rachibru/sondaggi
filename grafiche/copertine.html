@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Generatore Copertine 1200x675 - Bruno Rachiele</title>
+  <title>Generatore Copertine Evergreen 1200x675 - Bruno Rachiele</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -22,14 +22,11 @@
           <i class="fa-solid fa-image text-xl"></i>
         </div>
         <div>
-          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">Generatore Copertine Editoriali (1200×675 px)</h1>
-          <p class="text-xs text-slate-400">Stile coordinato brunorachiele.it &bull; Export PNG alta definizione &bull; Sync CSV</p>
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">Generatore Copertine Fisse &amp; Speciali (1200×675 px)</h1>
+          <p class="text-xs text-slate-400">Grafiche evergreen coordinate brunorachiele.it &bull; Export PNG alta definizione</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="csv-badge" class="text-[11px] bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg font-bold border border-slate-700">
-          <i class="fa-solid fa-spinner fa-spin mr-1"></i> Lettura data CSV...
-        </span>
+      <div class="flex items-center gap-2">
         <button onclick="downloadCover()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-extrabold shadow-lg flex items-center gap-2">
           <i class="fa-solid fa-download"></i> Scarica PNG (1200×675)
         </button>
@@ -44,7 +41,7 @@
 
       <!-- 1. SCELTA FORMAT / RUBRICA -->
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
-        <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">1. Scegli Rubrica (Preset Automatico)</h2>
+        <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">1. Scegli Rubrica o Speciale Fisso</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <button onclick="applyPreset('supermedia')" id="btn-preset-supermedia" class="preset-btn bg-blue-600 text-white p-2.5 rounded-lg text-xs font-bold text-left border border-blue-400 shadow">
             <i class="fa-solid fa-square-poll-vertical block mb-1 text-sm"></i>
@@ -88,8 +85,8 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Sottotitolo / Data</label>
-            <input type="text" id="inp-subtitle" value="14 DICEMBRE 2026" oninput="renderCanvas()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-bold text-white">
+            <label class="block text-[11px] text-slate-400 mb-1">Sottotitolo Fisso</label>
+            <input type="text" id="inp-subtitle" value="ANALISI SETTIMANALE" oninput="renderCanvas()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-bold text-white">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Testo Banda Verticale</label>
@@ -99,7 +96,7 @@
         <div class="grid grid-cols-3 gap-2.5 items-center pt-1">
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Colore Tema</label>
-            <input type="color" id="inp-color" value="#084298" oninput="renderCanvas()" class="w-full h-8 bg-slate-950 border border-slate-700 rounded cursor-pointer">
+            <input type="color" id="inp-color" value="#0b4f8a" oninput="renderCanvas()" class="w-full h-8 bg-slate-950 border border-slate-700 rounded cursor-pointer">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Righe Diagonali</label>
@@ -174,7 +171,7 @@
       <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 flex flex-wrap justify-between items-center gap-2">
         <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-desktop text-blue-400 mr-1.5"></i> Anteprima Reale 1200×675 px (Google Discover / Social)</span>
         <div class="flex items-center gap-2">
-          <input type="text" id="inp-filename" value="supermedia_sondaggi_2027.png" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-mono text-slate-300 w-52">
+          <input type="text" id="inp-filename" value="supermedie_2027.png" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-mono text-slate-300 w-52">
           <button onclick="downloadCover()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow">
             <i class="fa-solid fa-download mr-1"></i> Scarica
           </button>
@@ -188,7 +185,7 @@
       <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 flex items-start gap-2.5">
         <i class="fa-solid fa-circle-info text-blue-400 mt-0.5"></i>
         <div>
-          <strong>Nota sugli asset:</strong> Il generatore cerca lo sfondo in <code class="text-slate-200">https://static.brunorachiele.it/sfondi/marmo_chiaro.jpg</code> e i palazzi scontornati in <code class="text-slate-200">.../sfondi/montecitorio.png</code>, <code class="text-slate-200">parlamento_ue.png</code> e <code class="text-slate-200">palazzo_chigi.png</code>. Se uno dei file non è ancora stato caricato, viene comunque generato uno sfondo marmorizzato vettoriale pulito così puoi esportare subito!
+          <strong>Asset opzionali in <code class="text-slate-200">static.brunorachiele.it/sfondi/</code>:</strong> puoi caricare <code class="text-slate-200">marmo_chiaro.jpg</code>, <code class="text-slate-200">montecitorio.png</code>, <code class="text-slate-200">parlamento_ue.png</code> e <code class="text-slate-200">palazzo_chigi.png</code>, oppure caricare una foto dal Mac con il pulsante a sinistra.
         </div>
       </div>
     </div>
@@ -198,27 +195,17 @@
   <script>
     const SFONDI_BASE = "https://static.brunorachiele.it/sfondi/";
     const LOGHI_BASE = "https://static.brunorachiele.it/loghipartiti/";
-    const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
-
-    const MESI_UPPER = {
-      "01": "GENNAIO", "02": "FEBBRAIO", "03": "MARZO", "04": "APRILE",
-      "05": "MAGGIO", "06": "GIUGNO", "07": "LUGLIO", "08": "AGOSTO",
-      "09": "SETTEMBRE", "10": "OTTOBRE", "11": "NOVEMBRE", "12": "DICEMBRE"
-    };
 
     const PARTY_LOGOS = ["fdi.png", "pd.png", "m5s.png", "fi.png", "lega.png"];
     let loadedLogos = [];
     let marbleImg = null;
     let subjectImg = null;
-    let latestDateFull = "14 DICEMBRE 2026";
-    let latestMonthYear = "DICEMBRE 2026";
-    let latestDateSlug = "14_12_2026";
 
     const PRESETS = {
       supermedia: {
         title1: "SUPERMEDIA",
         title2: "SONDAGGI",
-        subtitleType: "fullDate",
+        subtitle: "ANALISI SETTIMANALE",
         vertical: "SUPERMEDIA SONDAGGI",
         color: "#0b4f8a",
         stripes: "italia",
@@ -231,7 +218,7 @@
       lungotermine: {
         title1: "SONDAGGI",
         title2: "LUNGO TERMINE",
-        subtitleType: "monthYear",
+        subtitle: "TREND E MEDIE STORICHE",
         vertical: "ANALISI LUNGO TERMINE",
         color: "#1e3a8a",
         stripes: "theme",
@@ -244,8 +231,8 @@
       europee: {
         title1: "SONDAGGI",
         title2: "EUROPEI",
-        subtitleType: "monthYear",
-        vertical: "EUROBAROMETRO 720 SEGGI",
+        subtitle: "PROIEZIONE 720 SEGGI",
+        vertical: "EUROBAROMETRO POLITICO",
         color: "#003399",
         stripes: "ue",
         subject: "parlamento_ue.png",
@@ -257,7 +244,7 @@
       flussi: {
         title1: "FLUSSI",
         title2: "ELETTORALI",
-        subtitleType: "fullDate",
+        subtitle: "SCENARI E SPOSTAMENTI",
         vertical: "FLUSSI E SCENARI DI VOTO",
         color: "#065f46",
         stripes: "theme",
@@ -270,7 +257,7 @@
       elezioni2027: {
         title1: "POLITICHE",
         title2: "2027",
-        subtitle: "AL VOTO",
+        subtitle: "VERSO IL VOTO",
         vertical: "SPECIALE ELEZIONI POLITICHE 2027",
         color: "#084298",
         stripes: "italia",
@@ -283,7 +270,7 @@
       governo: {
         title1: "FIDUCIA",
         title2: "GOVERNO",
-        subtitleType: "monthYear",
+        subtitle: "ESECUTIVO E PARTITI",
         vertical: "SONDAGGI PALAZZO CHIGI",
         color: "#7f1d1d",
         stripes: "italia",
@@ -299,27 +286,39 @@
       return new Promise(resolve => {
         const img = new Image();
         img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
+        const timer = setTimeout(() => resolve(null), 4000);
+        img.onload = () => { clearTimeout(timer); resolve(img); };
+        img.onerror = () => { clearTimeout(timer); resolve(null); };
         img.src = url + (url.startsWith("data:") ? "" : "?t=" + Date.now());
       });
     }
 
     async function preloadAssets() {
-      marbleImg = await loadImageSafe(SFONDI_BASE + "marmo_chiaro.jpg");
-      loadedLogos = await Promise.all(PARTY_LOGOS.map(f => loadImageSafe(LOGHI_BASE + f)));
-      await loadSubjectFromPreset();
-      syncDateFromCsv();
+      // Disegna subito la grafica al caricamento della pagina
+      renderCanvas();
+
+      loadImageSafe(SFONDI_BASE + "marmo_chiaro.jpg").then(img => {
+        if (img) { marbleImg = img; renderCanvas(); }
+      });
+
+      Promise.all(PARTY_LOGOS.map(f => loadImageSafe(LOGHI_BASE + f))).then(imgs => {
+        loadedLogos = imgs;
+        renderCanvas();
+      });
+
+      loadSubjectFromPreset();
     }
 
     async function loadSubjectFromPreset() {
       const val = document.getElementById("inp-subject").value;
       if (val === "none") {
         subjectImg = null;
+        renderCanvas();
       } else {
-        subjectImg = await loadImageSafe(SFONDI_BASE + val);
+        const img = await loadImageSafe(SFONDI_BASE + val);
+        subjectImg = img;
+        renderCanvas();
       }
-      renderCanvas();
     }
 
     function handleCustomSubjectUpload(e) {
@@ -331,32 +330,6 @@
         renderCanvas();
       };
       reader.readAsDataURL(file);
-    }
-
-    async function syncDateFromCsv() {
-      const badge = document.getElementById("csv-badge");
-      try {
-        const res = await fetch(CSV_URL + "?t=" + Date.now());
-        const txt = await res.text();
-        const lines = txt.trim().split(/?
-/);
-        const lastCols = lines[lines.length - 1].split(",");
-        const dataIt = (lastCols[1] || "").trim();
-        if (dataIt.includes("/")) {
-          const [dd, mm, yyyy] = dataIt.split("/");
-          const mese = MESI_UPPER[mm] || "DICEMBRE";
-          latestDateFull = `${dd} ${mese} ${yyyy}`;
-          latestMonthYear = `${mese} ${yyyy}`;
-          latestDateSlug = `${dd}_${mm}_${yyyy}`;
-          document.getElementById("inp-subtitle").value = latestDateFull;
-          badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Data CSV: ${dataIt}`;
-          badge.className = "text-[11px] bg-emerald-950 text-emerald-300 px-3 py-1.5 rounded-lg font-bold border border-emerald-800";
-          renderCanvas();
-        }
-      } catch (e) {
-        badge.innerHTML = `<i class="fa-solid fa-calendar mr-1"></i> Data manuale`;
-        badge.className = "text-[11px] bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg font-bold border border-slate-700";
-      }
     }
 
     function applyPreset(key) {
@@ -373,13 +346,7 @@
 
       document.getElementById("inp-title1").value = p.title1;
       document.getElementById("inp-title2").value = p.title2;
-      if (p.subtitle) {
-        document.getElementById("inp-subtitle").value = p.subtitle;
-      } else if (p.subtitleType === "monthYear") {
-        document.getElementById("inp-subtitle").value = latestMonthYear;
-      } else {
-        document.getElementById("inp-subtitle").value = latestDateFull;
-      }
+      document.getElementById("inp-subtitle").value = p.subtitle;
       document.getElementById("inp-vertical").value = p.vertical;
       document.getElementById("inp-color").value = p.color;
       document.getElementById("inp-stripes").value = p.stripes;
@@ -389,14 +356,14 @@
       document.getElementById("chk-flag").checked = p.flag;
       document.getElementById("inp-filename").value = p.filename;
 
+      renderCanvas();
       loadSubjectFromPreset();
     }
 
-    // Disegna lo sfondo marmorizzato chiaro (reale se caricato, altrimenti procedural elegante)
     function drawMarbleBackground(ctx, w, h) {
       if (marbleImg) {
         ctx.drawImage(marbleImg, 0, 0, w, h);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
         ctx.fillRect(0, 0, w, h);
       } else {
         const grad = ctx.createLinearGradient(0, 0, w, h);
@@ -406,7 +373,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Venature leggere stile marmo
         ctx.save();
         ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
         ctx.lineWidth = 2;
@@ -420,7 +386,6 @@
       }
     }
 
-    // Righe diagonali nell'angolo superiore destro (stile copertina Politiche 2027)
     function drawDiagonalStripes(ctx, w, h, mode, themeColor) {
       if (mode === "none") return;
       ctx.save();
@@ -447,7 +412,6 @@
       ctx.restore();
     }
 
-    // Curva trend stilizzata per Lungo Termine / Flussi
     function drawTrendCurve(ctx, themeColor) {
       ctx.save();
       const pts = [
@@ -459,7 +423,6 @@
         { x: 1020, y: 380 }
       ];
 
-      // Area sfumata sotto la curva
       const areaGrad = ctx.createLinearGradient(0, 380, 0, 675);
       areaGrad.addColorStop(0, hexToRgba(themeColor, 0.16));
       areaGrad.addColorStop(1, hexToRgba(themeColor, 0.0));
@@ -473,7 +436,6 @@
       ctx.fillStyle = areaGrad;
       ctx.fill();
 
-      // Linea principale
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -481,7 +443,6 @@
       ctx.lineWidth = 6;
       ctx.stroke();
 
-      // Nodi
       pts.forEach(p => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
@@ -494,7 +455,6 @@
       ctx.restore();
     }
 
-    // Disegna il soggetto scontornato a destra con filtro B/N ad alto contrasto opzionale
     function drawSubject(ctx, w, h) {
       if (!subjectImg) return;
       const scale = (parseInt(document.getElementById("inp-scale").value, 10) || 100) / 100;
@@ -519,14 +479,12 @@
       ctx.restore();
     }
 
-    // Banda verticale sinistra con trama tipografica (firma visiva brunorachiele.it)
     function drawLeftSidebar(ctx, h, themeColor, verticalText) {
       const barW = 114;
       ctx.save();
       ctx.fillStyle = themeColor;
       ctx.fillRect(0, 0, barW, h);
 
-      // Trama tipografica di sfondo in outline
       const bgWords = ["POLITICA", "SONDAGGI", "ATTUALITÀ", "ANALISI", "ELEZIONI", "DATI", "EUROPA", "ITALIA", "LIVE", "NEWS"];
       ctx.font = "900 22px Inter, sans-serif";
       ctx.strokeStyle = "rgba(255, 255, 255, 0.20)";
@@ -536,14 +494,12 @@
         ctx.strokeText(word + " " + word, -6, 24 + row * 27);
       }
 
-      // Striscia leggera di contrasto dietro al testo verticale bianco
       const grad = ctx.createLinearGradient(0, 0, barW, 0);
       grad.addColorStop(0, "rgba(0,0,0,0.22)");
       grad.addColorStop(1, "rgba(0,0,0,0.05)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, barW, h);
 
-      // Testo verticale bianco in grassetto
       ctx.translate(barW / 2 + 12, h - 42);
       ctx.rotate(-Math.PI / 2);
       ctx.font = "900 32px Inter, sans-serif";
@@ -554,7 +510,6 @@
       ctx.restore();
     }
 
-    // Logo brunorachiele.it pulito
     function drawBrandLogo(ctx, x, y, themeColor) {
       ctx.save();
       ctx.font = "900 44px Inter, sans-serif";
@@ -562,7 +517,6 @@
       ctx.fillText("brunorachiele", x, y);
       const textW = ctx.measureText("brunorachiele").width;
 
-      // Badge ".it"
       const bx = x + textW + 6;
       const by = y - 38;
       ctx.fillStyle = themeColor;
@@ -575,7 +529,6 @@
       ctx.restore();
     }
 
-    // Titolo grande bianco con bordo colorato (esattamente come nella tua grafica Politiche 2027)
     function drawOutlinedTitle(ctx, text, x, y, fontSize, themeColor) {
       if (!text) return;
       ctx.save();
@@ -583,31 +536,26 @@
       ctx.lineJoin = "round";
       ctx.miterLimit = 2;
 
-      // Ombra leggera
       ctx.shadowColor = "rgba(15, 23, 42, 0.14)";
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 5;
 
-      // Contorno esterno spesso
       ctx.strokeStyle = themeColor;
       ctx.lineWidth = 14;
       ctx.strokeText(text.toUpperCase(), x, y);
 
-      // Riempimento bianco interno
       ctx.shadowColor = "transparent";
       ctx.fillStyle = "#ffffff";
       ctx.fillText(text.toUpperCase(), x, y);
       ctx.restore();
     }
 
-    // Bandierina IT o UE + Sottotitolo
     function drawSubtitleBadge(ctx, x, y, subtitle, themeColor, showFlag, stripesMode) {
       ctx.save();
       let textX = x;
 
       if (showFlag) {
         if (stripesMode === "ue") {
-          // Bandiera UE blu con stelline oro
           ctx.fillStyle = "#003399";
           roundRect(ctx, x, y - 24, 42, 28, 4);
           ctx.fill();
@@ -619,7 +567,6 @@
             ctx.fill();
           }
         } else {
-          // Bandiera Italiana
           roundRect(ctx, x, y - 24, 42, 28, 4);
           ctx.clip();
           ctx.fillStyle = "#009246";
@@ -644,7 +591,6 @@
       ctx.restore();
     }
 
-    // I 5 loghi circolari dei partiti principali nella fascia bassa sinistra/centro
     function drawPartyLogosRow(ctx, startX, y) {
       const validLogos = loadedLogos.filter(Boolean);
       if (!validLogos.length) return;
@@ -716,26 +662,15 @@
 
       ctx.clearRect(0, 0, W, H);
 
-      // 1. Sfondo marmo chiaro
       drawMarbleBackground(ctx, W, H);
-
-      // 2. Righe diagonali in alto a destra
       drawDiagonalStripes(ctx, W, H, stripes, themeColor);
-
-      // 3. Curva trend (se attiva)
       if (showTrend) drawTrendCurve(ctx, themeColor);
-
-      // 4. Soggetto istituzionale a destra
       drawSubject(ctx, W, H);
-
-      // 5. Banda verticale sinistra con trama tipografica
       drawLeftSidebar(ctx, H, themeColor, vertical);
 
-      // 6. Blocco editoriale sinistro (Logo + Titolo + Sottotitolo)
       const leftX = 152;
       drawBrandLogo(ctx, leftX, 132, themeColor);
 
-      // Adatta dimensione font se la riga 2 è lunga (es. "LUNGO TERMINE")
       const size1 = title1.length > 11 ? 74 : 88;
       const size2 = title2.length > 11 ? 70 : 88;
       drawOutlinedTitle(ctx, title1, leftX, 248, size1, themeColor);
@@ -743,7 +678,6 @@
 
       drawSubtitleBadge(ctx, leftX, 412, subtitle, themeColor, showFlag, stripes);
 
-      // 7. Loghi partiti in basso
       if (showLogos) {
         drawPartyLogosRow(ctx, leftX, 535);
       }
