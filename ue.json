@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15 22:52 UTC",
-  "source": "PolitPro / Europe Elects",
+  "updated_at": "2026-12-16 14:08 UTC",
+  "source": "fallback",
   "total_720": {
     "PPE": 14,
     "SD": 0,
@@ -8,9 +8,9 @@
     "ECR": 14,
     "RENEW": 444,
     "VERDI": 14,
-    "LEFT": 83,
+    "LEFT": 100,
     "ESN": 135,
-    "NI": 2
+    "NI": 12
   },
   "eu26_644": {
     "PPE": 5,
@@ -19,8 +19,8 @@
     "ECR": 0,
     "RENEW": 444,
     "VERDI": 8,
-    "LEFT": 75,
+    "LEFT": 92,
     "ESN": 135,
-    "NI": 2
+    "NI": 12
   }
 }
