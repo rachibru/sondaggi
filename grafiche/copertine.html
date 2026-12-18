@@ -23,7 +23,7 @@
         </div>
         <div>
           <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">Generatore Copertine Sala Regia (1200×675 px)</h1>
-          <p class="text-xs text-slate-400">Allineato al Palinsesto Settimanale, Speciale Fine Anno e Speciale Primo dell'Anno &bull; Logo auto-colorato</p>
+          <p class="text-xs text-slate-400">Palinsesto Settimanale, Fine Anno, Primo dell'Anno, Generica Brand &amp; Altre Notizie</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -82,7 +82,7 @@
         </div>
       </div>
 
-      <!-- 1B. SPECIALE FINE ANNO & QUIRINALE (ORO / AMBRA / QUIRINALE) -->
+      <!-- 1B. SPECIALE FINE ANNO & QUIRINALE -->
       <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/30 space-y-2.5">
         <h2 class="font-bold text-amber-400 text-[11px] uppercase tracking-wider">1B. Speciale Fine Anno &amp; Quirinale (Palette Oro/Ambra)</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -113,7 +113,7 @@
         </div>
       </div>
 
-      <!-- 1C. SPECIALE PRIMO DELL'ANNO (VERDE SMERALDO / RIPARTENZA) -->
+      <!-- 1C. SPECIALE PRIMO DELL'ANNO -->
       <div class="bg-slate-900 p-4 rounded-xl border border-emerald-500/30 space-y-2.5">
         <h2 class="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">1C. Speciale Primo dell'Anno (Palette Verde Smeraldo)</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -144,6 +144,21 @@
         </div>
       </div>
 
+      <!-- 1D. GENERICA BRAND & ALTRE NOTIZIE -->
+      <div class="bg-slate-900 p-4 rounded-xl border border-sky-500/40 space-y-2.5">
+        <h2 class="font-bold text-sky-400 text-[11px] uppercase tracking-wider">1D. Generica Brand &amp; Altre Notizie (Pattern Outline)</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="applyPreset('generica_brand')" id="btn-preset-generica_brand" class="preset-btn bg-slate-950 hover:bg-slate-800 text-slate-300 p-2.5 rounded-lg text-[11px] font-bold text-left border border-slate-800">
+            <span class="text-[9px] text-sky-400 block uppercase">Solo Logo</span>
+            Generica Brand
+          </button>
+          <button onclick="applyPreset('altre_notizie')" id="btn-preset-altre_notizie" class="preset-btn bg-slate-950 hover:bg-slate-800 text-slate-300 p-2.5 rounded-lg text-[11px] font-bold text-left border border-slate-800">
+            <span class="text-[9px] text-rose-400 block uppercase">Breaking / Extra</span>
+            Altre Notizie
+          </button>
+        </div>
+      </div>
+
       <!-- 2. TESTI E COLORI -->
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
         <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">2. Testi, Logo &amp; Colori Tema</h2>
@@ -159,7 +174,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Sottotitolo Fisso</label>
+            <label class="block text-[11px] text-slate-400 mb-1">Sottotitolo / Occhiello</label>
             <input type="text" id="inp-subtitle" value="MEDIA PONDERATA SONDAGGI" oninput="renderCanvas()" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-bold text-white">
           </div>
           <div>
@@ -191,7 +206,7 @@
         </div>
       </div>
 
-      <!-- 3. ELEMENTI VISIVI (SOGGETTO, LOGHI, CURVA) -->
+      <!-- 3. ELEMENTI VISIVI -->
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
         <h2 class="font-bold text-blue-400 text-xs uppercase tracking-wider">3. Soggetto Destra &amp; Elementi Grafici</h2>
 
@@ -205,7 +220,7 @@
               <option value="quirinale.png">Quirinale (quirinale.png)</option>
               <option value="mattarellafineanno.png">Mattarella Fine Anno (mattarellafineanno.png)</option>
               <option value="rassegna_stampa.png">Rassegna Stampa / Sala Stampa (rassegna_stampa.png)</option>
-              <option value="none">Solo Elementi / Prime Pagine Reali</option>
+              <option value="none">Solo Elementi / Pattern</option>
             </select>
           </div>
           <div>
@@ -272,9 +287,9 @@
       </div>
 
       <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 flex items-start gap-2.5">
-        <i class="fa-solid fa-newspaper text-blue-400 mt-0.5"></i>
+        <i class="fa-solid fa-font text-sky-400 mt-0.5"></i>
         <div>
-          <strong>Prime Pagine Reali collegate in automatico:</strong> il preset <span class="text-slate-200 font-semibold">Prime Pagine</span> pesca direttamente le 3 prime pagine reali (<code class="text-slate-200">corriere-della-sera</code>, <code class="text-slate-200">la-repubblica</code>, <code class="text-slate-200">il-sole-24-ore</code>) dalla tua cartella <code class="text-slate-200">static.brunorachiele.it/copertine/</code> e le dispone a ventaglio in alta definizione!
+          <strong>Pattern Brand allineato:</strong> tutte le scritte in <em>outline</em> della banda verticale e dei due nuovi preset (<span class="text-slate-200 font-semibold">Generica Brand</span> e <span class="text-slate-200 font-semibold">Altre Notizie</span>) utilizzano esattamente la griglia di parole ufficiali di <strong>brunorachiele.it</strong>.
         </div>
       </div>
     </div>
@@ -290,348 +305,143 @@
     const PARTY_LOGOS = ["fdi.png", "pd.png", "m5s.png", "fi.png", "lega.png"];
     const REAL_NEWSPAPER_SLUGS = ["corriere-della-sera", "la-repubblica", "il-sole-24-ore"];
 
+    // Righe esatte dal pattern ufficiale brunorachiele.it
+    const BRAND_PATTERN_ROWS = [
+      "POLITICA   SONDAGGI   ATTUALITA'   CRONACA",
+      "CULTURA   ELEZIONI   DIRETTE   DATI   ANALISI",
+      "MONDO   GRAFICI   INFOGRAFICHE   PARTITI",
+      "REFERENDUM   MEDIE   ANALISI   SUPERMEDIE",
+      "NEWS   PRIME   PAGINE   PARLAMENTO   LIVE",
+      "BREAKING   POLITICA   SONDAGGI   ATTUALITA'",
+      "CRONACA   CULTURA   ELEZIONI   DIRETTE   DATI",
+      "ANALISI   MONDO   GRAFICI   INFOGRAFICHE",
+      "PARTITI   REFERENDUM   MEDIE   ANALISI",
+      "SUPERMEDIE   NEWS   PRIME   PAGINE",
+      "PARLAMENTO   LIVE   BREAKING   POLITICA"
+    ];
+
     let loadedLogos = [];
     let realNewspaperImgs = [null, null, null];
     let marbleImg = null;
     let subjectImg = null;
     let horizontalLogoImg = null;
+    let currentLayoutMode = "standard"; // 'standard' | 'brand_generic' | 'altre_notizie'
 
     const PRESETS = {
       leader: {
-        title1: "GRADIMENTO",
-        title2: "LEADER",
-        subtitle: "FIDUCIA NEI LEADER POLITICI",
-        vertical: "BAROMETRO DEI LEADER",
-        color: "#4338ca",
-        stripes: "italia",
-        subject: "palazzo_chigi.png",
-        logos: false,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "gradimento_leader.png"
+        mode: "standard", title1: "GRADIMENTO", title2: "LEADER", subtitle: "FIDUCIA NEI LEADER POLITICI",
+        vertical: "BAROMETRO DEI LEADER", color: "#4338ca", stripes: "italia", subject: "palazzo_chigi.png",
+        logos: false, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "gradimento_leader.png"
       },
       macchinatempo: {
-        title1: "MACCHINA",
-        title2: "DEL TEMPO",
-        subtitle: "CONFRONTO 1, 2 ANNI E INIZIO LEG.",
-        vertical: "LA MACCHINA DEL TEMPO",
-        color: "#0369a1",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "macchina_del_tempo.png"
+        mode: "standard", title1: "MACCHINA", title2: "DEL TEMPO", subtitle: "CONFRONTO 1, 2 ANNI E INIZIO LEG.",
+        vertical: "LA MACCHINA DEL TEMPO", color: "#0369a1", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "macchina_del_tempo.png"
       },
       stabilicum: {
-        title1: "SCENARI",
-        title2: "STABILICUM",
-        subtitle: "SIMULAZIONE SEGGI CAMERA",
-        vertical: "LEGGE ELETTORALE STABILICUM",
-        color: "#0284c7",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: false,
-        trendline: false,
-        hemicycle: true,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "scenari_stabilicum.png"
+        mode: "standard", title1: "SCENARI", title2: "STABILICUM", subtitle: "SIMULAZIONE SEGGI CAMERA",
+        vertical: "LEGGE ELETTORALE STABILICUM", color: "#0284c7", stripes: "italia", subject: "montecitorio.png",
+        logos: false, trendline: false, hemicycle: true, newspapers: false, press: false, flag: true, filename: "scenari_stabilicum.png"
       },
       flussi: {
-        title1: "FLUSSI",
-        title2: "ELETTORALI",
-        subtitle: "TRAVASI DI VOTO TRA I PARTITI",
-        vertical: "FLUSSI E SCENARI DI VOTO",
-        color: "#0f766e",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "flussi_elettorali.png"
+        mode: "standard", title1: "FLUSSI", title2: "ELETTORALI", subtitle: "TRAVASI DI VOTO TRA I PARTITI",
+        vertical: "FLUSSI E SCENARI DI VOTO", color: "#0f766e", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "flussi_elettorali.png"
       },
       lungotermine: {
-        title1: "SONDAGGI",
-        title2: "LUNGO TERMINE",
-        subtitle: "TREND E PROIEZIONI ELETTORALI",
-        vertical: "OSSERVATORIO LUNGO TERMINE",
-        color: "#1e3a8a",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "supermedie_lungo_termine.png"
+        mode: "standard", title1: "SONDAGGI", title2: "LUNGO TERMINE", subtitle: "TREND E PROIEZIONI ELETTORALI",
+        vertical: "OSSERVATORIO LUNGO TERMINE", color: "#1e3a8a", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "supermedie_lungo_termine.png"
       },
       supermedia: {
-        title1: "SUPERMEDIA",
-        title2: "SONDAGGI",
-        subtitle: "MEDIA PONDERATA SONDAGGI",
-        vertical: "LA SUPERMEDIA SETTIMANALE",
-        color: "#0b4f8a",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "supermedie_settimanale.png"
+        mode: "standard", title1: "SUPERMEDIA", title2: "SONDAGGI", subtitle: "MEDIA PONDERATA SONDAGGI",
+        vertical: "LA SUPERMEDIA SETTIMANALE", color: "#0b4f8a", stripes: "italia", subject: "montecitorio.png",
+        logos: true, trendline: false, hemicycle: false, newspapers: false, press: false, flag: true, filename: "supermedie_settimanale.png"
       },
       primepagine: {
-        title1: "PRIME",
-        title2: "PAGINE",
-        subtitle: "EDICOLA DEI QUOTIDIANI",
-        vertical: "EDICOLA PRIME PAGINE",
-        color: "#1e293b",
-        stripes: "italia",
-        subject: "none",
-        logos: false,
-        trendline: false,
-        hemicycle: false,
-        newspapers: true,
-        press: false,
-        flag: true,
-        filename: "prime_pagine_cover.png"
+        mode: "standard", title1: "PRIME", title2: "PAGINE", subtitle: "EDICOLA DEI QUOTIDIANI",
+        vertical: "EDICOLA PRIME PAGINE", color: "#1e293b", stripes: "italia", subject: "none",
+        logos: false, trendline: false, hemicycle: false, newspapers: true, press: false, flag: true, filename: "prime_pagine_cover.png"
       },
       rassegna: {
-        title1: "RASSEGNA",
-        title2: "STAMPA",
-        subtitle: "I TEMI POLITICI DEL GIORNO",
-        vertical: "RASSEGNA STAMPA POLITICA",
-        color: "#0d9488",
-        stripes: "theme",
-        subject: "rassegna_stampa.png",
-        logos: false,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: true,
-        flag: true,
-        filename: "rassegna_stampa_cover.png"
+        mode: "standard", title1: "RASSEGNA", title2: "STAMPA", subtitle: "I TEMI POLITICI DEL GIORNO",
+        vertical: "RASSEGNA STAMPA POLITICA", color: "#0d9488", stripes: "theme", subject: "rassegna_stampa.png",
+        logos: false, trendline: false, hemicycle: false, newspapers: false, press: true, flag: true, filename: "rassegna_stampa_cover.png"
       },
       europee: {
-        title1: "SONDAGGI",
-        title2: "EUROPEI",
-        subtitle: "PROIEZIONE 720 SEGGI",
-        vertical: "EUROBAROMETRO POLITICO",
-        color: "#003399",
-        stripes: "ue",
-        subject: "parlamento_ue.png",
-        logos: false,
-        trendline: false,
-        hemicycle: true,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "sondaggi_europei.png"
+        mode: "standard", title1: "SONDAGGI", title2: "EUROPEI", subtitle: "PROIEZIONE 720 SEGGI",
+        vertical: "EUROBAROMETRO POLITICO", color: "#003399", stripes: "ue", subject: "parlamento_ue.png",
+        logos: false, trendline: false, hemicycle: true, newspapers: false, press: false, flag: true, filename: "sondaggi_europei.png"
       },
       fa_macchina: {
-        title1: "MACCHINA",
-        title2: "DEL TEMPO",
-        subtitle: "BILANCIO 5 ANNI • PODIO 2022–2026",
-        vertical: "SPECIALE FINE ANNO • 5 ANNI",
-        color: "#b45309",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "fine_anno_macchina_tempo.png"
+        mode: "standard", title1: "MACCHINA", title2: "DEL TEMPO", subtitle: "BILANCIO 5 ANNI • PODIO 2022–2026",
+        vertical: "SPECIALE FINE ANNO • 5 ANNI", color: "#b45309", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "fine_anno_macchina_tempo.png"
       },
       fa_stabilicum: {
-        title1: "STABILICUM",
-        title2: "DI FINE ANNO",
-        subtitle: "SEGGI DI CHIUSURA E SALDO ANNO",
-        vertical: "SPECIALE CHIUSURA CAMERA",
-        color: "#92400e",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: false,
-        trendline: false,
-        hemicycle: true,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "fine_anno_stabilicum.png"
+        mode: "standard", title1: "STABILICUM", title2: "DI FINE ANNO", subtitle: "SEGGI DI CHIUSURA E SALDO ANNO",
+        vertical: "SPECIALE CHIUSURA CAMERA", color: "#92400e", stripes: "italia", subject: "montecitorio.png",
+        logos: false, trendline: false, hemicycle: true, newspapers: false, press: false, flag: true, filename: "fine_anno_stabilicum.png"
       },
       fa_flussi: {
-        title1: "FLUSSI",
-        title2: "DELL'ANNO",
-        subtitle: "TRAVASI NETTI STIMATI DIC → DIC",
-        vertical: "BILANCIO 12 MESI • FLUSSI",
-        color: "#a16207",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "fine_anno_flussi.png"
+        mode: "standard", title1: "FLUSSI", title2: "DELL'ANNO", subtitle: "TRAVASI NETTI STIMATI DIC → DIC",
+        vertical: "BILANCIO 12 MESI • FLUSSI", color: "#a16207", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "fine_anno_flussi.png"
       },
       fa_lungo: {
-        title1: "LUNGO TERMINE",
-        title2: "& PROIEZIONI",
-        subtitle: "BILANCIO ANNUALE E SCENARI 3-6 MESI",
-        vertical: "VERSO IL NUOVO ANNO",
-        color: "#78350f",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "fine_anno_lungo_termine.png"
+        mode: "standard", title1: "LUNGO TERMINE", title2: "& PROIEZIONI", subtitle: "BILANCIO ANNUALE E SCENARI 3-6 MESI",
+        vertical: "VERSO IL NUOVO ANNO", color: "#78350f", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "fine_anno_lungo_termine.png"
       },
       fa_supermedia: {
-        title1: "SUPERMEDIA",
-        title2: "DELL'ANNO",
-        subtitle: "SALDO 12 MESI E PICCHI MIN/MAX",
-        vertical: "VERDETTO FINALE DELL'ANNO",
-        color: "#b45309",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "fine_anno_supermedia.png"
+        mode: "standard", title1: "SUPERMEDIA", title2: "DELL'ANNO", subtitle: "SALDO 12 MESI E PICCHI MIN/MAX",
+        vertical: "VERDETTO FINALE DELL'ANNO", color: "#b45309", stripes: "italia", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "fine_anno_supermedia.png"
       },
       fa_mattarella: {
-        title1: "DISCORSO",
-        title2: "FINE ANNO",
-        subtitle: "MESSAGGIO DEL PRESIDENTE MATTARELLA",
-        vertical: "31 DICEMBRE • QUIRINALE",
-        color: "#9f1239",
-        stripes: "italia",
-        subject: "mattarellafineanno.png",
-        logos: false,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "discorso_fine_anno_mattarella.png"
+        mode: "standard", title1: "DISCORSO", title2: "FINE ANNO", subtitle: "MESSAGGIO DEL PRESIDENTE MATTARELLA",
+        vertical: "31 DICEMBRE • QUIRINALE", color: "#9f1239", stripes: "italia", subject: "mattarellafineanno.png",
+        logos: false, trendline: false, hemicycle: false, newspapers: false, press: false, flag: true, filename: "discorso_fine_anno_mattarella.png"
       },
       pa_macchina: {
-        title1: "MACCHINA",
-        title2: "INIZIO ANNO",
-        subtitle: "PODIO ALL'APERTURA ULTIMI 5 ANNI",
-        vertical: "SPECIALE PRIMO DELL'ANNO",
-        color: "#047857",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "primo_anno_macchina_tempo.png"
+        mode: "standard", title1: "MACCHINA", title2: "INIZIO ANNO", subtitle: "PODIO ALL'APERTURA ULTIMI 5 ANNI",
+        vertical: "SPECIALE PRIMO DELL'ANNO", color: "#047857", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "primo_anno_macchina_tempo.png"
       },
       pa_stabilicum: {
-        title1: "STABILICUM",
-        title2: "INIZIO ANNO",
-        subtitle: "SEGGI ALLA PARTENZA E PREMIO 40%",
-        vertical: "RIPARTENZA CAMERA • SEGGI",
-        color: "#065f46",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: false,
-        trendline: false,
-        hemicycle: true,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "primo_anno_stabilicum.png"
+        mode: "standard", title1: "STABILICUM", title2: "INIZIO ANNO", subtitle: "SEGGI ALLA PARTENZA E PREMIO 40%",
+        vertical: "RIPARTENZA CAMERA • SEGGI", color: "#065f46", stripes: "italia", subject: "montecitorio.png",
+        logos: false, trendline: false, hemicycle: true, newspapers: false, press: false, flag: true, filename: "primo_anno_stabilicum.png"
       },
       pa_duelli: {
-        title1: "I 3 DUELLI",
-        title2: "DELL'ANNO",
-        subtitle: "FDI VS PD • FI VS LEGA • M5S VS AVS",
-        vertical: "SFIDE CHIAVE DEL NUOVO ANNO",
-        color: "#059669",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "primo_anno_3_duelli.png"
+        mode: "standard", title1: "I 3 DUELLI", title2: "DELL'ANNO", subtitle: "FDI VS PD • FI VS LEGA • M5S VS AVS",
+        vertical: "SFIDE CHIAVE DEL NUOVO ANNO", color: "#059669", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: false, hemicycle: false, newspapers: false, press: false, flag: true, filename: "primo_anno_3_duelli.png"
       },
       pa_lungo: {
-        title1: "ESTATE E",
-        title2: "FINE ANNO",
-        subtitle: "DOVE SARANNO I PARTITI A GIUGNO E DIC.",
-        vertical: "PROIEZIONI NUOVO ANNO",
-        color: "#047857",
-        stripes: "theme",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: true,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "primo_anno_proiezioni.png"
+        mode: "standard", title1: "ESTATE E", title2: "FINE ANNO", subtitle: "DOVE SARANNO I PARTITI A GIUGNO E DIC.",
+        vertical: "PROIEZIONI NUOVO ANNO", color: "#047857", stripes: "theme", subject: "montecitorio.png",
+        logos: true, trendline: true, hemicycle: false, newspapers: false, press: false, flag: true, filename: "primo_anno_proiezioni.png"
       },
       pa_supermedia: {
-        title1: "SUPERMEDIA",
-        title2: "APERTURA ANNO",
-        subtitle: "CONSENSI INIZIALI E RECORD DA BATTERE",
-        vertical: "GRIGLIA DI PARTENZA ANNO",
-        color: "#064e3b",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: true,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "primo_anno_supermedia.png"
+        mode: "standard", title1: "SUPERMEDIA", title2: "APERTURA ANNO", subtitle: "CONSENSI INIZIALI E RECORD DA BATTERE",
+        vertical: "GRIGLIA DI PARTENZA ANNO", color: "#064e3b", stripes: "italia", subject: "montecitorio.png",
+        logos: true, trendline: false, hemicycle: false, newspapers: false, press: false, flag: true, filename: "primo_anno_supermedia.png"
       },
       elezioni2027: {
-        title1: "POLITICHE",
-        title2: "2027",
-        subtitle: "VERSO IL VOTO",
-        vertical: "SPECIALE ELEZIONI POLITICHE 2027",
-        color: "#084298",
-        stripes: "italia",
-        subject: "montecitorio.png",
-        logos: false,
-        trendline: false,
-        hemicycle: false,
-        newspapers: false,
-        press: false,
-        flag: true,
-        filename: "speciale_elezioni_2027.png"
+        mode: "standard", title1: "POLITICHE", title2: "2027", subtitle: "VERSO IL VOTO",
+        vertical: "SPECIALE ELEZIONI POLITICHE 2027", color: "#084298", stripes: "italia", subject: "montecitorio.png",
+        logos: false, trendline: false, hemicycle: false, newspapers: false, press: false, flag: true, filename: "speciale_elezioni_2027.png"
+      },
+      generica_brand: {
+        mode: "brand_generic", title1: "BRUNO", title2: "RACHIELE", subtitle: "POLITICA • SONDAGGI • ATTUALITÀ",
+        vertical: "BRUNORACHIELE.IT", color: "#004b9c", stripes: "none", subject: "none",
+        logos: false, trendline: false, hemicycle: false, newspapers: false, press: false, flag: false, filename: "copertina_generica_brand.png"
+      },
+      altre_notizie: {
+        mode: "altre_notizie", title1: "ALTRE", title2: "NOTIZIE", subtitle: "BREAKING NEWS & AGGIORNAMENTI",
+        vertical: "ULTIM'ORA • APPROFONDIMENTO", color: "#004b9c", stripes: "none", subject: "none",
+        logos: false, trendline: false, hemicycle: false, newspapers: false, press: false, flag: false, filename: "copertina_altre_notizie.png"
       }
     };
 
@@ -656,38 +466,17 @@
 
     async function preloadAssets() {
       renderCanvas();
-
-      loadImageSafe(LOGO_ORIZZONTALE_URL).then(img => {
-        if (img) { horizontalLogoImg = img; renderCanvas(); }
-      });
-
-      loadImageSafe(SFONDI_BASE + "marmo_chiaro.jpg").then(img => {
-        if (img) { marbleImg = img; renderCanvas(); }
-      });
-
-      Promise.all(PARTY_LOGOS.map(f => loadImageSafe(LOGHI_BASE + f))).then(imgs => {
-        loadedLogos = imgs;
-        renderCanvas();
-      });
-
-      Promise.all(REAL_NEWSPAPER_SLUGS.map(slug => loadNewspaperImage(slug))).then(imgs => {
-        realNewspaperImgs = imgs;
-        renderCanvas();
-      });
-
+      loadImageSafe(LOGO_ORIZZONTALE_URL).then(img => { if (img) { horizontalLogoImg = img; renderCanvas(); } });
+      loadImageSafe(SFONDI_BASE + "marmo_chiaro.jpg").then(img => { if (img) { marbleImg = img; renderCanvas(); } });
+      Promise.all(PARTY_LOGOS.map(f => loadImageSafe(LOGHI_BASE + f))).then(imgs => { loadedLogos = imgs; renderCanvas(); });
+      Promise.all(REAL_NEWSPAPER_SLUGS.map(slug => loadNewspaperImage(slug))).then(imgs => { realNewspaperImgs = imgs; renderCanvas(); });
       loadSubjectFromPreset();
     }
 
     async function loadSubjectFromPreset() {
       const val = document.getElementById("inp-subject").value;
-      if (val === "none") {
-        subjectImg = null;
-        renderCanvas();
-      } else {
-        const img = await loadImageSafe(SFONDI_BASE + val);
-        subjectImg = img;
-        renderCanvas();
-      }
+      if (val === "none") { subjectImg = null; renderCanvas(); }
+      else { subjectImg = await loadImageSafe(SFONDI_BASE + val); renderCanvas(); }
     }
 
     function handleCustomSubjectUpload(e) {
@@ -704,6 +493,7 @@
     function applyPreset(key) {
       const p = PRESETS[key];
       if (!p) return;
+      currentLayoutMode = p.mode || "standard";
 
       document.querySelectorAll(".preset-btn").forEach(btn => {
         btn.className = "preset-btn bg-slate-950 hover:bg-slate-800 text-slate-300 p-2 rounded-lg text-[11px] font-bold text-left border border-slate-800";
@@ -732,6 +522,115 @@
       loadSubjectFromPreset();
     }
 
+    // Disegna lo sfondo pattern con le parole outline ufficiali
+    function drawFullPatternBackground(ctx, w, h, bgColor, strokeColor = "rgba(255,255,255,0.78)") {
+      ctx.save();
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.font = "900 44px Inter, sans-serif";
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1.9;
+      ctx.lineJoin = "round";
+
+      const lineH = 62;
+      for (let i = 0; i < 12; i++) {
+        const text = BRAND_PATTERN_ROWS[i % BRAND_PATTERN_ROWS.length];
+        const y = 38 + i * lineH;
+        const offsetX = (i % 2 === 0) ? -4 : -22;
+        ctx.strokeText(text, offsetX, y);
+      }
+      ctx.restore();
+    }
+
+    // Modalità 1: Copertina Generica Brand (identica a image_4e3099.jpg)
+    function renderBrandGeneric(ctx, W, H, themeColor) {
+      drawFullPatternBackground(ctx, W, H, themeColor, "rgba(255,255,255,0.88)");
+
+      const boxW = 294;
+      const boxH = 294;
+      const bx = (W - boxW) / 2;
+      const by = (H - boxH) / 2;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(bx, by, boxW, boxH);
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = themeColor;
+      ctx.textAlign = "center";
+      ctx.font = "900 66px Inter, sans-serif";
+      ctx.fillText("bruno", W / 2, by + 104);
+      ctx.font = "900 62px Inter, sans-serif";
+      ctx.fillText("rachiele", W / 2, by + 166);
+
+      // Bollino circolare "it"
+      const cr = 44;
+      const cx = W / 2;
+      const cy = by + 230;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+      ctx.fillStyle = themeColor;
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 42px Inter, sans-serif";
+      ctx.fillText("it", cx, cy + 14);
+      ctx.restore();
+    }
+
+    // Modalità 2: Altre Notizie / Breaking News
+    function renderAltreNotizie(ctx, W, H, themeColor, title1, title2, subtitle) {
+      drawFullPatternBackground(ctx, W, H, themeColor, "rgba(255,255,255,0.38)");
+
+      const cardW = 860;
+      const cardH = 380;
+      const cx = (W - cardW) / 2;
+      const cy = (H - cardH) / 2;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.30)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, cx, cy, cardW, cardH, 22);
+      ctx.fill();
+      ctx.restore();
+
+      // Barra superiore colorata
+      ctx.save();
+      ctx.fillStyle = "#dc2626";
+      roundRect(ctx, cx + 38, cy + 36, 250, 38, 8);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 17px Inter, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(subtitle ? subtitle.toUpperCase().slice(0, 26) : "ULTIM'ORA • NOTIZIE", cx + 54, cy + 61);
+
+      // Mini logo a destra in alto
+      ctx.textAlign = "right";
+      ctx.fillStyle = themeColor;
+      ctx.font = "900 24px Inter, sans-serif";
+      ctx.fillText("brunorachiele.it", cx + cardW - 42, cy + 63);
+
+      // Titolo centrale forte
+      ctx.textAlign = "left";
+      ctx.fillStyle = themeColor;
+      ctx.font = "900 90px Inter, sans-serif";
+      ctx.fillText((title1 || "ALTRE").toUpperCase(), cx + 40, cy + 195);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 88px Inter, sans-serif";
+      ctx.fillText((title2 || "NOTIZIE").toUpperCase(), cx + 40, cy + 286);
+
+      // Linea d'accento inferiore
+      ctx.fillStyle = themeColor;
+      ctx.fillRect(cx + 40, cy + 318, cardW - 80, 6);
+      ctx.restore();
+    }
+
     function drawMarbleBackground(ctx, w, h) {
       if (marbleImg) {
         ctx.drawImage(marbleImg, 0, 0, w, h);
@@ -744,7 +643,6 @@
         grad.addColorStop(1, "#e2e8f0");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
-
         ctx.save();
         ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
         ctx.lineWidth = 2;
@@ -766,8 +664,7 @@
         const angle = (i * Math.PI) / 5 - Math.PI / 2;
         const x = cx + r * Math.cos(angle);
         const y = cy + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.closePath();
       ctx.fillStyle = fill;
@@ -778,46 +675,23 @@
     function drawCornerDecoration(ctx, w, h, mode, themeColor) {
       if (mode === "none") return;
       ctx.save();
-
       if (mode === "ue") {
-        const cx = w - 65;
-        const cy = 65;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 235, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0, 51, 153, 0.10)";
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, 175, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(0, 51, 153, 0.22)";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        const ringR = 135;
+        const cx = w - 65, cy = 65;
+        ctx.beginPath(); ctx.arc(cx, cy, 235, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 51, 153, 0.10)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 175, 0, Math.PI * 2); ctx.strokeStyle = "rgba(0, 51, 153, 0.22)"; ctx.lineWidth = 3; ctx.stroke();
         for (let i = 0; i < 12; i++) {
           const angle = (i / 12) * Math.PI * 2;
-          const sx = cx + Math.cos(angle) * ringR;
-          const sy = cy + Math.sin(angle) * ringR;
-          drawStar(ctx, sx, sy, 15, 6, "#facc15");
+          drawStar(ctx, cx + Math.cos(angle) * 135, cy + Math.sin(angle) * 135, 15, 6, "#facc15");
         }
         ctx.restore();
         return;
       }
-
-      let colors = [];
-      if (mode === "italia") {
-        colors = ["#009246", "#ffffff", "#ce2b37"];
-      } else {
-        colors = [themeColor, "rgba(255,255,255,0.90)", themeColor];
-      }
-
-      const stripeW = 11;
-      const gap = 17;
+      const colors = mode === "italia" ? ["#009246", "#ffffff", "#ce2b37"] : [themeColor, "rgba(255,255,255,0.90)", themeColor];
       colors.forEach((col, i) => {
         ctx.strokeStyle = col;
-        ctx.lineWidth = stripeW;
+        ctx.lineWidth = 11;
         ctx.beginPath();
-        const offset = i * gap;
+        const offset = i * 17;
         ctx.moveTo(w - 220 + offset, -25);
         ctx.lineTo(w + 25, 220 - offset);
         ctx.stroke();
@@ -828,18 +702,12 @@
     function drawTrendCurve(ctx, themeColor) {
       ctx.save();
       const pts = [
-        { x: 155, y: 540 },
-        { x: 310, y: 495 },
-        { x: 470, y: 515 },
-        { x: 640, y: 445 },
-        { x: 820, y: 460 },
-        { x: 1020, y: 380 }
+        { x: 155, y: 540 }, { x: 310, y: 495 }, { x: 470, y: 515 },
+        { x: 640, y: 445 }, { x: 820, y: 460 }, { x: 1020, y: 380 }
       ];
-
       const areaGrad = ctx.createLinearGradient(0, 380, 0, 675);
       areaGrad.addColorStop(0, hexToRgba(themeColor, 0.16));
       areaGrad.addColorStop(1, hexToRgba(themeColor, 0.0));
-
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -848,22 +716,16 @@
       ctx.closePath();
       ctx.fillStyle = areaGrad;
       ctx.fill();
-
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
       ctx.strokeStyle = hexToRgba(themeColor, 0.45);
       ctx.lineWidth = 6;
       ctx.stroke();
-
       pts.forEach(p => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = themeColor;
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = themeColor; ctx.stroke();
       });
       ctx.restore();
     }
@@ -875,18 +737,13 @@
         : ["#059669", "#dc2626", "#d97706", "#6d28d9", "#0284c7", "#0b3c5d", "#15803d"];
       const radii = [90, 112, 134, 156, 178];
       const counts = [18, 22, 26, 30, 34];
-
       for (let r = 0; r < radii.length; r++) {
-        const rad = radii[r];
-        const cnt = counts[r];
+        const rad = radii[r], cnt = counts[r];
         for (let i = 0; i < cnt; i++) {
           const angle = Math.PI - (i / (cnt - 1)) * Math.PI;
-          const x = cx + rad * Math.cos(angle);
-          const y = cy - rad * Math.sin(angle);
-          const colIdx = Math.min(colors.length - 1, Math.floor((i / cnt) * colors.length));
           ctx.beginPath();
-          ctx.arc(x, y, 6.5, 0, Math.PI * 2);
-          ctx.fillStyle = colors[colIdx];
+          ctx.arc(cx + rad * Math.cos(angle), cy - rad * Math.sin(angle), 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = colors[Math.min(colors.length - 1, Math.floor((i / cnt) * colors.length))];
           ctx.globalAlpha = 0.85;
           ctx.fill();
         }
@@ -895,29 +752,23 @@
     }
 
     function drawNewspapersFan(ctx, baseX, baseY, themeColor) {
-      // Disegna prima le 2 laterali e poi quella centrale in primo piano
       const drawOrder = [
         { idx: 0, angle: -0.15, dx: -115, dy: 24, w: 235, h: 335, title: "IL CORRIERE", accent: "#0f172a" },
         { idx: 2, angle: 0.15, dx: 115, dy: 26, w: 235, h: 335, title: "IL SOLE 24 ORE", accent: "#b45309" },
         { idx: 1, angle: 0.0, dx: 0, dy: 0, w: 255, h: 365, title: "LA REPUBBLICA", accent: "#0284c7" }
       ];
-
       drawOrder.forEach(c => {
         ctx.save();
         ctx.translate(baseX + c.dx, baseY + c.dy);
         ctx.rotate(c.angle);
-
         ctx.shadowColor = "rgba(15, 23, 42, 0.28)";
         ctx.shadowBlur = 22;
         ctx.shadowOffsetY = 10;
-
         ctx.fillStyle = "#ffffff";
         roundRect(ctx, -c.w / 2, -c.h / 2, c.w, c.h, 8);
         ctx.fill();
-
         ctx.shadowColor = "transparent";
         const realImg = realNewspaperImgs[c.idx];
-
         if (realImg) {
           ctx.save();
           roundRect(ctx, -c.w / 2 + 4, -c.h / 2 + 4, c.w - 8, c.h - 8, 6);
@@ -925,32 +776,26 @@
           ctx.drawImage(realImg, -c.w / 2 + 4, -c.h / 2 + 4, c.w - 8, c.h - 8);
           ctx.restore();
         } else {
-          // Fallback vettoriale se non caricate ancora
           ctx.fillStyle = c.accent;
           ctx.fillRect(-c.w / 2 + 14, -c.h / 2 + 16, c.w - 28, 28);
           ctx.fillStyle = "#ffffff";
           ctx.font = "900 13px Inter, sans-serif";
           ctx.fillText(c.title, -c.w / 2 + 24, -c.h / 2 + 35);
-
           ctx.fillStyle = "#0f172a";
           ctx.fillRect(-c.w / 2 + 14, -c.h / 2 + 56, c.w - 28, 14);
           ctx.fillRect(-c.w / 2 + 14, -c.h / 2 + 76, c.w - 64, 14);
-
           ctx.fillStyle = hexToRgba(themeColor, 0.15);
           ctx.fillRect(-c.w / 2 + 14, -c.h / 2 + 102, c.w - 28, 105);
-
           ctx.fillStyle = "#94a3b8";
           for (let row = 0; row < 5; row++) {
             ctx.fillRect(-c.w / 2 + 14, -c.h / 2 + 220 + row * 17, (c.w - 36) / 2, 7);
             ctx.fillRect(4, -c.h / 2 + 220 + row * 17, (c.w - 36) / 2, 7);
           }
         }
-
         ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
         ctx.lineWidth = 2;
         roundRect(ctx, -c.w / 2, -c.h / 2, c.w, c.h, 8);
         ctx.stroke();
-
         ctx.restore();
       });
     }
@@ -958,70 +803,33 @@
     function drawPressBriefingGraphic(ctx, baseX, baseY, themeColor) {
       ctx.save();
       ctx.translate(baseX, baseY);
-
       ctx.shadowColor = "rgba(15, 23, 42, 0.20)";
       ctx.shadowBlur = 22;
       ctx.shadowOffsetY = 10;
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, -190, -155, 380, 290, 14);
       ctx.fill();
-
       ctx.shadowColor = "transparent";
       ctx.strokeStyle = hexToRgba(themeColor, 0.35);
       ctx.lineWidth = 2.5;
       roundRect(ctx, -190, -155, 380, 290, 14);
       ctx.stroke();
-
       ctx.fillStyle = themeColor;
       roundRect(ctx, -172, -138, 344, 34, 8);
       ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 14px Inter, sans-serif";
       ctx.fillText("RASSEGNA POLITICA • ULTIM'ORA", -156, -116);
-
-      const rows = [
+      [
         { y: -84, w1: 270, w2: 210, dot: "#0d9488" },
         { y: -22, w1: 290, w2: 240, dot: "#0284c7" },
         { y: 40, w1: 255, w2: 195, dot: "#e11d48" }
-      ];
-      rows.forEach(r => {
-        ctx.fillStyle = "#f1f5f9";
-        roundRect(ctx, -172, r.y, 344, 48, 8);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(-150, r.y + 24, 7, 0, Math.PI * 2);
-        ctx.fillStyle = r.dot;
-        ctx.fill();
-
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(-132, r.y + 12, r.w1, 10);
-        ctx.fillStyle = "#64748b";
-        ctx.fillRect(-132, r.y + 28, r.w2, 8);
+      ].forEach(r => {
+        ctx.fillStyle = "#f1f5f9"; roundRect(ctx, -172, r.y, 344, 48, 8); ctx.fill();
+        ctx.beginPath(); ctx.arc(-150, r.y + 24, 7, 0, Math.PI * 2); ctx.fillStyle = r.dot; ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(-132, r.y + 12, r.w1, 10);
+        ctx.fillStyle = "#64748b"; ctx.fillRect(-132, r.y + 28, r.w2, 8);
       });
-
-      const mics = [
-        { x: 115, y: 155, rot: -0.22, col: "#0f172a" },
-        { x: 155, y: 150, rot: 0.12, col: themeColor }
-      ];
-      mics.forEach(m => {
-        ctx.save();
-        ctx.translate(m.x, m.y);
-        ctx.rotate(m.rot);
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(-5, 0, 10, 48);
-        ctx.fillStyle = m.col;
-        roundRect(ctx, -14, -26, 28, 30, 10);
-        ctx.fill();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-14, -11);
-        ctx.lineTo(14, -11);
-        ctx.stroke();
-        ctx.restore();
-      });
-
       ctx.restore();
     }
 
@@ -1030,18 +838,12 @@
       const scale = (parseInt(document.getElementById("inp-scale").value, 10) || 100) / 100;
       const offsetX = parseInt(document.getElementById("inp-offsetx").value, 10) || 0;
       const isBw = document.getElementById("inp-bw").value === "bw";
-
       const targetH = h * 0.94 * scale;
-      const ratio = subjectImg.width / subjectImg.height;
-      const targetW = targetH * ratio;
-
+      const targetW = targetH * (subjectImg.width / subjectImg.height);
       const x = w - targetW + 30 + offsetX;
       const y = h - targetH;
-
       ctx.save();
-      if (isBw) {
-        ctx.filter = "grayscale(100%) contrast(122%) brightness(102%)";
-      }
+      if (isBw) ctx.filter = "grayscale(100%) contrast(122%) brightness(102%)";
       ctx.shadowColor = "rgba(15, 23, 42, 0.22)";
       ctx.shadowBlur = 24;
       ctx.shadowOffsetX = -8;
@@ -1049,24 +851,28 @@
       ctx.restore();
     }
 
+    // Banda sinistra con le stesse parole outline del brand
     function drawLeftSidebar(ctx, h, themeColor, verticalText) {
       const barW = 114;
       ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, barW, h);
+      ctx.clip();
+
       ctx.fillStyle = themeColor;
       ctx.fillRect(0, 0, barW, h);
 
-      const bgWords = ["POLITICA", "SONDAGGI", "ATTUALITÀ", "ANALISI", "ELEZIONI", "DATI", "EUROPA", "ITALIA", "EDICOLA", "NEWS"];
       ctx.font = "900 22px Inter, sans-serif";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.20)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.26)";
+      ctx.lineWidth = 1.25;
       for (let row = 0; row < 26; row++) {
-        const word = bgWords[row % bgWords.length];
-        ctx.strokeText(word + " " + word, -6, 24 + row * 27);
+        const lineText = BRAND_PATTERN_ROWS[row % BRAND_PATTERN_ROWS.length];
+        ctx.strokeText(lineText, -8 + (row % 2 === 0 ? 0 : -14), 24 + row * 27);
       }
 
       const grad = ctx.createLinearGradient(0, 0, barW, 0);
       grad.addColorStop(0, "rgba(0,0,0,0.22)");
-      grad.addColorStop(1, "rgba(0,0,0,0.05)");
+      grad.addColorStop(1, "rgba(0,0,0,0.06)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, barW, h);
 
@@ -1084,63 +890,39 @@
       if (horizontalLogoImg) {
         try {
           const targetH = 56;
-          const ratio = horizontalLogoImg.width / horizontalLogoImg.height;
-          const targetW = Math.round(targetH * ratio);
-
+          const targetW = Math.round(targetH * (horizontalLogoImg.width / horizontalLogoImg.height));
           const off = document.createElement("canvas");
-          off.width = targetW;
-          off.height = targetH;
+          off.width = targetW; off.height = targetH;
           const octx = off.getContext("2d");
           octx.drawImage(horizontalLogoImg, 0, 0, targetW, targetH);
-
           const imgData = octx.getImageData(0, 0, targetW, targetH);
           const d = imgData.data;
           let hasAlpha = false;
-          for (let i = 3; i < d.length; i += 16) {
-            if (d[i] < 240) { hasAlpha = true; break; }
-          }
-
+          for (let i = 3; i < d.length; i += 16) { if (d[i] < 240) { hasAlpha = true; break; } }
           const tr = parseInt(themeColor.slice(1, 3), 16);
           const tg = parseInt(themeColor.slice(3, 5), 16);
           const tb = parseInt(themeColor.slice(5, 7), 16);
-
           for (let i = 0; i < d.length; i += 4) {
             const lum = (d[i] + d[i+1] + d[i+2]) / 3;
-            if (hasAlpha) {
-              if (d[i+3] > 20) {
-                d[i] = tr; d[i+1] = tg; d[i+2] = tb;
-              }
-            } else {
-              const alpha = lum > 160 ? Math.min(255, (lum - 160) * 2.7) : 0;
-              d[i] = tr; d[i+1] = tg; d[i+2] = tb; d[i+3] = alpha;
-            }
+            if (hasAlpha) { if (d[i+3] > 20) { d[i] = tr; d[i+1] = tg; d[i+2] = tb; } }
+            else { d[i] = tr; d[i+1] = tg; d[i+2] = tb; d[i+3] = lum > 160 ? Math.min(255, (lum - 160) * 2.7) : 0; }
           }
           octx.putImageData(imgData, 0, 0);
-
-          ctx.save();
           ctx.drawImage(off, x, y - targetH + 12);
-          ctx.restore();
           return;
-        } catch (e) {
-          // Fallback vettoriale se CORS blocca getImageData
-        }
+        } catch (e) {}
       }
-
       ctx.save();
       ctx.font = "900 44px Inter, sans-serif";
       ctx.fillStyle = themeColor;
       ctx.fillText("brunorachiele", x, y);
       const textW = ctx.measureText("brunorachiele").width;
-
-      const bx = x + textW + 6;
-      const by = y - 38;
       ctx.fillStyle = themeColor;
-      roundRect(ctx, bx, by, 34, 30, 8);
+      roundRect(ctx, x + textW + 6, y - 38, 34, 30, 8);
       ctx.fill();
-
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 18px Inter, sans-serif";
-      ctx.fillText("it", bx + 9, by + 21);
+      ctx.fillText("it", x + textW + 15, y - 17);
       ctx.restore();
     }
 
@@ -1150,15 +932,12 @@
       ctx.font = `900 ${fontSize}px Inter, sans-serif`;
       ctx.lineJoin = "round";
       ctx.miterLimit = 2;
-
       ctx.shadowColor = "rgba(15, 23, 42, 0.14)";
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 5;
-
       ctx.strokeStyle = themeColor;
       ctx.lineWidth = 14;
       ctx.strokeText(text.toUpperCase(), x, y);
-
       ctx.shadowColor = "transparent";
       ctx.fillStyle = "#ffffff";
       ctx.fillText(text.toUpperCase(), x, y);
@@ -1175,55 +954,38 @@
       const padX = 14;
       const pillW = padX * 2 + flagW + flagGap + textW;
       const pillH = 44;
-      const pillX = x - 4;
-      const pillY = y - 31;
-
+      const pillX = x - 4, pillY = y - 31;
       ctx.shadowColor = "rgba(15, 23, 42, 0.16)";
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 3;
       ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
       roundRect(ctx, pillX, pillY, pillW, pillH, 10);
       ctx.fill();
-
       ctx.shadowColor = "transparent";
       ctx.strokeStyle = hexToRgba(themeColor, 0.35);
       ctx.lineWidth = 2;
       roundRect(ctx, pillX, pillY, pillW, pillH, 10);
       ctx.stroke();
-
       let curX = pillX + padX;
       if (showFlag) {
         ctx.save();
+        roundRect(ctx, curX, y - 22, 38, 25, 4);
+        ctx.clip();
         if (stripesMode === "ue") {
-          ctx.fillStyle = "#003399";
-          roundRect(ctx, curX, y - 22, 38, 25, 4);
-          ctx.fill();
+          ctx.fillStyle = "#003399"; ctx.fillRect(curX, y - 22, 38, 25);
           ctx.fillStyle = "#ffcc00";
           for (let i = 0; i < 12; i++) {
             const a = (i / 12) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.arc(curX + 19 + Math.cos(a) * 7.8, y - 9.5 + Math.sin(a) * 7.8, 1.2, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(curX + 19 + Math.cos(a) * 7.8, y - 9.5 + Math.sin(a) * 7.8, 1.2, 0, Math.PI * 2); ctx.fill();
           }
         } else {
-          roundRect(ctx, curX, y - 22, 38, 25, 4);
-          ctx.clip();
-          ctx.fillStyle = "#009246";
-          ctx.fillRect(curX, y - 22, 13, 25);
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(curX + 13, y - 22, 12, 25);
-          ctx.fillStyle = "#ce2b37";
-          ctx.fillRect(curX + 25, y - 22, 13, 25);
+          ctx.fillStyle = "#009246"; ctx.fillRect(curX, y - 22, 13, 25);
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(curX + 13, y - 22, 12, 25);
+          ctx.fillStyle = "#ce2b37"; ctx.fillRect(curX + 25, y - 22, 13, 25);
         }
         ctx.restore();
-        ctx.strokeStyle = "rgba(15,23,42,0.18)";
-        ctx.lineWidth = 1;
-        roundRect(ctx, curX, y - 22, 38, 25, 4);
-        ctx.stroke();
         curX += flagW + flagGap;
       }
-
-      ctx.font = "900 24px Inter, sans-serif";
       ctx.fillStyle = themeColor;
       ctx.fillText(upperSub, curX, y - 1);
       ctx.restore();
@@ -1232,31 +994,18 @@
     function drawPartyLogosRow(ctx, startX, y) {
       const validLogos = loadedLogos.filter(Boolean);
       if (!validLogos.length) return;
-
-      const size = 78;
-      const gap = 14;
+      const size = 78, gap = 14;
       validLogos.forEach((img, i) => {
         const cx = startX + i * (size + gap) + size / 2;
         const cy = y + size / 2;
-
         ctx.save();
         ctx.shadowColor = "rgba(15, 23, 42, 0.18)";
         ctx.shadowBlur = 12;
         ctx.shadowOffsetY = 4;
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
         ctx.shadowColor = "transparent";
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, size / 2 - 4, 0, Math.PI * 2);
-        ctx.clip();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = "#e2e8f0"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, size / 2 - 4, 0, Math.PI * 2); ctx.clip();
         ctx.drawImage(img, cx - size / 2 + 4, cy - size / 2 + 4, size - 8, size - 8);
         ctx.restore();
       });
@@ -1303,6 +1052,15 @@
 
       ctx.clearRect(0, 0, W, H);
 
+      if (currentLayoutMode === "brand_generic") {
+        renderBrandGeneric(ctx, W, H, themeColor);
+        return;
+      }
+      if (currentLayoutMode === "altre_notizie") {
+        renderAltreNotizie(ctx, W, H, themeColor, title1, title2, subtitle);
+        return;
+      }
+
       drawMarbleBackground(ctx, W, H);
       drawCornerDecoration(ctx, W, H, stripes, themeColor);
       if (showTrend) drawTrendCurve(ctx, themeColor);
@@ -1338,7 +1096,7 @@
         link.href = canvas.toDataURL("image/png");
         link.click();
       } catch (err) {
-        alert("Nota: per esportare il PNG assicurati che le immagini in /sfondi/, /copertine/ e /loghipartiti/ siano caricate sullo stesso dominio static.brunorachiele.it con CORS abilitato.");
+        alert("Nota: per esportare il PNG assicurati che le immagini siano caricate dallo stesso dominio static.brunorachiele.it con CORS abilitato.");
       }
     }
 
