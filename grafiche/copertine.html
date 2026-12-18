@@ -586,7 +586,7 @@
       ctx.restore();
     }
 
-    // Modalità 2: Altre Notizie / Breaking News (solo blu pulito + box centrale + logo orizzontale bianco di lato)
+    // Modalità 2: Altre Notizie / Breaking News (logo orizzontale bianco centrato in alto + box bianco centrato)
     function renderAltreNotizie(ctx, W, H, themeColor, title1, title2, subtitle) {
       ctx.save();
       ctx.fillStyle = themeColor;
@@ -599,11 +599,29 @@
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
 
-      // Box bianco spostato leggermente a sinistra per lasciare spazio al logo orizzontale di lato
-      const cardW = 790;
+      // Logo orizzontale bianco centrato in alto sullo sfondo blu
+      if (horizontalLogoImg) {
+        const ratio = horizontalLogoImg.width / horizontalLogoImg.height;
+        const logoH = 54;
+        const logoW = logoH * ratio;
+        const logoX = (W - logoW) / 2;
+        const logoY = 58;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+        ctx.shadowBlur = 14;
+        ctx.drawImage(horizontalLogoImg, logoX, logoY, logoW, logoH);
+        ctx.shadowColor = "transparent";
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.font = "900 38px Inter, sans-serif";
+        ctx.fillText("brunorachiele.it", W / 2, 100);
+      }
+
+      // Box bianco centrato orizzontalmente sotto il logo
+      const cardW = 880;
       const cardH = 380;
-      const cx = 64;
-      const cy = (H - cardH) / 2;
+      const cx = (W - cardW) / 2;
+      const cy = 175;
 
       ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
       ctx.shadowBlur = 32;
@@ -629,10 +647,10 @@
 
       // Titolo centrale forte
       ctx.fillStyle = themeColor;
-      ctx.font = "900 92px Inter, sans-serif";
+      ctx.font = "900 94px Inter, sans-serif";
       ctx.fillText((title1 || "ALTRE").toUpperCase(), cx + 44, cy + 204);
       ctx.fillStyle = "#0f172a";
-      ctx.font = "900 90px Inter, sans-serif";
+      ctx.font = "900 92px Inter, sans-serif";
       ctx.fillText((title2 || "NOTIZIE").toUpperCase(), cx + 44, cy + 294);
 
       // Linea d'accento inferiore
@@ -640,24 +658,6 @@
       roundRect(ctx, cx + 44, cy + 328, cardW - 88, 7, 4);
       ctx.fill();
 
-      // Logo orizzontale bianco di lato (a destra del box, sullo sfondo blu)
-      const sideX = cx + cardW + 32;
-      const sideAvailW = W - sideX - 32;
-      if (horizontalLogoImg) {
-        const ratio = horizontalLogoImg.width / horizontalLogoImg.height;
-        let logoW = Math.min(sideAvailW, 290);
-        let logoH = logoW / ratio;
-        const logoX = sideX + (sideAvailW - logoW) / 2;
-        const logoY = (H - logoH) / 2;
-        ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
-        ctx.shadowBlur = 14;
-        ctx.drawImage(horizontalLogoImg, logoX, logoY, logoW, logoH);
-      } else {
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.font = "900 28px Inter, sans-serif";
-        ctx.fillText("brunorachiele.it", sideX + sideAvailW / 2, H / 2 + 10);
-      }
       ctx.restore();
     }
 
