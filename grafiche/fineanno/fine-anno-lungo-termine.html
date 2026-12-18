@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Speciale Fine Anno: Tendenze di Lungo Termine | brunorachiele.it</title>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #fed7aa;
+      --primary: #7c2d12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .editor-bar {
+      background: linear-gradient(135deg, #2b0f06 0%, #7c2d12 55%, #9a3412 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(124, 45, 18, 0.22);
+    }
+    .editor-bar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .editor-bar p { font-size: 13px; color: #ffedd5; margin-top: 3px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy { background: #16a34a; color: #fff; }
+    .btn-copy:hover { background: #15803d; }
+    .btn-title { background: #9a3412; color: #fff; }
+    .btn-title:hover { background: #7c2d12; }
+    .btn-refresh { background: #334155; color: #fff; }
+    .btn-refresh:hover { background: #475569; }
+    select.date-picker {
+      background: #2b0f06;
+      color: #fff;
+      border: 1px solid #9a3412;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 100%;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(124, 45, 18, 0.05);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #ffedd5;
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .title-box-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input#post-title-output {
+      flex: 1;
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .feed-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    select.feed-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    textarea#html-output {
+      width: 100%;
+      height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      resize: vertical;
+    }
+    .toast {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .preview-frame { max-width: 760px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="editor-bar">
+    <div>
+      <h1>Speciale Fine Anno &bull; Tendenze di Lungo Termine</h1>
+      <p id="csv-status-bar">Sincronizzazione archivio CSV in corso...</p>
+    </div>
+    <div class="btn-group">
+      <select id="year-select" class="date-picker" title="Scegli anno di bilancio"></select>
+      <button class="btn btn-refresh" onclick="init()">&#x21bb; Aggiorna CSV</button>
+      <button class="btn btn-copy" onclick="copyPostHTML()">Copia HTML Post</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Titolo SEO &amp; Google Discover Pronto per Blogger</span>
+      <span id="horizon-badge" style="background:#ffedd5; color:#7c2d12; border:1px solid #fed7aa; padding:3px 9px; border-radius:999px; font-size:11px;"></span>
+    </div>
+    <div class="title-box-wrap">
+      <input type="text" id="post-title-output" readonly />
+      <button class="btn btn-title" onclick="copyPostTitle()">Copia Titolo</button>
+    </div>
+    <div id="title-toast" class="toast">Titolo copiato! Incollalo nel campo "Titolo" del nuovo articolo su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>2. Tre Articoli Consigliati (Dal Feed di brunorachiele.it)</span>
+      <span id="feed-badge" style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:11px;">Caricamento feed...</span>
+    </div>
+    <div class="feed-grid">
+      <select id="feed-select-1" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-2" class="feed-select" onchange="updateOutput()"></select>
+      <select id="feed-select-3" class="feed-select" onchange="updateOutput()"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>3. Codice HTML Statico Mobile-First (Vista HTML di Blogger)</span>
+    </div>
+    <textarea id="html-output" readonly></textarea>
+    <div id="copy-toast" class="toast">Codice HTML copiato! Incollalo in "Visualizzazione HTML" su Blogger.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>4. Anteprima Reale dello Speciale Lungo Termine</span>
+    </div>
+    <div class="preview-frame" id="post-preview"></div>
+  </div>
+</div>
+
+<script>
+const COVER_IMG = "https://static.brunorachiele.it/fine_anno_lungo_termine.jpg";
+
+const CSV_URL = "https://archiviosupermedie.brunorachiele.it/storico_supermedia_brunorachiele.csv";
+const LOGO_BASE = "https://static.brunorachiele.it/loghipartiti/";
+
+const PARTIES = [
+  { key: "Fratelli d'Italia", short: "FdI", coal: "CDX", color: "#0369a1", softBg: "#f0f9ff", logo: "fdi.png" },
+  { key: "Partito Democratico", short: "PD", coal: "CSX", color: "#dc2626", softBg: "#fef2f2", logo: "pd.png" },
+  { key: "Movimento 5 Stelle", short: "M5S", coal: "CSX", color: "#ca8a04", softBg: "#fefce8", logo: "m5s.png" },
+  { key: "Forza Italia", short: "FI", coal: "CDX", color: "#2563eb", softBg: "#eff6ff", logo: "fi.png" },
+  { key: "Lega", short: "Lega", coal: "CDX", color: "#15803d", softBg: "#f0fdf4", logo: "lega.png" },
+  { key: "Alleanza Verdi-Sinistra", short: "AVS", coal: "CSX", color: "#059669", softBg: "#ecfdf5", logo: "avs.png" },
+  { key: "Azione", short: "Azione", coal: "ALT", color: "#4f46e5", softBg: "#eef2ff", logo: "azione.png" },
+  { key: "Italia Viva", short: "IV", coal: "CSX", color: "#db2777", softBg: "#fdf2f8", logo: "iv.png" },
+  { key: "+Europa", short: "+Eu", coal: "CSX", color: "#d97706", softBg: "#fffbeb", logo: "europa.png" },
+  { key: "Noi Moderati", short: "NM", coal: "CDX", color: "#1d4ed8", softBg: "#eff6ff", logo: "nm.png" },
+  { key: "Futuro Nazionale", short: "FN", coal: "ALT", color: "#334155", softBg: "#f8fafc", logo: "fn.png" },
+  { key: "Sud Chiama Nord", short: "SCN", coal: "ALT", color: "#0284c7", softBg: "#f0f9ff", logo: "scn.png" }
+];
+
+let allRows = [];
+let blogFeedPosts = [];
+
+function fmt(v, sign = false) {
+  if (v === null || v === undefined || isNaN(v)) return "n.d.";
+  const s = v.toFixed(2).replace(".", ",") + "%";
+  if (!sign) return s;
+  return (v > 0 ? "+" : "") + s;
+}
+
+function fmtDiffPill(v) {
+  if (v === null || v === undefined || isNaN(v)) {
+    return '<span style="display:inline-block; background:#f1f5f9; color:#64748b; font-weight:700; padding:3px 8px; border-radius:6px; font-size:12px;">n.d.</span>';
+  }
+  const isUp = v > 0.005;
+  const isDown = v < -0.005;
+  const color = isUp ? "#15803d" : (isDown ? "#b91c1c" : "#475569");
+  const bg = isUp ? "#dcfce7" : (isDown ? "#fee2e2" : "#f1f5f9");
+  const arrow = isUp ? "▲ " : (isDown ? "▼ " : "• ");
+  return `<span style="display:inline-block; background:${bg}; color:${color}; font-weight:800; padding:3px 8px; border-radius:6px; font-size:12px; letter-spacing:-0.2px;">${arrow}${fmt(v, true)}</span>`;
+}
+
+function loadBlogFeed() {
+  const oldScript = document.getElementById("blogger-feed-script");
+  if (oldScript) oldScript.remove();
+  const script = document.createElement("script");
+  script.id = "blogger-feed-script";
+  script.src = "https://www.brunorachiele.it/feeds/posts/default?alt=json-in-script&max-results=30&callback=handleBloggerFeed";
+  document.body.appendChild(script);
+}
+
+window.handleBloggerFeed = function(data) {
+  const badge = document.getElementById("feed-badge");
+  const entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+  blogFeedPosts = entries.map(entry => {
+    const title = entry.title ? entry.title.$t.trim() : "Articolo";
+    const altLink = (entry.link || []).find(l => l.rel === "alternate");
+    const url = altLink ? altLink.href : "https://www.brunorachiele.it/";
+    const pubDate = entry.published ? entry.published.$t.slice(0, 10) : "";
+    return { title, url, pubDate };
+  }).filter(p => p.url);
+
+  badge.textContent = `Feed pronto (${blogFeedPosts.length} post)`;
+  [1, 2, 3].forEach((slot, idx) => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    sel.innerHTML = `<option value="">-- Scegli articolo ${slot} --</option>`;
+    blogFeedPosts.forEach((post, pIdx) => {
+      const opt = document.createElement("option");
+      opt.value = pIdx;
+      opt.textContent = `[${post.pubDate}] ${post.title}`;
+      sel.appendChild(opt);
+    });
+    if (blogFeedPosts[idx]) sel.value = idx;
+  });
+  if (allRows.length) updateOutput();
+};
+
+function getRelatedHTML(headingText) {
+  const selectedLinks = [1, 2, 3].map(slot => {
+    const sel = document.getElementById(`feed-select-${slot}`);
+    const pIdx = sel ? sel.value : "";
+    return (pIdx !== "" && blogFeedPosts[pIdx]) ? blogFeedPosts[pIdx] : null;
+  }).filter(Boolean);
+
+  if (!selectedLinks.length) return "";
+  return `
+  <div style="box-sizing:border-box; background:#fdf8f6; border:1px solid #fed7aa; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 2px 8px rgba(124,45,18,0.05);">
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#7c2d12; letter-spacing:0.6px; margin-bottom:8px;">
+      ${headingText}
+    </div>
+    ${selectedLinks.map(l => `
+    <a href="${l.url}" style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed #fed7aa; color:#0f172a; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35;">
+      <span style="color:#9a3412; font-weight:900;">&rarr;</span>
+      <span>${l.title}</span>
+    </a>`).join("")}
+  </div>`;
+}
+
+function getYearComparisonRows(yrStr) {
+  const prevYr = String(parseInt(yrStr, 10) - 1);
+  const currYearRows = allRows.filter(r => r.data.startsWith(yrStr + "-"));
+  const prevYearRows = allRows.filter(r => r.data.startsWith(prevYr + "-"));
+  const endRow = currYearRows[currYearRows.length - 1];
+  const baseRow = prevYearRows.length ? prevYearRows[prevYearRows.length - 1] : currYearRows[0];
+  const baseLabel = prevYearRows.length ? `Chiusura ${prevYr}` : `Apertura ${yrStr}`;
+  return { currYearRows, endRow, baseRow, baseLabel, prevYr };
+}
+
+function parseVal(row, key) {
+  if (!row || row[key] === undefined || row[key] === null || row[key] === "") return null;
+  const v = parseFloat(String(row[key]).replace(",", "."));
+  return isNaN(v) ? null : v;
+}
+
+function copyPostTitle() {
+  const input = document.getElementById("post-title-output");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  const toast = document.getElementById("title-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+function copyPostHTML() {
+  const textarea = document.getElementById("html-output");
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value);
+  const toast = document.getElementById("copy-toast");
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+async function init() {
+  const statusBar = document.getElementById("csv-status-bar");
+  statusBar.textContent = "Scaricamento aggiornato dal CSV su GitHub...";
+  try {
+    const res = await fetch(CSV_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const text = await res.text();
+    const lines = text.trim().split(/\r?\n/);
+    const headers = lines[0].split(",").map(h => h.trim());
+
+    allRows = lines.slice(1).map(l => {
+      const cols = l.split(",");
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (cols[i] || "").trim());
+      return obj;
+    }).filter(r => r.data && r["Fratelli d'Italia"] !== "")
+      .sort((a, b) => a.data.localeCompare(b.data));
+
+    const yearsSet = new Set();
+    allRows.forEach(r => {
+      const y = r.data.slice(0, 4);
+      if (/^\d{4}$/.test(y) && parseInt(y, 10) >= 2021) yearsSet.add(y);
+    });
+    const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+
+    const select = document.getElementById("year-select");
+    select.innerHTML = "";
+    sortedYears.forEach((y, idx) => {
+      const prevY = parseInt(y, 10) - 1;
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = `Bilancio ${y} (Dic ${prevY} → Dic ${y})` + (idx === 0 ? " • Corrente" : "");
+      select.appendChild(opt);
+    });
+
+    const lastRow = allRows[allRows.length - 1];
+    statusBar.textContent = `CSV connesso (${allRows.length} settimane • ultima rilevazione: ${lastRow ? lastRow.data_it : ""})`;
+    select.onchange = updateOutput;
+    updateOutput();
+  } catch (e) {
+    statusBar.textContent = "Errore nel caricamento del CSV. Premi Aggiorna CSV.";
+    console.error(e);
+  }
+  loadBlogFeed();
+}
+
+function buildTrendChart(vals, color, h = 42) {
+  if (!vals || vals.length < 2) return "";
+  const w = 130, pad = 4;
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const range = (max - min) || 0.5;
+  const pts = vals.map((v, i) => {
+    const x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((v - min) / range) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block; max-width:100%; height:auto;">
+    <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+  </svg>`;
+}
+
+function generatePostPackage(yrStr) {
+  const { currYearRows, endRow, baseRow, prevYr } = getYearComparisonRows(yrStr);
+  const firstRowEver = allRows[0];
+  document.getElementById("horizon-badge").textContent = `Storico completo ${firstRowEver.data.slice(0,4)} → ${yrStr}`;
+
+  const rowsUpToYear = allRows.filter(r => r.data <= endRow.data);
+
+  const cards = PARTIES.map(p => {
+    const endVal = parseVal(endRow, p.key);
+    if (endVal === null) return null;
+    const histVals = rowsUpToYear.map(r => parseVal(r, p.key)).filter(v => v !== null);
+    const avgAll = histVals.reduce((a, b) => a + b, 0) / histVals.length;
+    const maxAll = Math.max(...histVals);
+    const minAll = Math.min(...histVals);
+    const diffFromAvg = endVal - avgAll;
+    const spark = buildTrendChart(histVals, p.color);
+    return { ...p, endVal, avgAll, maxAll, minAll, diffFromAvg, spark };
+  }).filter(Boolean).sort((a, b) => b.endVal - a.endVal);
+
+  const titleStr = `Tendenze di lungo termine, il bilancio del ${yrStr}: i cicli dei partiti italiani dal ${firstRowEver.data.slice(0,4)} a oggi - Bruno Rachiele`;
+
+  const introText = `Oltre la singola settimana: analizzando l'intera serie storica della Supermedia (dal <strong>${firstRowEver.data_it}</strong> al <strong>${endRow.data_it}</strong>, per un totale di <strong>${rowsUpToYear.length} rilevazioni</strong>), emergono i veri cicli strutturali del consenso in Italia alla chiusura del <strong>${yrStr}</strong>.`;
+
+  const cardsHTML = cards.map(p => `
+  <article style="box-sizing:border-box; background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid ${p.color}; border-radius:14px; padding:15px; margin-bottom:12px; box-shadow:0 3px 10px rgba(15,23,42,0.03);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="${LOGO_BASE}${p.logo}" alt="${p.key}" width="36" height="36" style="width:36px; height:36px; border-radius:50%; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" onerror="this.style.display='none'" />
+        <div>
+          <div style="font-size:16px; font-weight:800; color:#0f172a;">${p.key}</div>
+          <div style="font-size:12px; color:#64748b;">Storico: min <strong>${fmt(p.minAll)}</strong> &bull; max <strong>${fmt(p.maxAll)}</strong></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:130px;">${p.spark}</div>
+        <div style="text-align:right;">
+          <div style="font-size:20px; font-weight:900; color:${p.color};">${fmt(p.endVal)}</div>
+          <div>${fmtDiffPill(p.diffFromAvg)} <span style="font-size:10px; color:#64748b;">vs media</span></div>
+        </div>
+      </div>
+    </div>
+  </article>`).join("");
+
+  const html = `<!-- INIZIO SPECIALE FINE ANNO LUNGO TERMINE ${yrStr} - BRUNORACHIELE.IT -->
+<div style="box-sizing:border-box; width:100%; max-width:100%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; line-height:1.55;">
+  <figure style="box-sizing:border-box; margin:0 0 18px 0; padding:0; width:100%; border-radius:14px; overflow:hidden; border:1px solid #fed7aa; box-shadow:0 4px 14px rgba(124,45,18,0.10); background:#ffffff;">
+    <img src="${COVER_IMG}" alt="Tendenze di lungo termine ${yrStr} - brunorachiele.it" width="1200" height="630" loading="eager" style="display:block; width:100%; height:auto; max-width:100%;" />
+  </figure>
+
+  <div style="box-sizing:border-box; background:linear-gradient(135deg, #2b0f06 0%, #7c2d12 100%); color:#ffffff; border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 6px 18px rgba(124,45,18,0.20);">
+    <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#fed7aa; margin-bottom:6px;">
+      Speciale Fine Anno ${yrStr} &bull; Analisi Strutturale di Lungo Termine
+    </div>
+    <p style="margin:0; font-size:15px; line-height:1.55; color:#f8fafc;">${introText}</p>
+  </div>
+
+  <h2 style="font-size:19px; font-weight:800; color:#7c2d12; border-bottom:2px solid #fed7aa; padding-bottom:6px; margin:0 0 14px 0;">
+    Le Curve Pluriennali dei Partiti (Minimi, Massimi e Scostamento dalla Media Storica)
+  </h2>
+  ${cardsHTML}
+
+  <section aria-label="Nota metodologica" style="box-sizing:border-box; background:#fdf8f6; border:1px solid #fed7aa; border-left:4px solid #7c2d12; border-radius:12px; padding:16px 18px; margin-top:20px; font-size:13px; color:#334155;">
+    <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800; color:#431407;">Nota metodologica</h3>
+    <p style="margin:0;">
+      I grafici sintetici mostrano l'intera traiettoria dalla prima rilevazione utile dell'archivio (<strong>${firstRowEver.data_it}</strong>) fino alla chiusura del <strong>${yrStr}</strong> (${endRow.data_it}). Lo scostamento indicato a destra confronta il dato attuale con la media storica di lungo periodo di ciascuna forza politica.
+    </p>
+  </section>
+  ${getRelatedHTML("Speciale Fine Anno " + yrStr + " &bull; Leggi anche:")}
+</div>
+<!-- FINE SPECIALE FINE ANNO LUNGO TERMINE ${yrStr} -->`;
+
+  return { title: titleStr, html };
+}
+
+function updateOutput() {
+  if (!allRows.length) return;
+  const yrStr = document.getElementById("year-select").value;
+  const { title, html } = generatePostPackage(yrStr);
+  document.getElementById("post-title-output").value = title;
+  document.getElementById("html-output").value = html;
+  document.getElementById("post-preview").innerHTML = html;
+}
+
+init();
+</script>
+</body>
+</html>
