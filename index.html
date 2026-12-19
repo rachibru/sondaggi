@@ -110,6 +110,7 @@
     gap: 8px;
   }
   .section-label:first-of-type { margin-top: 8px; }
+  .section-label.indigo-label { color: #3730a3; border-bottom-color: #c7d2fe; }
   .section-label.gold-label { color: #b45309; border-bottom-color: #fde68a; }
   .section-label.emerald-label { color: #047857; border-bottom-color: #a7f3d0; }
 
@@ -144,6 +145,15 @@
     background: #ffffff;
     border-color: #93c5fd;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+  .project-card.tool-card {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+  }
+  .project-card.tool-card:hover {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
   }
   .project-card.speciale-card {
     background: #fffbeb;
@@ -190,6 +200,10 @@
     background: #e0f2fe;
     color: #0369a1;
     margin-bottom: 4px;
+  }
+  .day-badge.indigo {
+    background: #e0e7ff;
+    color: #3730a3;
   }
   .day-badge.gold {
     background: #fef3c7;
@@ -309,25 +323,25 @@
 <!-- DASHBOARD PROGETTI (SBLOCCATA) -->
 <div class="card dashboard" id="dashboardCard">
     <h1>Sala Regia &bull; Palinsesto &amp; Risorse</h1>
-    <p class="subtitle">Generatori automatici HTML, specialità di fine e inizio anno, archivio immagini e database di brunorachiele.it</p>
+    <p class="subtitle">Generatori automatici HTML, strumenti redazionali, specialità di fine e inizio anno e database di brunorachiele.it</p>
 
-    <!-- 1. PALINSESTO ORDINARIO -->
-    <div class="section-label">📅 Generatori Post Settimanali &amp; Gestione Sito</div>
+    <!-- 1. PALINSESTO SETTIMANALE -->
+    <div class="section-label">📅 Generatori Post Settimanali (grafiche/settimanali)</div>
     <div class="project-grid">
 
-        <a href="/grafiche/gradimentoleader.html" class="project-card">
+        <a href="/grafiche/settimanali/europee.html" class="project-card">
             <div class="card-left">
-                <span style="font-size:22px;">👔</span>
+                <span style="font-size:22px;">🇪🇺</span>
                 <div>
-                    <span class="day-badge">Lunedì (Mensile)</span>
-                    <div class="card-title">Gradimento dei Leader</div>
-                    <div class="card-desc">Fiducia nei leader politici</div>
+                    <span class="day-badge">Europee &bull; UE</span>
+                    <div class="card-title">Sondaggi &amp; Proiezioni UE</div>
+                    <div class="card-desc">Dati e grafiche Parlamento Europeo</div>
                 </div>
             </div>
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/macchinadeltempo.html" class="project-card">
+        <a href="/grafiche/settimanali/macchinadeltempo.html" class="project-card">
             <div class="card-left">
                 <span style="font-size:22px;">⏳</span>
                 <div>
@@ -339,7 +353,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/scenaristabilicum.html" class="project-card">
+        <a href="/grafiche/settimanali/scenaristabilicum.html" class="project-card">
             <div class="card-left">
                 <span style="font-size:22px;">🏛️</span>
                 <div>
@@ -351,7 +365,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/flussi.html" class="project-card">
+        <a href="/grafiche/settimanali/flussi.html" class="project-card">
             <div class="card-left">
                 <span style="font-size:22px;">🔄</span>
                 <div>
@@ -363,7 +377,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/proiezioni.html" class="project-card">
+        <a href="/grafiche/settimanali/proiezioni.html" class="project-card">
             <div class="card-left">
                 <span style="font-size:22px;">📈</span>
                 <div>
@@ -375,13 +389,55 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/supermedie.html" class="project-card">
+        <a href="/grafiche/settimanali/supermedie.html" class="project-card">
             <div class="card-left">
                 <span style="font-size:22px;">⚡</span>
                 <div>
                     <span class="day-badge" style="background:#dcfce7; color:#15803d;">Sabato</span>
                     <div class="card-title">La Supermedia Settimanale</div>
                     <div class="card-desc">Media ponderata sondaggi</div>
+                </div>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+    </div>
+
+    <!-- 2. STRUMENTI REDAZIONALI & GESTIONE -->
+    <div class="section-label indigo-label">🛠️ Strumenti Redazionali, Copertine &amp; Gestione Sito</div>
+    <div class="project-grid">
+
+        <a href="/grafiche/copertine.html" class="project-card tool-card">
+            <div class="card-left">
+                <span style="font-size:22px;">🎨</span>
+                <div>
+                    <span class="day-badge indigo">Grafica Articoli</span>
+                    <div class="card-title">Generatore Copertine</div>
+                    <div class="card-desc">Crea immagini di copertina pronte</div>
+                </div>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="/grafiche/social.html" class="project-card tool-card">
+            <div class="card-left">
+                <span style="font-size:22px;">📣</span>
+                <div>
+                    <span class="day-badge indigo">Canali &amp; Social</span>
+                    <div class="card-title">Generatore Post Social</div>
+                    <div class="card-desc">Testi rapidi per Telegram, X, ecc.</div>
+                </div>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="/grafiche/galleria.html" class="project-card tool-card">
+            <div class="card-left">
+                <span style="font-size:22px;">🖼️</span>
+                <div>
+                    <span class="day-badge indigo">Archivio Media</span>
+                    <div class="card-title">Galleria &amp; Link Static</div>
+                    <div class="card-desc">Anteprime e URL static.brunorachiele.it</div>
                 </div>
             </div>
             <span class="arrow">&rarr;</span>
@@ -399,25 +455,13 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/galleria.html" class="project-card" style="border-color:#c7d2fe; background:#eef2ff;">
-            <div class="card-left">
-                <span style="font-size:22px;">🖼️</span>
-                <div>
-                    <span class="day-badge" style="background:#e0e7ff; color:#3730a3;">Archivio Media</span>
-                    <div class="card-title">Galleria &amp; Link Static</div>
-                    <div class="card-desc">Anteprime e URL static.brunorachiele.it</div>
-                </div>
-            </div>
-            <span class="arrow">&rarr;</span>
-        </a>
-
     </div>
 
-    <!-- 2. SPECIALE FINE ANNO & QUIRINALE -->
-    <div class="section-label gold-label">✨ Speciale Fine Anno &amp; Quirinale (Ultima Settimana &bull; Martedì &rarr; Sabato)</div>
+    <!-- 3. SPECIALE FINE ANNO & QUIRINALE -->
+    <div class="section-label gold-label">✨ Speciale Fine Anno &amp; Quirinale (grafiche/fineanno)</div>
     <div class="project-grid">
 
-        <a href="/grafiche/fine-anno-macchina-del-tempo.html" class="project-card speciale-card">
+        <a href="/grafiche/fineanno/fine-anno-macchina-del-tempo.html" class="project-card speciale-card">
             <div class="card-left">
                 <span style="font-size:22px;">🕰️</span>
                 <div>
@@ -429,7 +473,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/fine-anno-stabilicum.html" class="project-card speciale-card">
+        <a href="/grafiche/fineanno/fine-anno-stabilicum.html" class="project-card speciale-card">
             <div class="card-left">
                 <span style="font-size:22px;">⚖️</span>
                 <div>
@@ -441,7 +485,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/fine-anno-flussi.html" class="project-card speciale-card">
+        <a href="/grafiche/fineanno/fine-anno-flussi.html" class="project-card speciale-card">
             <div class="card-left">
                 <span style="font-size:22px;">🔀</span>
                 <div>
@@ -453,7 +497,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/fine-anno-lungo-termine.html" class="project-card speciale-card">
+        <a href="/grafiche/fineanno/fine-anno-lungo-termine.html" class="project-card speciale-card">
             <div class="card-left">
                 <span style="font-size:22px;">🧭</span>
                 <div>
@@ -465,7 +509,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/fine-anno-supermedia.html" class="project-card speciale-card">
+        <a href="/grafiche/fineanno/fine-anno-supermedia.html" class="project-card speciale-card">
             <div class="card-left">
                 <span style="font-size:22px;">🏆</span>
                 <div>
@@ -477,7 +521,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/fine-anno-mattarella.html" class="project-card quirinale-card">
+        <a href="/grafiche/fineanno/fine-anno-mattarella.html" class="project-card quirinale-card">
             <div class="card-left">
                 <span style="font-size:22px;">🇮🇹</span>
                 <div>
@@ -491,11 +535,11 @@
 
     </div>
 
-    <!-- 3. SPECIALE PRIMO DELL'ANNO -->
-    <div class="section-label emerald-label">🌱 Speciale Primo dell'Anno (Griglia di Partenza &amp; Sfide &bull; Martedì &rarr; Sabato)</div>
+    <!-- 4. SPECIALE PRIMO DELL'ANNO -->
+    <div class="section-label emerald-label">🌱 Speciale Primo dell'Anno (grafiche/nuovoanno)</div>
     <div class="project-grid">
 
-        <a href="/grafiche/nuovo-anno-macchina-del-tempo.html" class="project-card nuovo-anno-card">
+        <a href="/grafiche/nuovoanno/nuovo-anno-macchina-del-tempo.html" class="project-card nuovo-anno-card">
             <div class="card-left">
                 <span style="font-size:22px;">⏳</span>
                 <div>
@@ -507,7 +551,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/nuovo-anno-stabilicum.html" class="project-card nuovo-anno-card">
+        <a href="/grafiche/nuovoanno/nuovo-anno-stabilicum.html" class="project-card nuovo-anno-card">
             <div class="card-left">
                 <span style="font-size:22px;">🏛️</span>
                 <div>
@@ -519,7 +563,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/nuovo-anno-flussi.html" class="project-card nuovo-anno-card">
+        <a href="/grafiche/nuovoanno/nuovo-anno-flussi.html" class="project-card nuovo-anno-card">
             <div class="card-left">
                 <span style="font-size:22px;">⚔️</span>
                 <div>
@@ -531,7 +575,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/nuovo-anno-lungo-termine.html" class="project-card nuovo-anno-card">
+        <a href="/grafiche/nuovoanno/nuovo-anno-lungo-termine.html" class="project-card nuovo-anno-card">
             <div class="card-left">
                 <span style="font-size:22px;">🔭</span>
                 <div>
@@ -543,7 +587,7 @@
             <span class="arrow">&rarr;</span>
         </a>
 
-        <a href="/grafiche/nuovo-anno-supermedia.html" class="project-card nuovo-anno-card">
+        <a href="/grafiche/nuovoanno/nuovo-anno-supermedia.html" class="project-card nuovo-anno-card">
             <div class="card-left">
                 <span style="font-size:22px;">🚀</span>
                 <div>
@@ -557,7 +601,7 @@
 
     </div>
 
-    <!-- 4. LINK ESTERNI -->
+    <!-- 5. LINK ESTERNI -->
     <div class="section-label">Database, Fogli di Calcolo &amp; Fonti Ufficiali</div>
     <div class="quick-links">
         <a href="https://docs.google.com/spreadsheets/d/1emELLSxHF3ynkXwh0-sKEwKfXk_HQUHCyK0FR6yztNw/edit" target="_blank" rel="noopener" class="quick-link">
