@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31 10:28 UTC",
+  "updated_at": "2027-01-01 10:52 UTC",
   "source": "fallback",
   "total_720": {
     "PPE": 10,
     "SD": 0,
-    "PFE": 13,
+    "PFE": 14,
     "ECR": 201,
     "RENEW": 700,
     "VERDI": 158,
@@ -15,7 +15,7 @@
   "eu26_644": {
     "PPE": 1,
     "SD": 0,
-    "PFE": 5,
+    "PFE": 6,
     "ECR": 177,
     "RENEW": 700,
     "VERDI": 152,
